@@ -6,6 +6,7 @@
  * site      信箱、表單、社群連結、公開數據
  * apps      每週小 App 實驗（會自動排序、算出貨數、產生候補名單選單）
  * works     作品（首頁精選＋全部作品）
+ * guides    免費教學（首頁「免費教學」區塊）
  */
 
 window.AILAB = {
@@ -167,6 +168,23 @@ window.AILAB = {
       tagline: "調整投入金額與報酬假設，觀察不同條件如何影響資產累積。",
       url: "",      // 待補
       image: ""     // 待補
+    }
+  ],
+
+  /*
+   * 免費教學（留空陣列時，首頁不顯示這一區）
+   *   name / tagline   標題與一句話說明
+   *   url              教學頁位置（放 guides/<slug>/）
+   *   images           卡片插圖，建議 2 張去背圖（放 img/guides/）
+   *   cta              按鈕文字，預設「看教學」
+   */
+  guides: [
+    {
+      name: "讓 Claude 和 Codex 分工做事",
+      tagline: "只跟 Claude 說需求，做圖和看設計就由它去找 Codex。附可複製的設定指令和免費 skill。",
+      url: "guides/claude-codex/",
+      images: ["img/guides/claude-bot.webp", "img/guides/codex-bot.webp"],
+      cta: "看教學、拿 skill"
     }
   ]
 };
