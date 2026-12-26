@@ -1,0 +1,9 @@
+node_modules/
+out/
+# 這個 repo 是公開的：聲音檔與影片一律不進 git
+public/voice/*
+!public/voice/.gitkeep
+*.wav
+*.mp3
+*.m4a
+*.mp4

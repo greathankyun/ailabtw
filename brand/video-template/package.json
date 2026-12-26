@@ -1,0 +1,22 @@
+{
+  "name": "ailabtw-ig-video-template",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "check": "tsc -p .",
+    "render": "remotion render src/index.ts film out/film.mp4 --crf=18 --pixel-format=yuv420p --color-space=bt709 --image-format=png"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.0",
+    "@fontsource-variable/noto-sans-tc": "^5.3.2",
+    "@remotion/bundler": "^4.0.551",
+    "@remotion/cli": "^4.0.551",
+    "@remotion/renderer": "^4.0.551",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551"
+  },
+  "devDependencies": {"@types/react": "^19.3.4", "typescript": "^7.1.2"}
+}
