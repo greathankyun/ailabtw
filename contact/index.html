@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>專案洽詢｜AI造物所</title>
+<meta name="description" content="說說你想做的 App：誰會使用、目前怎麼做，以及你最想改善哪一步。還在整理想法也可以。">
+<link rel="canonical" href="https://ailabtw.pages.dev/contact/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ailabtw.pages.dev/contact/">
+<meta property="og:title" content="專案洽詢｜AI造物所">
+<meta property="og:description" content="說說你想做的 App：誰會使用、目前怎麼做，以及你最想改善哪一步。還在整理想法也可以。">
+<meta property="og:image" content="https://ailabtw.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon-180.png">
+<script>try{if(localStorage.getItem("ailab-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<script src="../assets/layout.js" data-page="contact"></script>
+
+<main>
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h1><span style="display:block">說說你</span><span style="display:block">想做的 App</span></h1>
+          <p class="intro">還在整理想法也可以。告訴我誰會使用、目前怎麼做，以及你最想改善哪一步。</p>
+          <p class="direct">也可以直接寫信到 <a class="mail-text" href="#">ailabtw88@gmail.com</a></p>
+        </div>
+        <form class="inq" id="inqForm" novalidate>
+          <label><span class="lt">怎麼稱呼你 <span class="req">必填</span></span>
+            <input name="name" autocomplete="name" placeholder="姓名或暱稱都可以" required>
+          </label>
+          <label><span class="lt">聯絡 Email <span class="req">必填，用於回覆這次需求</span></span>
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label class="full"><span class="lt">你想解決什麼問題 <span class="req">必填</span></span>
+            <textarea name="problem" required placeholder="例：我們每月用 Excel 排班，想先自動整理不能值班的日期。"></textarea>
+          </label>
+          <label class="full"><span class="lt">參考作品或連結 <span class="opt">選填</span></span>
+            <input name="ref" id="refInput" placeholder="例：醫師排班系統，或貼上你喜歡的 App 連結">
+          </label>
+          <label><span class="lt">預算範圍 <span class="opt">選填</span></span>
+            <select name="budget"><option value="">請選擇</option><option>還沒決定</option><option>10 萬以下</option><option>10–30 萬</option><option>30 萬以上</option></select>
+          </label>
+          <label><span class="lt">希望完成時間 <span class="opt">選填</span></span>
+            <select name="timeline"><option value="">請選擇</option><option>還沒決定</option><option>1 個月內</option><option>1–3 個月</option><option>3 個月以上</option></select>
+          </label>
+          <div class="full foot">
+            <a class="tlink plain" href="#privacy">隱私權說明 <span class="arrow">↓</span></a>
+            <button class="btn primary" type="submit">送出專案需求 <span class="arrow">↗</span></button>
+          </div>
+          <div class="full result" aria-live="polite"></div>
+        </form>
+      </div>
+      <details class="privacy" id="privacy">
+        <summary>隱私權說明</summary>
+        <div class="grid">
+          <div><h3>蒐集的資料</h3><p>只有你在表單主動填寫的內容：稱呼、Email、需求說明，以及你選填的參考作品、預算與時程。</p></div>
+          <div><h3>使用目的</h3><p>只用來回覆你的需求、評估合作內容。不會用來寄送廣告，也不會提供給第三方。</p></div>
+          <div><h3>保存與刪除</h3><p>需求討論結束後不再使用。想刪除資料，寫信告訴我，會在收到後處理並回覆你。</p></div>
+          <div><h3>聯絡方式</h3><p>對資料使用有任何疑問，請寫信到 <a class="mail-text" href="#">ailabtw88@gmail.com</a>。</p></div>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<script src="../site.js"></script>
+<script src="../assets/main.js"></script>
+</body>
+</html>

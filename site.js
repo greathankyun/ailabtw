@@ -5,8 +5,8 @@
  *
  * site      信箱、表單、社群連結、公開數據
  * apps      每週小 App 實驗（會自動排序、算出貨數、產生候補名單選單）
- * works     作品（首頁精選＋全部作品）
- * guides    免費教學（首頁「免費教學」區塊）
+ * works     作品（首頁精選＋/works/ 全部作品）
+ * guides    免費教學（/guides/）
  */
 
 window.AILAB = {
@@ -98,7 +98,7 @@ window.AILAB = {
   ],
 
   /*
-   * 作品（首頁「精選作品」與「全部作品」）
+   * 作品（首頁「精選作品」與 /works/）
    *   slug      英文代號，不可重複（之後若做作品詳情頁，網址會是 /works/<slug>）
    *   name      中文名稱      nameEn  英文名稱
    *   featured  true = 放在首頁精選（建議 3 個，依陣列順序）
@@ -172,7 +172,7 @@ window.AILAB = {
   ],
 
   /*
-   * 免費教學（留空陣列時，首頁不顯示這一區）
+   * 免費教學（/guides/ 列表）
    *   name / tagline   標題與一句話說明
    *   url              教學頁位置（放 guides/<slug>/）
    *   images           卡片插圖，建議 2 張去背圖（放 img/guides/）

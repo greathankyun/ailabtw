@@ -1,26 +1,29 @@
 # AILabTW 網站（AI造物所）
 
-一頁式品牌官網：「看得到作品、試得到產品、找得到人討論需求」。純 HTML，不需要安裝任何東西。
+多頁品牌官網：「看得到作品、試得到產品、找得到人討論需求」。純 HTML，不需要安裝或建置任何東西。
 
 ## 檔案
-- `index.html`：網站本體（版面、樣式、程式），平常不用動。
-- `site.js`：**唯一需要編輯的檔案**。信箱、表單、社群連結、作品、每週實驗、公開數據都在這裡。
+- `site.js`：**平常唯一需要編輯的檔案**。信箱、表單、社群連結、作品、教學、每週實驗、公開數據都在這裡。圖片與站內連結都從根目錄寫起（例：`img/works/x.jpg`）。
+- `assets/layout.js`：共用頁首與頁尾。**改選單只改這裡**。
+- `assets/site.css`：共用樣式。
+- `assets/main.js`：共用程式，讀 `site.js` 填進各頁，也處理表單。
 - `img/works/`：作品的真實截圖（16:9，1280×720 左右的 JPG）。`starvoyager-phone.jpg` 是首屏手機畫面。
 - `favicon.svg`、`favicon-180.png`、`og-image.png`：網站圖示和分享預覽圖。
 
-## 首頁區塊（由上到下）
-1. 首屏：主標「把你的想法，做成 App。」＋「聊聊你的想法」＋星航者手機實際畫面
-2. 精選作品（`#works`）：讀 `site.js` 的 `works`，`featured: true` 的放首頁，其餘按「查看全部作品」展開
-3. 服務內容（`#services`）：三種 App 類型，各自連到 `works` 裡同 `kind` 的案例
-4. 合作流程（`#process`）：四個步驟與每步交付物
-5. 免費教學（`#guides`）：讀 `guides`，每篇是 `guides/<slug>/index.html`
-6. 每週小實驗（`#lab`）：讀 `apps`，加上造物週報／候補名單與許願池
-7. 公開數據（`#numbers`）：`site.metrics` 有任何數字才會出現
-8. 關於工作室（`#about`）
-9. 專案洽詢（`#contact`）：表單＋隱私權說明（`#privacy`）
-10. 墨黑收尾區塊與頁尾
+## 頁面
+| 網址 | 內容 |
+|---|---|
+| `/` | 主標、精選作品（`featured: true`）、通往教學／小實驗／服務流程的入口 |
+| `/works/` | 全部作品，讀 `works`。單件連結：`/works/#work-<slug>` |
+| `/guides/` | 教學列表，讀 `guides`；每篇在 `/guides/<slug>/` |
+| `/lab/` | 每週小實驗（`apps`）、造物週報與候補（`#joinForm`）、許願池（`#wish`）、公開數據（`metrics` 有數字才出現） |
+| `/services/` | 三種 App 類型與案例、合作流程（`#process`） |
+| `/about/` | 關於工作室 |
+| `/contact/` | 洽詢表單、隱私權說明（`#privacy`）。`?ref=作品名` 會帶入「參考作品」 |
 
-從作品卡按「我也想做這類工具」會自動把作品名稱帶進洽詢表單的「參考作品」。
+舊的一頁式連結（例如 `/#works`、`/#wish`）由首頁開頭的小程式轉到對應頁面。
+
+新增一頁：複製 `about/index.html`，改標題、說明、網址和 `data-page`，再到 `assets/layout.js` 的 `pages` 加一筆。
 
 ## 新增或更新作品
 在 `works` 加一筆：`slug`（英文）、`name`、`nameEn`、`kind`、`tagline`、`url`、`image`、`featured`。
