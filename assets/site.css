@@ -4,7 +4,7 @@
   --band:#171512; --band-ink:#FCF1E2;
   --sans:"Noto Sans TC","Archivo",system-ui,sans-serif;
   --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
-  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --mono:"JetBrains Mono","Noto Sans TC",ui-monospace,monospace;
   --gut:24px; --r:14px; --r-lg:20px;
 }
 :root[data-theme="dark"]{

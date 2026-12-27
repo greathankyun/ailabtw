@@ -1,7 +1,7 @@
 /* AILabTW promo kit — shared styles. Colors: ink #171512 / orange #FE5300 / cream #FCF1E2 */
 @import url("https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap");
 :root{--ink:#171512;--orange:#FE5300;--cream:#FCF1E2;--cream2:#F3E2CA;--muted:#7A7064;
-  --tc:"Noto Sans TC","Archivo",sans-serif;--en:"Archivo","Noto Sans TC",sans-serif;--mono:"JetBrains Mono",monospace}
+  --tc:"Noto Sans TC","Archivo",sans-serif;--en:"Archivo","Noto Sans TC",sans-serif;--mono:"JetBrains Mono","Noto Sans TC",monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#888;font-family:var(--tc);padding:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
 .frame{position:relative;overflow:hidden;background:var(--cream);color:var(--ink);flex:none;display:flex;flex-direction:column}
