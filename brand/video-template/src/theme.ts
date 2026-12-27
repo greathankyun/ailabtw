@@ -6,9 +6,9 @@ import timing from "./timing.json";
 export const C = {bg: "#FCF1E2", ink: "#171512", sub: "#7A7064", line: "#D9C9B2", brand: "#FE5300", claude: "#D97757", codex: "#108573", user: "#171512", bad: "#D92D20"};
 export const FONT = '"Noto Sans TC Variable", sans-serif';
 export const FPS = 30;
-// 旁白開始前的延遲與結束後的停留；兩者相加約 0.35 秒，就是換段的空檔（Hank 2026-12-27 定案）
+// 旁白開始前的延遲與結束後的停留；兩者加上音檔頭尾的殘音，換段空檔約 0.35 秒（Hank 2026-12-27 定案）
 export const LEAD = 0.12;
-const TAIL = 0.23, OUTRO_TAIL = 0.9;
+const TAIL = 0.17, OUTRO_TAIL = 0.9;
 // 每段秒數跟著旁白長度自動算，最後一段（結尾）多停一下
 const ids = Object.keys(timing).sort();
 export const DUR: Record<string, number> = Object.fromEntries(ids.map((k, i) => [k, LEAD + (timing as Record<string, {dur: number}>)[k].dur + (i === ids.length - 1 ? OUTRO_TAIL : TAIL)]));

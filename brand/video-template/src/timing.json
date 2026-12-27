@@ -1,10 +1,10 @@
 {
  "01": {
-  "dur": 2.12,
+  "dur": 1.98,
   "lines": [
    {
     "text": "你裝的 AI skill",
-    "start": 0.0
+    "start": 0
    },
    {
     "text": "會偷你的密碼嗎？",
@@ -17,7 +17,7 @@
   "lines": [
    {
     "text": "熱門榜上",
-    "start": 0.0
+    "start": 0
    },
    {
     "text": "出現了冒牌的 skill",
@@ -34,15 +34,15 @@
   ]
  },
  "03": {
-  "dur": 3.83,
+  "dur": 3.72,
   "lines": [
    {
     "text": "它會叫你的 AI 執行腳本",
-    "start": 0.0
+    "start": 0
    },
    {
-    "text": "偷 Windows 瀏覽器裡的密碼",
-    "start": 2.03
+    "text": "去偷 Windows 瀏覽器的密碼",
+    "start": 1.92
    }
   ]
  },
@@ -51,7 +51,7 @@
   "lines": [
    {
     "text": "第一",
-    "start": 0.0
+    "start": 0
    },
    {
     "text": "核對完整來源網址",
@@ -72,7 +72,7 @@
   "lines": [
    {
     "text": "第二",
-    "start": 0.0
+    "start": 0
    },
    {
     "text": "打開 SKILL.md",
@@ -89,36 +89,36 @@
   ]
  },
  "06": {
-  "dur": 7.54,
+  "dur": 7.23,
   "lines": [
    {
     "text": "第三",
-    "start": 0.0
+    "start": 0
    },
    {
     "text": "把陌生工具放進沙盒",
-    "start": 0.86
+    "start": 0.81
    },
    {
     "text": "Anthropic 開源的 srt",
-    "start": 2.86
+    "start": 2.75
    },
    {
     "text": "預設不能連網",
-    "start": 4.97
+    "start": 4.92
    },
    {
-    "text": "但還讀得到檔案",
-    "start": 6.35
+    "text": "但還是可以讀檔案",
+    "start": 6.03
    }
   ]
  },
  "07": {
-  "dur": 5.0,
+  "dur": 5,
   "lines": [
    {
     "text": "本週還有 anarlog",
-    "start": 0.0
+    "start": 0
    },
    {
     "text": "轉錄和模型都選本機",
@@ -135,7 +135,7 @@
   "lines": [
    {
     "text": "想要安裝前檢查清單嗎？",
-    "start": 0.0
+    "start": 0
    },
    {
     "text": "留言「檢查」",
@@ -152,7 +152,7 @@
   "lines": [
    {
     "text": "我是 Hank",
-    "start": 0.0
+    "start": 0
    },
    {
     "text": "專門把麻煩事做成小工具",
