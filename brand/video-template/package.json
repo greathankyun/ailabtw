@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "studio": "remotion studio src/index.ts",
-    "check": "tsc -p .",
-    "render": "remotion render src/index.ts film out/film.mp4 --crf=18 --pixel-format=yuv420p --color-space=bt709 --image-format=png",
-    "cover": "remotion still src/index.ts cover out/cover.png"
+    "studio": "node glyphs.mjs && remotion studio src/index.ts",
+    "check": "node glyphs.mjs && tsc -p .",
+    "render": "node glyphs.mjs && remotion render src/index.ts film out/film.mp4 --crf=18 --pixel-format=yuv420p --color-space=bt709 --image-format=png",
+    "cover": "node glyphs.mjs && remotion still src/index.ts cover out/cover.png"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.0",
@@ -19,5 +19,8 @@
     "react-dom": "^19.3.1",
     "remotion": "^4.0.551"
   },
-  "devDependencies": {"@types/react": "^19.3.4", "typescript": "^7.1.2"}
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  }
 }

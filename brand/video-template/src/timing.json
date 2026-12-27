@@ -1,156 +1,170 @@
 {
  "01": {
-  "dur": 3.682,
+  "dur": 2.12,
   "lines": [
    {
-    "text": "AI 做的 App 很醜？",
-    "start": 0
+    "text": "你裝的 AI skill",
+    "start": 0.0
    },
    {
-    "text": "想改個畫面",
-    "start": 1.42
-   },
-   {
-    "text": "還要在兩邊搬圖？",
-    "start": 2.46
+    "text": "會偷你的密碼嗎？",
+    "start": 0.86
    }
   ]
  },
  "02": {
-  "dur": 5.97,
+  "dur": 4.52,
   "lines": [
    {
-    "text": "設定好之後",
-    "start": 0
+    "text": "熱門榜上",
+    "start": 0.0
    },
    {
-    "text": "你只要跟 Claude 說需求",
-    "start": 0.82
+    "text": "出現了冒牌的 skill",
+    "start": 0.62
    },
    {
-    "text": "要做圖、看設計",
-    "start": 2.82
+    "text": "資安公司 JFrog",
+    "start": 2.13
    },
    {
-    "text": "就讓它去找 GPT 的 Codex",
-    "start": 4.04
+    "text": "找到九千多個",
+    "start": 3.42
    }
   ]
  },
  "03": {
-  "dur": 7.559,
+  "dur": 3.83,
   "lines": [
    {
-    "text": "打開 Claude 桌面版的 Code 分頁",
-    "start": 0
+    "text": "它會叫你的 AI 執行腳本",
+    "start": 0.0
    },
    {
-    "text": "裝好 Codex CLI",
-    "start": 1.94
-   },
-   {
-    "text": "用 ChatGPT 登入",
-    "start": 3.82
-   },
-   {
-    "text": "再請 Claude 幫你串起來",
-    "start": 5.7
+    "text": "偷 Windows 瀏覽器裡的密碼",
+    "start": 2.03
    }
   ]
  },
  "04": {
-  "dur": 8.039,
+  "dur": 4.02,
   "lines": [
    {
-    "text": "先讓兩邊各提一版",
-    "start": 0
+    "text": "第一",
+    "start": 0.0
    },
    {
-    "text": "再互相挑毛病",
-    "start": 1.6
+    "text": "核對完整來源網址",
+    "start": 0.71
    },
    {
-    "text": "像是字太小、按鈕不明顯",
-    "start": 2.74
+    "text": "名字一樣",
+    "start": 2.02
    },
    {
-    "text": "先講好規則",
-    "start": 5.06
-   },
-   {
-    "text": "最多只討論兩輪",
-    "start": 6.66
+    "text": "不代表是同一個",
+    "start": 2.94
    }
   ]
  },
  "05": {
-  "dur": 6.8,
+  "dur": 4.96,
   "lines": [
    {
-    "text": "先做一張樣張給你看",
-    "start": 0
+    "text": "第二",
+    "start": 0.0
    },
    {
-    "text": "你點頭了",
-    "start": 1.66
+    "text": "打開 SKILL.md",
+    "start": 0.36
    },
    {
-    "text": "才做整組圖片",
-    "start": 2.54
+    "text": "看到要你執行不明腳本",
+    "start": 2.36
    },
    {
-    "text": "最後要正式上線",
-    "start": 4.12
-   },
-   {
-    "text": "也得先問過你",
-    "start": 5.38
+    "text": "先別裝",
+    "start": 4.21
    }
   ]
  },
  "06": {
-  "dur": 6.381,
+  "dur": 7.54,
   "lines": [
    {
-    "text": "最後，把這套做法",
-    "start": 0
+    "text": "第三",
+    "start": 0.0
    },
    {
-    "text": "存成一個 skill",
-    "start": 1
+    "text": "把陌生工具放進沙盒",
+    "start": 0.86
    },
    {
-    "text": "下次做新專案",
-    "start": 2.44
+    "text": "Anthropic 開源的 srt",
+    "start": 2.86
    },
    {
-    "text": "就能直接套用",
-    "start": 3.66
+    "text": "預設不能連網",
+    "start": 4.97
    },
    {
-    "text": "不用從頭再教一次",
-    "start": 4.6
+    "text": "但還讀得到檔案",
+    "start": 6.35
    }
   ]
  },
  "07": {
-  "dur": 6.024,
+  "dur": 5.0,
+  "lines": [
+   {
+    "text": "本週還有 anarlog",
+    "start": 0.0
+   },
+   {
+    "text": "轉錄和模型都選本機",
+    "start": 1.22
+   },
+   {
+    "text": "會議筆記就留在自己電腦",
+    "start": 3.4
+   }
+  ]
+ },
+ "08": {
+  "dur": 3.41,
+  "lines": [
+   {
+    "text": "想要安裝前檢查清單嗎？",
+    "start": 0.0
+   },
+   {
+    "text": "留言「檢查」",
+    "start": 2.04
+   },
+   {
+    "text": "我傳給你",
+    "start": 2.64
+   }
+  ]
+ },
+ "09": {
+  "dur": 5.93,
   "lines": [
    {
     "text": "我是 Hank",
-    "start": 0
+    "start": 0.0
    },
    {
     "text": "專門把麻煩事做成小工具",
-    "start": 0.56
+    "start": 0.93
    },
    {
     "text": "追蹤我",
-    "start": 2.86
+    "start": 2.97
    },
    {
     "text": "下一個可能就是你需要的",
-    "start": 3.66
+    "start": 3.93
    }
   ]
  }

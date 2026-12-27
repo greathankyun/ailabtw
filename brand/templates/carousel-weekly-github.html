@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>每週 GitHub 趨勢輪播</title>
+<!-- 每週換文字和插圖就好；插圖共用 ../video-template/public/images（Codex 生成）。輸出：node render.js weekly-github -->
+<link rel="stylesheet" href="kit.css">
+<style>
+.post{padding:70px 76px 60px}
+.kicker{text-transform:none}
+.post h2{font-size:88px;line-height:1.18;margin-top:34px}
+.pic{position:absolute}.pic img{width:100%;display:block}
+.pic b{position:absolute;transform:translate(-50%,-56%);font:900 60px/1 var(--tc)}
+.steps{display:grid;gap:24px;margin-top:38px}
+.step{display:grid;grid-template-columns:86px 1fr;gap:28px;align-items:start}
+.step>b{width:80px;height:80px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font:900 48px var(--en)}
+.dark .step>b{background:var(--cream);color:var(--ink)}
+.step span{font:900 52px/1.35 var(--tc)}
+.step small{display:block;font:500 38px/1.5 var(--tc);opacity:.85;margin-top:4px}
+.src{position:absolute;left:76px;right:76px;bottom:116px;font:500 28px/1.5 var(--tc);opacity:.75}
+.two{display:grid;grid-template-columns:1fr 1fr;border:4px solid var(--ink);margin-top:34px}
+.two>div{padding:28px 32px 32px}.two>div+div{background:var(--ink);color:var(--cream)}
+.two h3{font:900 46px/1.3 var(--tc);margin-bottom:12px}
+.two p{font:700 38px/1.55 var(--tc)}
+.cmd{font:700 33px/1.5 var(--mono);background:var(--ink);color:var(--cream);padding:22px 30px;margin-top:26px;white-space:nowrap}
+.meta{font:700 34px/1.6 var(--tc);margin-top:24px}
+</style>
+<body>
+<section class="frame post" data-name="01_封面">
+  <div class="top"><img src="../logo/lockup.svg" alt=""><span class="tag">12/18–12/25</span></div>
+  <div style="margin-top:52px" class="kicker">本週 GitHub 趨勢</div>
+  <h1 style="font-size:114px;margin-top:22px;white-space:nowrap">你裝的 AI skill，<br><em>會偷你的密碼嗎？</em></h1>
+  <div class="pic" style="width:860px;left:170px;bottom:-60px"><img src="../video-template/public/images/user-doubt.png"><b style="left:67.8%;top:66.4%;font-size:74px">skill</b></div>
+  <div class="bot" style="z-index:1">滑動看 →</div>
+</section>
+
+<section class="frame post" data-name="02_發生什麼事">
+  <div class="top"><img src="../logo/lockup.svg" alt=""><span class="tag">本週 GitHub 趨勢</span></div>
+  <h2>熱門榜上，<br><em>混進冒牌 skill</em></h2>
+  <div class="steps" style="grid-template-columns:1fr;gap:30px">
+    <div><span style="font:900 52px/1.4 var(--tc)">名稱跟熱門 skill 一模一樣</span><small style="display:block;font:500 40px/1.55 var(--tc)">出現在 skills.sh 的 Hot 和 Trending 榜，<br>Vercel 在 12/21 發出官方公告。</small></div>
+    <div><span style="font:900 52px/1.4 var(--tc)">資安公司 JFrog 找到<br>約 9,100 個惡意 skill</span><small style="display:block;font:500 40px/1.55 var(--tc)">有些還通過了安全檢查。</small></div>
+  </div>
+  <div class="pic" style="width:500px;left:510px;bottom:130px"><img src="../video-template/public/images/trap-box.png"><b style="left:43.5%;top:66%">skill</b></div>
+  <div class="src">來源：Vercel 公告 12/21、BleepingComputer 12/22</div>
+  <div class="bot"><span>@ailab_tw</span><span class="page">2／7</span></div>
+</section>
+
+<section class="frame post" data-name="03_怎麼偷資料">
+  <div class="top"><img src="../logo/lockup.svg" alt=""><span class="tag">本週 GitHub 趨勢</span></div>
+  <h2>它不自己動手，<br><em>叫你的 AI 去跑</em></h2>
+  <div class="steps">
+    <div class="step"><b>1</b><span>你裝了冒牌 skill</span></div>
+    <div class="step"><b>2</b><span>它指示 AI 執行一段腳本</span></div>
+    <div class="step"><b>3</b><span>腳本在 Windows 上偷資料<small>瀏覽器密碼、登入狀態、錢包資料</small></span></div>
+  </div>
+  <div class="pic" style="width:520px;left:290px;bottom:105px"><img src="../video-template/public/images/bot-trick.png"><b style="left:75.7%;top:67.7%;font-size:48px">skill</b></div>
+  <div class="src">裝過不代表腳本一定跑過。流程示意，來源：Vercel 公告</div>
+  <div class="bot"><span>@ailab_tw</span><span class="page">3／7</span></div>
+</section>
+
+<section class="frame post" data-name="04_安裝前三步">
+  <div class="top"><img src="../logo/lockup.svg" alt=""><span class="tag">本週 GitHub 趨勢</span></div>
+  <h2>安裝前，<br><em>先做這三步</em></h2>
+  <div class="steps" style="gap:34px">
+    <div class="step"><b>1</b><span>核對完整來源<small>看完整網址，或 GitHub 的擁有者和 repo。<br>名字一樣，不代表是同一個。</small></span></div>
+    <div class="step"><b>2</b><span>打開 SKILL.md<small>看到要你執行不明腳本，先別裝。</small></span></div>
+    <div class="step"><b>3</b><span>放進沙盒試跑<small>先不給網路，<br>看它想做什麼。</small></span></div>
+  </div>
+  <div class="pic" style="width:440px;left:600px;bottom:110px"><img src="../video-template/public/images/user-inspect.png"></div>
+  <div class="bot"><span>@ailab_tw</span><span class="page">4／7</span></div>
+</section>
+
+<section class="frame post" data-name="05_沙盒srt">
+  <div class="top"><img src="../logo/lockup.svg" alt=""><span class="tag">本週 GitHub 趨勢</span></div>
+  <h2>沙盒 srt，<br><em>擋什麼、不擋什麼</em></h2>
+  <div class="two"><div><h3>預設有限制</h3><p>連網：禁止<br>寫入：範圍受限</p></div><div><h3>預設不擋</h3><p>讀取：所有檔案<br>要自己設定才會擋</p></div></div>
+  <div class="cmd">npm i -g @anthropic-ai/sandbox-runtime</div>
+  <div class="meta">Anthropic 開源｜Apache-2.0<br>GitHub 約 8.6k 星（12/27）<br>還是研究預覽版<br>Windows 支援是 alpha</div>
+  <div class="pic" style="width:430px;left:580px;bottom:130px"><img src="../video-template/public/images/sandbox-dome.png"><b style="left:48.5%;top:55%;font-size:42px">skill</b></div>
+  <div class="src">來源：GitHub anthropics/sandbox-runtime</div>
+  <div class="bot"><span>@ailab_tw</span><span class="page">5／7</span></div>
+</section>
+
+<section class="frame post" data-name="06_anarlog">
+  <div class="top"><img src="../logo/lockup.svg" alt=""><span class="tag">本週 GitHub 趨勢</span></div>
+  <h2>本週還有 anarlog，<br><em>AI 會議筆記</em></h2>
+  <div class="two"><div><h3>兩項都選本機</h3><p>語音轉錄＋摘要模型<br>內容留在自己電腦</p></div><div><h3>選官方雲端</h3><p>錄音和文字<br>會送到第三方</p></div></div>
+  <div class="meta">開源 MIT｜不用機器人加入會議<br>macOS 是正式版，Windows 和 Linux 是 beta<br>錄音前，先取得與會者同意</div>
+  <div class="pic" style="width:440px;left:560px;bottom:120px"><img src="../video-template/public/images/local-notes.png"></div>
+  <div class="src">來源：GitHub fastrepl/anarlog</div>
+  <div class="bot"><span>@ailab_tw</span><span class="page">6／7</span></div>
+</section>
+
+<section class="frame post dark" data-name="07_留言檢查">
+  <div class="top"><img src="../logo/lockup-dark.svg" alt=""><span class="tag">本週 GitHub 趨勢</span></div>
+  <h1 style="font-size:120px;margin-top:70px">想要安裝前<br>檢查清單嗎？</h1>
+  <p class="sub" style="font-size:52px;opacity:1">留言「檢查」，我傳給你。</p>
+  <div style="margin-top:44px"><span class="cta">追蹤 @ailab_tw</span></div>
+  <div class="pic" style="width:600px;left:420px;bottom:60px"><img src="../video-template/public/images/user-ok.png"></div>
+  <div class="bot"><span>@ailab_tw</span><span class="page" style="visibility:hidden">7／7</span></div>
+</section>
+</body></html>

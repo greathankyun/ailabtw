@@ -16,6 +16,7 @@ Logo 是 Hank 設計的版本，已經轉成乾淨的向量檔，形狀沒有改
 | `pillar-4-progress/` | 公開數據：MRR、本週數字、做對做錯、下週目標 | 1080×1350 |
 | `stories/` | 每個內容支柱一張限動＋開張限動 | 1080×1920 |
 | `project-showcase/` | 介紹你其他作品用的輪播 2 張＋限動 1 張（目前是待補佔位） | 兩種 |
+| `weekly-github/` | 每週 GitHub 趨勢輪播 7 張（和 Reels 同主題） | 1080×1350 |
 | `web/og-image.png` | 網站分享預覽圖 | 1200×630 |
 | `project-starvoyager/` | 星航者作品介紹：輪播 3 張（AI造物所風格）＋限動 1 張，可直接發 | 兩種 |
 
@@ -31,7 +32,7 @@ Logo 是 Hank 設計的版本，已經轉成乾淨的向量檔，形狀沒有改
 
 ## 直式影片版型（video-template/）
 
-IG Reels 用的影片版型：品牌色、logo、字幕、動畫和結尾自我介紹，附一支 55 秒完整範例。做法見 [`video-template/README.md`](video-template/README.md)。
+IG Reels 用的影片版型：品牌色、logo、字幕、動畫和結尾自我介紹，目前內容是「每週 GitHub 趨勢」系列（約 45 秒）。做法見 [`video-template/README.md`](video-template/README.md)。
 
 ## 介紹欄和開張文案
 

@@ -1,8 +1,9 @@
-// 重新輸出所有 PNG：在這個資料夾執行 `node render.js`（需要 Node 和 Playwright：npm i playwright）
+// 重新輸出所有 PNG：在這個資料夾執行 `node render.js`（只輸出一組：`node render.js weekly-github`；CHROME_PATH 可指定瀏覽器）（需要 Node 和 Playwright：npm i playwright）
 // 每個 HTML 裡的 .frame 會輸出成 ../png/<資料夾>/<data-name>.png；logo SVG 輸出成 ../png/logo/*.png
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const here = __dirname, out = path.join(here, '..', 'png'), logoDir = path.join(here, '..', 'logo');
+const only = process.argv[2];
 const groups = {
   'launch-carousel.html': 'launch',
   'carousel-weekly-app.html': 'pillar-1-weekly-app',
@@ -12,6 +13,7 @@ const groups = {
   'stories.html': 'stories',
   'project-showcase.html': 'project-showcase',
   'project-starvoyager.html': 'project-starvoyager',
+  'carousel-weekly-github.html': 'weekly-github',
   'og-image.html': 'web'
 };
 // [svg, width, height, output, transparent background?]
@@ -27,9 +29,9 @@ const logos = [
   ['mark-dark.svg', 1600, 994, 'mark-dark-1600w.png', true]
 ];
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
   const p = await b.newPage({ viewport: { width: 2400, height: 2400 } });
-  for (const [file, dir] of Object.entries(groups)) {
+  for (const [file, dir] of Object.entries(groups).filter(([, d]) => !only || d === only)) {
     fs.mkdirSync(path.join(out, dir), { recursive: true });
     await p.goto('file://' + path.join(here, file));
     await p.evaluate(() => document.fonts.ready);
@@ -41,7 +43,7 @@ const logos = [
     }
   }
   fs.mkdirSync(path.join(out, 'logo'), { recursive: true });
-  for (const [svg, w, h, name, transparent] of logos) {
+  for (const [svg, w, h, name, transparent] of only ? [] : logos) {
     const lp = await b.newPage({ viewport: { width: w, height: h } });
     await lp.goto('file://' + path.join(logoDir, svg));
     await lp.evaluate(([w, h]) => { const s = document.documentElement; s.setAttribute('width', w); s.setAttribute('height', h); }, [w, h]);

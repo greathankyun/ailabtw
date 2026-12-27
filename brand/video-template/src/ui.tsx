@@ -1,10 +1,12 @@
 import type {CSSProperties, ReactNode} from "react";
 import {AbsoluteFill, Easing, Html5Audio, Img, Sequence, getStaticFiles, interpolate, spring, staticFile, useCurrentFrame} from "remotion";
 import timing from "./timing.json";
+import series from "./series.json";
 import {C, DUR, FONT, FPS, LEAD} from "./theme";
 
 type Line = {text: string; start: number};
 const T = timing as Record<string, {dur: number; lines: Line[]}>;
+export const SERIES = series;
 export const img = (n: string) => staticFile(`images/${n}.png`);
 /** 目前段落內的秒數 */
 export const useT = () => useCurrentFrame() / FPS;
@@ -62,7 +64,8 @@ export const Scene = ({id, title, children}: {id: string; title: string[]; child
   return (
     <AbsoluteFill style={{background: C.bg, color: C.ink, fontFamily: FONT}}>
       <div style={{position: "absolute", top: 255, left: 90}}><Brand /></div>
-      <div style={{position: "absolute", top: 262, right: 90, fontSize: 28, fontWeight: 700, color: C.sub}}>流程示意</div>
+      <div style={{position: "absolute", top: 250, right: 80}}><Pill color={C.ink} size={34} style={{padding: "4px 24px 8px"}}>{series.name}</Pill></div>
+      <div style={{position: "absolute", top: 1424, right: 80, fontSize: 32, fontWeight: 700, color: C.sub}}>流程示意</div>
       <div style={{position: "absolute", top: 325, width: "100%", textAlign: "center", fontWeight: 900, fontSize: 80, lineHeight: 1.28, transform: `translateY(${mix(24, 0, ease(t, 0, 0.35))}px)`}}>
         {title[0]}<br /><Mark>{title[1]}</Mark>
       </div>
