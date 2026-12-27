@@ -121,6 +121,7 @@ window.AILAB = {
       kind: "experience",
       tagline: "駕駛太空船探索 1:1 真實尺度的太陽系，從太空百科、宇宙故事到巡航觀賞，邊玩邊學。",
       url: "https://starvoyager.pages.dev",
+      page: "works/starvoyager/",
       image: "img/works/starvoyager.jpg"
     },
     {

@@ -16,6 +16,7 @@
 |---|---|
 | `/` | 主標、精選作品（`featured: true`）、通往教學／小實驗／服務流程的入口、IG 與信箱（`#follow`，帳號名稱由 `site.social` 的連結取得，圖在 `img/ig/`）、週報訂閱（`#weekly`） |
 | `/works/` | 全部作品，讀 `works`。有 `url` 的放大顯示，沒有的收進「準備公開」小卡。單件連結：`/works/#work-<slug>` |
+| `/works/starvoyager/` | 星航者介紹頁，附週報表單。可轉動的黑洞在 `assets/blackhole.js`，只有這頁載入；檔頭的授權聲明要保留 |
 | `/works/handoff/` | 病房交班系統介紹頁，附候補表單 |
 | `/demo/handoff/` | 病房交班系統試玩版。由 `tools/handoff-demo/build.mjs` 產生，**不要直接改**，更新方式見 `tools/handoff-demo/README.md` |
 | `/guides/` | 教學列表，讀 `guides`；每篇在 `/guides/<slug>/` |
