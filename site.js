@@ -125,22 +125,12 @@ window.AILAB = {
       image: "img/works/starvoyager.jpg"
     },
     {
-      slug: "endoscope-sim",
-      name: "內視鏡模擬器",
-      nameEn: "Endoscope Simulator",
-      featured: true,
-      kind: "learning",
-      tagline: "為醫師、住院醫師與醫學生設計的網頁內視鏡練習工具，手機也能當操作部。",
-      url: "https://endoscope-sim.pages.dev",
-      image: "img/works/endoscope-sim.jpg"
-    },
-    {
       slug: "color-match",
-      name: "彩妝色彩鑑定",
+      name: "個人色彩鑑定",
       nameEn: "Color Match",
       featured: true,
       kind: "experience",
-      tagline: "一張素顏自拍找出四季 12 型個人色彩，推薦唇色、腮紅、眼影與底妝。照片只在手機上分析，不上傳。",
+      tagline: "一張素顏照找出你的四季 12 型，彩妝、髮色、穿搭和飾品都有建議，還能下載 PDF 報告。照片只在裝置上分析，不上傳，也不用註冊。",
       url: "https://color-match-ez8.pages.dev",
       image: "img/works/color-match.jpg"
     },
@@ -148,7 +138,7 @@ window.AILAB = {
       slug: "handoff",
       name: "病房交班系統",
       nameEn: "Ward Handoff",
-      featured: false,
+      featured: true,
       kind: "workflow",
       waitlist: true,
       page: "works/handoff/",
