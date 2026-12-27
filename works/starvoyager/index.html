@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>星航者 Starvoyager｜AI造物所</title>
+<meta name="description" content="駕駛太空船，在 1:1 真實尺度的太陽系裡飛行。先用手指轉動這顆黑洞，再打開 App 飛過去。免費，不用下載。">
+<link rel="canonical" href="https://ailabtw.pages.dev/works/starvoyager/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ailabtw.pages.dev/works/starvoyager/">
+<meta property="og:title" content="星航者 Starvoyager｜AI造物所">
+<meta property="og:description" content="駕駛太空船，在 1:1 真實尺度的太陽系裡飛行。先用手指轉動這顆黑洞，再打開 App 飛過去。免費，不用下載。">
+<meta property="og:image" content="https://ailabtw.pages.dev/img/works/starvoyager-blackhole.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../favicon-180.png">
+<script>try{if(localStorage.getItem("ailab-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.p-hero{padding:40px var(--gut) 24px}
+.p-hero h1{font:900 clamp(38px,5vw,68px)/1.18 var(--serif);margin:8px 0 16px}
+.p-hero h1 span{display:inline-block}
+.p-hero .lead{font-size:clamp(17px,1.5vw,19px);color:var(--ink-2);max-width:34em;margin:0 0 24px}
+.p-hero .actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.bh{position:relative;margin-top:32px;border-radius:var(--r-lg);overflow:hidden;background:#000;color:#fff}
+.hole{position:relative;aspect-ratio:16/9;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hole img,.hole canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hole canvas{opacity:0;transition:opacity .6s}
+.hole.live{cursor:grab}.hole.live canvas{opacity:1}.hole.held{cursor:grabbing}
+.hole:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:var(--r-lg)}
+.bh .views{position:absolute;left:20px;right:20px;bottom:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+.bh .views[hidden]{display:none}
+.bh .views button{pointer-events:auto;font:500 15px/1 var(--sans);color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.45);border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer}
+.bh .views button[aria-pressed=true]{background:#fff;color:#171512;border-color:#fff}
+.bh .views button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bh .views span{margin-left:auto;font-size:15px;text-shadow:0 1px 6px #000}
+.cap{font-size:14.5px;color:var(--muted);margin:12px 0 0;max-width:46em}
+.feat img{border-radius:var(--r);border:1px solid var(--soft-line);background:#000;width:100%}
+.feats{display:grid;gap:64px}
+.feat{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.feat:nth-child(even)>div{order:2}.feat:nth-child(even){grid-template-columns:7fr 5fr}
+.feat h2{font:900 clamp(26px,2.8vw,36px)/1.3 var(--serif);margin:0 0 10px;text-wrap:balance}
+.feat p{margin:0;color:var(--ink-2)}
+.feat img.tall{max-width:300px;margin:0 auto}
+.credit{font-size:14.5px;color:var(--muted);margin:24px 0 0}
+@media (max-width:760px){.p-hero{padding-top:24px}.p-hero .actions .btn{width:100%}.bh{margin-top:24px}.hole{aspect-ratio:4/5}.bh .views{left:14px;right:14px;bottom:14px}.bh .views span{order:-1;width:100%;margin:0 0 4px}.feats{gap:48px}.feat,.feat:nth-child(even){grid-template-columns:1fr;gap:18px}.feat:nth-child(even)>div{order:0}}
+</style>
+</head>
+<body>
+<script src="../../assets/layout.js" data-page="works"></script>
+<main>
+  <div class="wrap p-hero">
+    <a class="tlink plain" href="../">← 所有作品</a>
+    <h1><span>星航者</span> <span>Starvoyager</span></h1>
+    <p class="lead">駕駛太空船，在 1:1 真實尺度的太陽系裡飛行。這顆黑洞你可以先轉轉看，再打開 App 飛過去。</p>
+    <div class="actions"><a class="btn primary" href="https://starvoyager.pages.dev" target="_blank" rel="noopener">開啟 App <span class="arrow">↗</span></a><a class="tlink" href="#join">訂閱造物週報</a></div>
+    <div class="bh">
+      <div class="hole" data-blackhole role="group" aria-label="可以轉動的黑洞。左右拖曳，或用方向鍵改變角度">
+        <img src="../../img/works/starvoyager-blackhole.jpg" alt="黑洞：中間全黑，外圍是橘白色的發光氣體盤，後方的光被彎到上方" width="1600" height="900">
+      </div>
+      <div class="views" hidden>
+        <button type="button" data-view="side" aria-pressed="true">側面</button>
+        <button type="button" data-view="top" aria-pressed="false">從上方</button>
+        <button type="button" data-view="near" aria-pressed="false">靠近</button>
+        <span>左右滑動來轉動</span>
+      </div>
+    </div>
+    <p class="cap">上方那道拱其實是黑洞背後的氣體盤。黑洞的重力把光線彎過來，所以從前面也看得到。</p>
+  </div>
+
+  <section>
+    <div class="wrap feats">
+      <article class="feat"><div><h2>星球的大小和距離都是真的</h2><p>行星位置用 NASA JPL 公布的軌道資料計算，天空中有約 1.9 萬顆真實恆星。覺得太遠，可以開自動導航或曲速。</p></div><img src="../../img/works/starvoyager-orbit.jpg" alt="星航者飛行畫面：太空船在地球前方，下方是自動導航、曲速、掃描等按鈕" width="1200" height="675" loading="lazy"></article>
+      <article class="feat"><div><h2>101 個任務，<br>一路飛到銀河中心</h2><p>從國際太空站出發，每個任務都寫清楚做法，也會顯示目前進度。</p></div><img src="../../img/works/starvoyager-missions.jpg" alt="任務面板：第一章星際啟航，列出起飛試車、拜訪國際太空站等任務和做法" width="1200" height="675" loading="lazy"></article>
+      <article class="feat"><div><h2>不想操作，就聽故事</h2><p>〈宇宙的故事〉從大霹靂講起，一共 19 章，有旁白和字幕。</p></div><img src="../../img/works/starvoyager-story.jpg" alt="宇宙的故事第 9 章：約 24 億年前的大氧化事件，下方是字幕和時間線" width="1200" height="675" loading="lazy"></article>
+      <article class="feat"><div><h2>手機能玩，也能當遙控器</h2><p>用手機瀏覽器就能玩。也可以把電腦當大螢幕，掃 QR code 用手機操控。</p></div><img src="../../img/works/starvoyager-phone.jpg" class="tall" alt="星航者的手機畫面" width="720" height="1558" loading="lazy"></article>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <form class="panel join" id="join" data-join novalidate>
+        <div>
+          <h2>有新作品就通知你</h2>
+          <p>留下 Email，新作品和星航者的更新會寫在造物週報裡。</p>
+        </div>
+        <div>
+          <div class="field">
+            <input type="email" name="email" placeholder="你的 Email" autocomplete="email" required aria-label="Email">
+            <button class="btn primary" type="submit">訂閱週報</button>
+          </div>
+          <div class="result" aria-live="polite"></div>
+          <div class="fine">只用來寄造物週報和上線通知，隨時可以退訂。</div>
+        </div>
+      </form>
+      <p class="credit">黑洞的光線算法改寫自 <a href="https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills" target="_blank" rel="noopener">Scott Sun 的開源範例</a>（MIT 授權）。</p>
+    </div>
+  </section>
+</main>
+<script src="../../site.js"></script>
+<script src="../../assets/main.js"></script>
+<script src="../../assets/blackhole.js"></script>
+</body>
+</html>
