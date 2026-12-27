@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>試玩｜病房交班系統</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1f5f8b">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="交班單">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" media="print" onload="this.media='all'">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="theme-scene" aria-hidden="true"><i class="ts-l"></i><i class="ts-r"></i></div>
+<div class="boot" id="bootView">
+  <h1>交班單</h1>
+  <p>載入中…</p>
+  <p class="boot-slow" id="bootSlow" hidden>如果一直停在這個畫面，請按 <b>Ctrl + Shift + R</b> 強制重新整理（手機請把 App 完全關掉再打開）。<br><button type="button" onclick="location.reload()">重新整理</button></p>
+  <p class="boot-slow" id="bootErr"></p>
+</div>
+<script>setTimeout(function(){var b=document.getElementById('bootView');if(b&&!b.hidden)document.getElementById('bootSlow').hidden=false},8000);
+// 程式載入失敗時馬上顯示說明與錯誤內容（方便截圖回報），不用等 8 秒
+window.addEventListener('error',function(e){var b=document.getElementById('bootView');if(!b||b.hidden||(e.target&&e.target.tagName&&e.target.tagName!=='SCRIPT'))return;document.getElementById('bootSlow').hidden=false;var m=document.getElementById('bootErr');if(m&&!m.textContent)m.textContent='錯誤：'+(e.message||(e.target&&e.target.src)||'程式載入失敗');},true)</script>
+<div class="login" id="loginView" hidden>
+  <form id="roleForm">
+    <h1>交班單</h1>
+    <p>請選擇你的身分</p>
+    <div class="err" id="rErr"></div>
+    <button class="role" type="button" data-role="ward"><b>住院醫師</b><span>選擇病房並輸入病房密碼</span></button>
+    <button class="role" type="button" data-role="chief"><b>Fellow</b><span>用個人帳號登入，檢視並編輯所有病人</span></button>
+    <button class="btn ghost linkish" type="button" data-palette-btn>配色</button>
+    <div class="login-ver" data-version></div>
+    <div class="install" data-install-card hidden>
+      <span><b>第一次使用？</b>把交班單安裝到手機主畫面或電腦桌面，之後一鍵開啟。</span>
+      <button class="btn primary" type="button" data-install-btn>📲 安裝 App</button>
+    </div>
+  </form>
+  <form id="loginForm" hidden>
+    <h1>住院醫師登入</h1>
+    <p>選擇病房，輸入該病房的密碼和你的名字。你的名字會記在每一筆修改上。</p>
+    <label class="f">病房<select id="lCode" required><option value="">載入中…</option></select></label>
+    <label class="f">密碼<span class="pw"><input id="lPass" type="password" autocomplete="current-password" required><button type="button" id="lShow">顯示</button></span></label>
+    <label class="f">你的名字<input id="lUser" required maxlength="30" placeholder="例：R2 王醫師"></label>
+    <div class="err" id="lErr"></div>
+    <button class="btn primary" id="lBtn">登入</button>
+    <button class="btn ghost linkish" type="button" data-to-role>← 重新選擇身分</button>
+  </form>
+  <form id="chiefForm" hidden>
+    <h1>Fellow 登入</h1>
+    <p>使用個人帳號登入，可以檢視並直接編輯所有病人。</p>
+    <label class="f">帳號<input id="cUser" autocomplete="username" required></label>
+    <label class="f">密碼<span class="pw"><input id="cPass" type="password" autocomplete="current-password" required><button type="button" id="cShow">顯示</button></span></label>
+    <div class="err" id="cErr"></div>
+    <button class="btn primary" id="cBtn">登入</button>
+    <button class="btn ghost linkish" type="button" id="cPwLogin">🔑 更改密碼</button>
+    <button class="btn ghost linkish" type="button" data-to-role>← 重新選擇身分</button>
+  </form>
+</div>
+<div id="chiefView" hidden>
+<header class="bar"><div class="bar-in">
+  <div class="brand"><span>交班單</span><small id="chiefWho"></small><small class="bar-ver" data-version-short title="目前版本"></small></div>
+  <span class="status" id="cStatus"><i class="led"></i><span>已同步</span></span>
+  <span class="seg mode-seg" role="group" aria-label="檢視或編輯"><button type="button" data-set-mode="view" title="只能看，不會不小心改到">👁 檢視</button><button type="button" data-set-mode="edit" title="可以修改，改了會自動儲存">✏️ 編輯</button></span>
+  <span class="mwrap"><button class="btn primary" id="cPrintBtn" aria-haspopup="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6Z"/></svg>列印全部</button>
+    <div class="menu" data-print-menu hidden>
+      <div class="menu-h">紙張方向（A4）</div>
+      <div class="seg"><button data-set-orient="landscape">橫印</button><button data-set-orient="portrait">直印</button></div>
+      <div class="menu-h">列印時一併印出</div>
+      <label class="menu-ck"><input type="checkbox" data-print-opt="exam"> 檢查</label>
+      <label class="menu-ck"><input type="checkbox" data-print-opt="tx"> 治療</label><label class="menu-ck"><input type="checkbox" data-print-opt="consult"> 會診病人</label><label class="menu-ck"><input type="checkbox" data-print-opt="us"> 腹超追蹤</label>
+      <button class="btn primary menu-go" data-print-go>預覽並列印</button>
+      <div class="menu-note">預覽畫面可拖曳表頭欄線調整欄寬</div>
+    </div></span>
+  <button class="btn" data-extra-btn>顯示檢查／治療</button>
+  <span class="mwrap"><button class="btn ghost" data-layout-btn aria-haspopup="true">版面配置</button>
+    <div class="menu" data-layout-menu hidden>
+      <div class="menu-h">格式</div>
+      <div class="seg"><button data-set-layout="table" title="像紙本交班單，一位病人一列（適合電腦、平板）">電腦版</button><button data-set-layout="single" title="一次只顯示一位病人、欄位由上到下排列，用左邊「病人清單」或上一位／下一位換人（適合手機）">手機版</button></div>
+      <div class="menu-h">顏色</div>
+      <div class="seg"><button data-set-palette="blue">藍色</button><button data-set-palette="coffee">咖啡色</button><button data-set-palette="auto">自動</button></div>
+      <div class="menu-note">自動：白天 06:00–18:00 咖啡色，晚上藍色</div>
+      <label class="menu-sw" data-rail-row><input type="checkbox" role="switch" data-rail-toggle><span class="sw" aria-hidden="true"></span>顯示角色（寬螢幕交班表左邊）</label>
+      <details class="lay-adv" data-lay-adv><summary>細部調整（字級、留白、欄寬比例）</summary></details>
+      <div class="menu-ver" data-version></div>
+    </div></span>
+  <button class="btn ghost" data-install-btn data-install-tb hidden>安裝 App</button>
+  <span class="mwrap"><button class="btn ghost" data-more-btn aria-haspopup="true">☰ 更多</button>
+    <div class="menu more-menu" data-more-menu hidden>
+      <div class="menu-h" data-dir-grp hidden>科內資訊（Fellow）</div>
+      <div class="menu-h" data-dir-grp hidden>其他</div>
+      <button class="menu-item" type="button" data-guide-btn>📖 使用教學</button>
+      <button class="menu-item" type="button" data-demo-btn title="用虛構的示範病人演示交班單，不會動到真正的資料">🎭 示範頁面</button>
+      <button class="menu-item" type="button" id="cShareBtn">🔗 分享</button>
+      <button class="menu-item" type="button" id="cPwBtn">🔑 更改密碼</button>
+      <button class="menu-item" type="button" id="cLogoutBtn">🚪 登出</button>
+    </div></span>
+</div></header>
+<main>
+  <div class="theme-hero" aria-hidden="true"><div class="th-txt"><em class="th-kicker"></em><b data-hero-title>交班單</b><span class="th-rib"><i data-hero-tab>本科病人</i><i data-hero-mode>檢視版</i></span></div></div>
+  <div class="notice install-banner" data-install-banner hidden>
+    <p><b>📲 把交班單安裝成 App</b>　從手機主畫面或電腦桌面一鍵開啟，不用每次找網址。</p>
+    <button class="btn primary" type="button" data-install-btn>安裝</button>
+    <button class="btn ghost" type="button" data-install-later>以後再說</button>
+  </div>
+  <div class="notice warn" id="cErrBox" hidden><p id="cErrText"></p></div>
+  <div class="notice" id="cCarry" hidden>
+    <p id="cCarryText"></p>
+    <button class="btn primary" id="cCarryBtn">帶入病人</button>
+  </div>
+  <div class="wtools">
+  <div class="ptabs" role="tablist" aria-label="本科病人、會診或腹超"><button type="button" role="tab" data-tab="main">本科病人<b data-tab-n="main"></b></button><button type="button" role="tab" data-tab="consult">會診<b data-tab-n="consult"></b></button><button type="button" role="tab" data-tab="us" title="需要追蹤腹部超音波的病人">腹超<b data-tab-n="us"></b></button></div>
+    <section class="meta">
+    <label class="f"><span class="f-t">日期</span><input type="date" id="cDate"></label>
+    <label class="f"><span class="f-t">顯示</span>
+      <select id="cFilter">
+        <option value="all">所有在院病人</option>
+        <option value="open">有未完成待辦</option>
+      </select>
+    </label>
+  </section>
+  </div>
+  <div class="opsbar">
+    <div class="ctools">
+      <button class="btn primary" id="cAddBtn">＋ 新增病人</button>
+      <button class="btn" data-imp-btn>從住院清單新增</button>
+      <button class="btn" data-cimp-btn>從會診清單新增</button>
+      <button class="btn ghost" id="cSortBtn">依病房／床號排序</button>
+    </div>
+    <div class="summary" id="cSummary"></div>
+  </div>
+  <div class="pswitch" data-pswitch hidden></div>
+  <div class="tsplit">
+  <aside class="theme-rail"><button type="button" class="rail-fold" data-rail-fold title="收合角色側欄" aria-label="收合角色側欄">‹</button><i class="rail-pic" aria-hidden="true"></i></aside>
+  <div class="tscroll">
+  <div class="thead" data-thead hidden><span></span><span data-col="info">病人資訊</span><span data-col="dx">診斷</span><span data-col="now">病程與計畫</span><span data-col="todo">待辦／注意事項</span><span class="x-col" data-col="exam">檢查</span><span class="x-col" data-col="tx">治療</span></div>
+  <div id="cWards" class="cw-list"></div>
+  </div>
+  </div>
+  <div class="pswitch pswitch-bot" data-pswitch hidden></div>
+  <div class="us-panel" id="usChief" hidden></div>
+  <div class="foot"><span>所有病人都在這一頁，按上方「編輯」就能修改，畫面每幾秒自動同步，修改紀錄會標註（Fellow）。住院醫師用共用密碼登入也能編輯同一份交班單。</span><span class="ver" data-version></span></div>
+</main>
+</div>
+<div id="appView" hidden>
+<header class="bar"><div class="bar-in">
+  <button class="btn" id="backChief" hidden>← 總覽</button>
+  <div class="brand"><span id="wardName">交班單</span><small id="who"></small><small class="bar-ver" data-version-short title="目前版本"></small></div>
+  <span class="status" id="status"><i class="led"></i><span>已同步</span></span>
+  <span class="seg mode-seg" role="group" aria-label="檢視或編輯"><button type="button" data-set-mode="view" title="只能看，不會不小心改到">👁 檢視</button><button type="button" data-set-mode="edit" title="可以修改，改了會自動儲存">✏️ 編輯</button></span>
+  <button class="btn" id="addBtn">＋ 新增病人</button>
+  <button class="btn" data-imp-btn>從住院清單新增</button>
+    <button class="btn" data-cimp-btn>從會診清單新增</button>
+  <span class="mwrap"><button class="btn primary" id="printBtn" aria-haspopup="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6Z"/></svg>列印交班單</button>
+    <div class="menu" data-print-menu hidden>
+      <div class="menu-h">紙張方向（A4）</div>
+      <div class="seg"><button data-set-orient="landscape">橫印</button><button data-set-orient="portrait">直印</button></div>
+      <div class="menu-h">列印時一併印出</div>
+      <label class="menu-ck"><input type="checkbox" data-print-opt="exam"> 檢查</label>
+      <label class="menu-ck"><input type="checkbox" data-print-opt="tx"> 治療</label><label class="menu-ck"><input type="checkbox" data-print-opt="consult"> 會診病人</label><label class="menu-ck"><input type="checkbox" data-print-opt="us"> 腹超追蹤</label>
+      <button class="btn primary menu-go" data-print-go>預覽並列印</button>
+      <div class="menu-note">預覽畫面可拖曳表頭欄線調整欄寬</div>
+    </div></span>
+  <button class="btn ghost" id="auditBtn">修改紀錄</button>
+  <button class="btn" data-extra-btn>顯示檢查／治療</button>
+  <span class="mwrap"><button class="btn ghost" data-layout-btn aria-haspopup="true">版面配置</button>
+    <div class="menu" data-layout-menu hidden>
+      <div class="menu-h">格式</div>
+      <div class="seg"><button data-set-layout="table" title="像紙本交班單，一位病人一列（適合電腦、平板）">電腦版</button><button data-set-layout="single" title="一次只顯示一位病人、欄位由上到下排列，用左邊「病人清單」或上一位／下一位換人（適合手機）">手機版</button></div>
+      <div class="menu-h">顏色</div>
+      <div class="seg"><button data-set-palette="blue">藍色</button><button data-set-palette="coffee">咖啡色</button><button data-set-palette="auto">自動</button></div>
+      <div class="menu-note">自動：白天 06:00–18:00 咖啡色，晚上藍色</div>
+      <label class="menu-sw" data-rail-row><input type="checkbox" role="switch" data-rail-toggle><span class="sw" aria-hidden="true"></span>顯示角色（寬螢幕交班表左邊）</label>
+      <details class="lay-adv" data-lay-adv><summary>細部調整（字級、留白、欄寬比例）</summary></details>
+      <div class="menu-ver" data-version></div>
+    </div></span>
+  <button class="btn ghost" data-install-btn data-install-tb hidden>安裝 App</button>
+  <span class="mwrap"><button class="btn ghost" data-more-btn aria-haspopup="true">☰ 更多</button>
+    <div class="menu more-menu" data-more-menu hidden>
+      <div class="menu-h" data-dir-grp hidden>科內資訊（Fellow）</div>
+      <div class="menu-h" data-dir-grp hidden>其他</div>
+      <button class="menu-item" type="button" data-guide-btn>📖 使用教學</button>
+      <button class="menu-item" type="button" data-demo-btn title="用虛構的示範病人演示交班單，不會動到真正的資料">🎭 示範頁面</button>
+      <button class="menu-item" type="button" id="shareBtn">🔗 分享</button>
+      <button class="menu-item" type="button" id="logoutBtn">🚪 登出</button>
+    </div></span>
+</div></header>
+<main>
+  <div class="theme-hero" aria-hidden="true"><div class="th-txt"><em class="th-kicker"></em><b data-hero-title>交班單</b><span class="th-rib"><i data-hero-tab>本科病人</i><i data-hero-mode>檢視版</i></span></div></div>
+  <div class="notice install-banner" data-install-banner hidden>
+    <p><b>📲 把交班單安裝成 App</b>　從手機主畫面或電腦桌面一鍵開啟，不用每次找網址。</p>
+    <button class="btn primary" type="button" data-install-btn>安裝</button>
+    <button class="btn ghost" type="button" data-install-later>以後再說</button>
+  </div>
+  <div class="notice" id="carryBox" hidden>
+    <p id="carryText"></p>
+    <button class="btn primary" id="carryBtn">帶入病人</button>
+    <button class="btn" id="blankBtn">從空白開始</button>
+  </div>
+  <div class="notice warn" id="errBox" hidden><p id="errText"></p></div>
+  <div class="wtools">
+  <div class="ptabs" role="tablist" aria-label="本科病人、會診或腹超"><button type="button" role="tab" data-tab="main">本科病人<b data-tab-n="main"></b></button><button type="button" role="tab" data-tab="consult">會診<b data-tab-n="consult"></b></button><button type="button" role="tab" data-tab="us" title="需要追蹤腹部超音波的病人">腹超<b data-tab-n="us"></b></button></div>
+    <section class="meta">
+      <label class="f"><span class="f-t">日期</span><input type="date" id="date"></label>
+    </section>
+  </div>
+  <div class="summary" id="summary"></div>
+  <section class="nap" id="nap" hidden aria-labelledby="napTitle">
+    <header><b id="napTitle">新增病人</b><small>填好按「確認新增」，會依病房／床號自動插入交班單</small><span class="spacer"></span><button class="btn ghost" type="button" id="napClose">取消</button></header>
+    <div class="nap-scan">
+      <div class="ai-drop nap-drop" id="napDrop" tabindex="0">
+        <b>可以按 Ctrl+V 貼上文字或截圖</b>
+        <span>住院清單、待入院清單（門診入）、門診訂床都可以；一次貼好幾位也行</span>
+        <label class="btn">選擇截圖<input type="file" id="napFile" accept="image/*" hidden></label>
+      </div>
+      <div class="nap-paste">
+        <textarea id="napText" rows="3" placeholder="或把複製的文字貼在這裡，再按「讀取」"></textarea>
+        <button class="btn" type="button" id="napRead">讀取</button>
+      </div>
+    </div>
+    <p class="ai-wait" id="napWait" hidden></p>
+    <p class="nap-msg" id="napMsg" hidden></p>
+    <div class="imp-table-wrap nap-wrap"><table class="imp-table nap-table"><thead><tr><th><input type="checkbox" id="napAll" title="全選／全不選" aria-label="全選"></th><th>病房</th><th>床號</th><th>姓名</th><th>病歷號</th><th>性別</th><th>年齡</th><th>診斷</th><th>狀態</th><th></th></tr></thead><tbody id="napRows"></tbody></table></div>
+    <p class="share-warn" id="napWarn" hidden>截圖辨識的<b>姓名可能有錯字</b>，請逐一核對；<b>黃色</b>是沒讀到或看起來不對的欄位。</p>
+    <div class="ai-actions">
+      <button class="btn" type="button" id="napMore">＋ 再加一位</button>
+      <span class="nap-hint">一次加好幾位新病人用這裡就好，不會動到交班單上原本的病人；要貼<b>整份</b>住院清單比對誰出院，才用「從住院清單新增」。</span>
+      <span class="spacer"></span>
+      <button class="btn primary" type="button" id="napGo">確認新增</button>
+    </div>
+  </section>
+  <div class="pswitch" data-pswitch hidden></div>
+  <div class="tsplit">
+  <aside class="theme-rail"><button type="button" class="rail-fold" data-rail-fold title="收合角色側欄" aria-label="收合角色側欄">‹</button><i class="rail-pic" aria-hidden="true"></i></aside>
+  <div class="tscroll">
+  <div class="thead" data-thead hidden><span></span><span data-col="info">病人資訊</span><span data-col="dx">診斷</span><span data-col="now">病程與計畫</span><span data-col="todo">待辦／注意事項</span><span class="x-col" data-col="exam">檢查</span><span class="x-col" data-col="tx">治療</span></div>
+  <div id="list"></div>
+  </div>
+  </div>
+  <div class="pswitch pswitch-bot" data-pswitch hidden></div>
+  <div class="us-panel" id="usWard" hidden></div>
+  <div class="foot">
+    <span>大家看到的是同一份交班單，畫面每幾秒會自動同步。</span>
+    <span>交班資料會在保留期限後自動刪除。</span>
+    <span class="ver" data-version></span>
+  </div>
+</main>
+<aside class="drawer" id="drawer" hidden>
+  <header><span>修改紀錄 · <span id="auditDate"></span></span><button class="btn ghost" id="drawerClose">關閉</button></header>
+  <div class="trash-box" id="trashBox" hidden><h4>這一天刪除的病人（30 天內可復原）</h4><ul id="trashList"></ul></div>
+  <ol id="auditList"></ol>
+</aside>
+</div>
+<div class="overlay" id="dirView" hidden>
+  <div class="sheet dir-sheet" role="dialog" aria-modal="true" aria-labelledby="dirTitle">
+    <header><span id="dirTitle">通訊錄</span><button class="btn ghost" type="button" id="dirClose">關閉</button></header>
+    <div class="seg dir-seg" role="tablist"><button type="button" data-dir-tab="contacts">📞 通訊錄</button><button type="button" data-dir-tab="schedule">📅 活動總表</button></div>
+    <input type="search" id="dirSearch" placeholder="搜尋姓名、單位或分機" autocomplete="off">
+    <div id="dirBody" class="dir-body"></div>
+  </div>
+</div>
+<div class="overlay" id="shareView" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <header><span id="shareTitle">分享交班單</span><button class="btn ghost" id="shareClose">關閉</button></header>
+    <p class="share-sub">同事掃描 QR Code 或打開連結，選擇身分後輸入密碼就能登入；在登入頁按「📲 安裝 App」就能安裝到主畫面。</p>
+    <div class="qr" id="qr" aria-label="交班單連結 QR Code"></div>
+    <div class="share-code" id="shareCodeLine">打開後會自動選好病房：<b id="shareCode"></b></div>
+    <label class="f">連結
+      <span class="copyrow"><input id="shareUrl" readonly><button class="btn" type="button" id="copyBtn">複製</button></span>
+    </label>
+    <button class="btn primary" type="button" id="nativeShare" hidden>用 LINE 或其他 App 分享</button>
+    <p class="share-warn">密碼沒有包含在連結裡。請當面或私訊告訴同事，不要貼在群組。</p>
+  </div>
+</div>
+<div class="overlay" id="histView" hidden>
+  <div class="sheet hist-sheet" role="dialog" aria-modal="true" aria-labelledby="histTitle">
+    <header><span id="histTitle">找回舊資料</span><button class="btn ghost" type="button" id="histClose">關閉</button></header>
+    <p class="share-sub" id="histFor"></p>
+    <p class="share-sub">「補回空白欄位」只會填入目前空白的欄位，已經寫的內容不會被蓋掉；未完成的待辦目前沒有的會一起加回來。</p>
+    <div id="histList"></div>
+  </div>
+</div>
+<div class="overlay" id="cfView" hidden>
+  <div class="sheet hist-sheet cf-sheet" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+    <header><span id="cfTitle">⚠ 這一格剛被別人改過</span><span class="cf-more" id="cfMore"></span></header>
+    <p class="share-sub" id="cfFor"></p>
+    <div class="cf-cols">
+      <label class="cf-col"><span>對方的版本（目前存在伺服器上）</span><textarea id="cfTheirs" readonly></textarea></label>
+      <label class="cf-col"><span>你的版本（可以直接修改）</span><textarea id="cfMine"></textarea></label>
+    </div>
+    <div class="cf-acts">
+      <button class="btn" type="button" id="cfMerge" title="以你的版本為主，把對方有、你沒有的行接在後面；接好之後可以再修改">合併：補上對方多寫的行</button>
+      <span class="spacer"></span>
+      <button class="btn" type="button" id="cfUseTheirs">用對方的版本</button>
+      <button class="btn primary" type="button" id="cfUseMine">儲存右邊的版本</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="chView" hidden>
+  <div class="sheet hist-sheet ch-sheet" role="dialog" aria-modal="true" aria-labelledby="chTitle">
+    <header><span id="chTitle">📚 歷史會診</span><button class="btn ghost" type="button" id="chClose">關閉</button></header>
+    <p class="share-sub" id="chFor"></p>
+    <input type="search" id="chQ" class="ch-q" placeholder="搜尋姓名、病歷號、病房、診斷或內容" aria-label="搜尋歷史會診">
+    <div id="chList"></div>
+  </div>
+</div>
+<div class="overlay" id="ushView" hidden>
+  <div class="sheet hist-sheet ch-sheet" role="dialog" aria-modal="true" aria-labelledby="ushTitle">
+    <header><span id="ushTitle">📚 腹超歷史紀錄</span><button class="btn ghost" type="button" id="ushClose">關閉</button></header>
+    <p class="share-sub" id="ushFor"></p>
+    <input type="search" id="ushQ" class="ch-q" placeholder="搜尋姓名、病歷號、病房、診斷、病史或筆記" aria-label="搜尋腹超歷史紀錄">
+    <div id="ushList"></div>
+  </div>
+</div>
+<div class="overlay" id="pwView" hidden>
+  <div class="sheet pw-sheet" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <header><span id="pwTitle">🔑 更改密碼</span><button class="btn ghost" type="button" id="pwClose">關閉</button></header>
+    <form id="pwForm" class="pw-form">
+      <p class="share-sub" id="pwFor"></p>
+      <label class="f" id="pwUserWrap" hidden>帳號<input id="pwUser" autocomplete="username"></label>
+      <label class="f">目前的密碼<input id="pwOld" type="password" autocomplete="current-password" required></label>
+      <label class="f">新密碼（至少 6 個字元）<input id="pwNew" type="password" autocomplete="new-password" minlength="6" required></label>
+      <label class="f">再輸入一次新密碼<input id="pwNew2" type="password" autocomplete="new-password" minlength="6" required></label>
+      <label class="pw-show"><input type="checkbox" id="pwShow"> 顯示密碼</label>
+      <p class="err" id="pwMsg" role="alert"></p>
+      <button class="btn primary" id="pwBtn">儲存新密碼</button>
+    </form>
+  </div>
+</div>
+<div class="guide-view" id="guideView" hidden><iframe id="guideFrame" title="使用教學"></iframe></div>
+<div class="overlay" id="instView" hidden>
+  <div class="sheet inst-sheet" role="dialog" aria-modal="true" aria-labelledby="instTitle">
+    <header><span id="instTitle">安裝成 App</span><button class="btn ghost" type="button" id="instClose">關閉</button></header>
+    <p class="share-sub" id="instFor"></p>
+    <div id="instSteps"></div>
+    <details class="inst-more"><summary>其他裝置的安裝方式</summary><div id="instOthers"></div></details>
+    <p class="share-warn">安裝後是同一個網站，資料不會存在手機裡；更新會自動套用。</p>
+  </div>
+</div>
+<div class="overlay" id="impView" hidden>
+  <div class="sheet imp-sheet" role="dialog" aria-modal="true" aria-labelledby="impTitle">
+    <header><span id="impTitle">從住院清單新增病人</span><button class="btn ghost" type="button" id="impClose">關閉</button></header>
+    <div id="impStepPick">
+      <div class="ai-drop" id="impDrop" tabindex="0">
+        <b>按 Ctrl+V 貼上住院清單</b>
+        <span>可以貼上從醫院系統<b>複製的文字</b>（最準確），或貼上<b>截圖</b></span>
+        <label class="btn">選擇截圖<input type="file" id="impFile" accept="image/*" hidden></label>
+      </div>
+      <textarea id="impText" rows="4" placeholder="也可以把複製的清單文字貼在這裡，再按「讀取清單」"></textarea>
+      <div class="ai-actions"><span class="nap-msg" id="impPickMsg" hidden></span><span class="spacer"></span><button class="btn primary" type="button" id="impRead">讀取清單</button></div>
+      <p class="share-warn">截圖辨識在這台電腦的瀏覽器裡進行，不會上傳到任何地方。第一次使用需要下載辨識資料（約 8 MB）。</p>
+    </div>
+    <div id="impStepWait" hidden><p class="ai-wait" id="impWaitText">辨識中…</p></div>
+    <div id="impStepReview" hidden>
+      <div class="imp-kind" role="radiogroup" aria-label="這份清單是">
+        <span>這份是：</span>
+        <label><input type="radio" name="impKind" value="full" checked> <b>完整</b>住院清單（比對誰已經出院）</label>
+        <label><input type="radio" name="impKind" value="part"> 只有<b>部分</b>病人（只新增，不問其他人是否出院）</label>
+      </div>
+      <p class="imp-sum" id="impSum"></p>
+      <div class="imp-miss" id="impMissBox" hidden>
+        <div class="imp-miss-h">⚠ 交班單上有、但這次清單裡<b>沒有</b>（或重複）的病人 <span id="impMissN"></span></div>
+        <p class="imp-miss-sub">可能已經出院或轉出，只是交班單還沒標記；也可能是之前辨識錯誤而重複新增。請逐位選「仍在院」或「出院」，出院要選<b>出院日期</b>（預設是這張交班單的日期 <b id="impMissDate"></b>，可以改）。沒有選的維持原樣。</p>
+        <div class="imp-bulk"><button class="btn ghost" type="button" data-imp-set="miss" data-v="0">全部仍在院</button><button class="btn ghost" type="button" data-imp-set="miss" data-v="1">全部出院</button><span class="spacer"></span><label>出院日期全部改成 <input type="date" id="impMissAllDate"></label></div>
+        <div class="imp-table-wrap short"><table class="imp-table"><thead><tr><th>確認</th><th>病房床號</th><th>姓名</th><th>病歷號</th><th>備註</th></tr></thead><tbody id="impMiss"></tbody></table></div>
+      </div>
+      <div class="imp-bulk" id="impBulkNew"><span>新病人</span><button class="btn ghost" type="button" data-imp-set="new" data-v="1">全選</button><button class="btn ghost" type="button" data-imp-set="new" data-v="0">全不選</button></div>
+      <div class="imp-table-wrap"><table class="imp-table"><thead><tr><th><input type="checkbox" id="impAllNew" title="全選／全不選新病人" aria-label="全選新病人"></th><th>病房</th><th>床號</th><th>姓名</th><th>病歷號</th><th>性別</th><th>年齡</th><th>狀態</th></tr></thead><tbody id="impRows"></tbody></table></div>
+      <p class="share-warn" id="impWarn" hidden>截圖辨識的<b>姓名可能有錯字</b>，請逐一核對；<b>黃色</b>是沒讀到或看起來不對的欄位。新增前可以直接修改。</p>
+      <div class="ai-actions">
+        <button class="btn" type="button" id="impAgain">重新貼上</button>
+        <span class="spacer"></span>
+        <button class="btn primary" type="button" id="impGo">新增</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="cimpView" hidden>
+  <div class="sheet imp-sheet" role="dialog" aria-modal="true" aria-labelledby="cimpTitle">
+    <header><span id="cimpTitle">從會診清單新增會診病人</span><button class="btn ghost" type="button" id="cimpClose">關閉</button></header>
+    <div id="cimpStepPick">
+      <div class="ai-drop" id="cimpDrop" tabindex="0">
+        <b>按 Ctrl+V 貼上<span id="cimpHintUs" hidden>住院清單或</span>照會清單</b>
+        <span>可以貼上從照會系統<b>複製的文字</b>（最準確），或貼上<b>截圖</b></span>
+        <label class="btn">選擇截圖<input type="file" id="cimpFile" accept="image/*" hidden></label>
+      </div>
+      <textarea id="cimpText" rows="4" placeholder="也可以把複製的清單文字貼在這裡"></textarea>
+      <div class="cimp-sheet" id="cimpPickSheet" hidden><span>或者</span><button class="btn" type="button" id="cimpSheetBtn">從今天交班單上的病人挑選</button></div>
+      <p class="share-warn">只會讀出病房、床號、姓名、病歷號、性別、年齡（開單單位的「B4-15-02」會變成病房 B4、床號 152）。截圖辨識在這台電腦的瀏覽器裡進行，不會上傳。</p>
+    </div>
+    <div id="cimpStepWait" hidden><p class="ai-wait" id="cimpWaitText">辨識中…</p></div>
+    <div id="cimpStepReview" hidden>
+      <p class="imp-sum" id="cimpSum"></p>
+      <div class="imp-table-wrap"><table class="imp-table"><thead><tr><th><input type="checkbox" id="cimpAll" title="全選／全不選" aria-label="全選"></th><th>病房</th><th>床號</th><th>姓名</th><th>病歷號</th><th>性別</th><th>年齡</th><th>狀態</th></tr></thead><tbody id="cimpRows"></tbody></table></div>
+      <p class="share-warn" id="cimpWarn" hidden>截圖辨識的<b>姓名可能有錯字</b>，請逐一核對；<b>黃色</b>是沒讀到或看起來不對的欄位。新增前可以直接修改。</p>
+      <div class="ai-actions">
+        <button class="btn" type="button" id="cimpAgain">重新貼上</button>
+        <span class="spacer"></span>
+        <button class="btn primary" type="button" id="cimpGo">新增</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="aiView" hidden>
+  <div class="sheet ai-sheet" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+    <header><span id="aiTitle">截圖帶入檢查</span><button class="btn ghost" type="button" id="aiClose">關閉</button></header>
+    <p class="share-sub" id="aiFor"></p>
+    <div id="aiStepPick">
+      <div class="ai-drop" id="aiDrop" tabindex="0">
+        <b>按 Ctrl+V 貼上截圖</b>
+        <span>或把圖片拖到這裡</span>
+        <label class="btn">選擇圖片／拍照<input type="file" id="aiFile" accept="image/*" hidden></label>
+      </div>
+      <p class="share-warn">只會送出你在下一步框選的範圍。請盡量只框檢查數值，不要框到姓名、病歷號。</p>
+    </div>
+    <div id="aiStepCrop" hidden>
+      <p class="ai-hint">用滑鼠或手指<b>框出要辨識的範圍</b>；不框就送出整張圖。</p>
+      <div class="ai-canvas-wrap"><canvas id="aiCanvas"></canvas></div>
+      <div class="ai-actions">
+        <button class="btn" type="button" id="aiRepick">換一張圖</button>
+        <button class="btn ghost" type="button" id="aiClear" hidden>清除框選</button>
+        <span class="spacer"></span>
+        <button class="btn primary" type="button" id="aiGo">辨識整張</button>
+      </div>
+    </div>
+    <div id="aiStepWait" hidden><p class="ai-wait">辨識中…（約 5–30 秒）</p></div>
+    <div id="aiStepResult" hidden>
+      <label class="f">辨識結果（可以直接修改，請核對數值）<textarea id="aiText" rows="7"></textarea></label>
+      <div class="ai-current" id="aiCurrentWrap"><span>目前的檢查欄：</span><pre id="aiCurrent"></pre></div>
+      <div class="ai-actions">
+        <button class="btn" type="button" id="aiBack">重新框選</button>
+        <span class="spacer"></span>
+        <button class="btn" type="button" id="aiReplace">取代檢查欄</button>
+        <button class="btn primary" type="button" id="aiAppend">加到檢查欄後面</button>
+      </div>
+    </div>
+    <div class="err" id="aiErr"></div>
+  </div>
+</div>
+<section id="print"></section>
+<div class="pv" id="printPreview" hidden role="dialog" aria-modal="true" aria-label="列印預覽">
+  <div class="pv-bar">
+    <b>列印預覽</b>
+    <span class="seg"><button type="button" data-set-orient="landscape">橫印</button><button type="button" data-set-orient="portrait">直印</button></span>
+    <label class="menu-ck"><input type="checkbox" data-print-opt="exam"> 檢查</label>
+    <label class="menu-ck"><input type="checkbox" data-print-opt="tx"> 治療</label><label class="menu-ck"><input type="checkbox" data-print-opt="consult"> 會診病人</label><label class="menu-ck"><input type="checkbox" data-print-opt="us"> 腹超追蹤</label>
+    <span class="pv-hint">拖曳表頭的欄線調整欄寬（直印、橫印分開記在這台裝置）</span>
+    <button type="button" class="btn ghost" data-pv-reset>恢復預設欄寬</button>
+    <button type="button" class="btn" data-pv-close>關閉</button>
+    <button type="button" class="btn primary" data-pv-print>列印</button>
+  </div>
+  <div class="pv-scroll"><div class="pv-paper" id="pvPaper"></div></div>
+</div>
+<div class="upd-bar" id="updBar" hidden role="status">
+  <span>🔄 有新版本 <b id="updVer"></b>，停手幾秒就會自動更新（打字中不會打斷）</span>
+  <button class="btn primary" type="button" id="updNow">立即更新</button>
+</div>
+<button type="button" class="to-top" id="toTop" hidden title="回到頁首" aria-label="回到頁首">↑<span>頁首</span></button>
+<nav class="pnav" id="pnav" hidden aria-label="病人清單">
+  <button type="button" class="pnav-tab" id="pnavTab" aria-expanded="false">病人清單</button>
+  <div class="pnav-panel">
+    <div class="pnav-top"><span id="pnavN"></span></div>
+    <ol id="pnavList"></ol>
+  </div>
+</nav>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

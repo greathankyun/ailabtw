@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>病房交班系統 Ward Handoff｜AI造物所</title>
+<meta name="description" content="同一份交班單多人一起編輯，前一天的在院病人自動帶入，待辦逐項打勾，還能印成 A4。可以直接試玩，示範病人全是虛構的。">
+<link rel="canonical" href="https://ailabtw.pages.dev/works/handoff/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ailabtw.pages.dev/works/handoff/">
+<meta property="og:title" content="病房交班系統 Ward Handoff｜AI造物所">
+<meta property="og:description" content="同一份交班單多人一起編輯，前一天的在院病人自動帶入，待辦逐項打勾，還能印成 A4。可以直接試玩，示範病人全是虛構的。">
+<meta property="og:image" content="https://ailabtw.pages.dev/img/works/handoff.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../favicon-180.png">
+<script>try{if(localStorage.getItem("ailab-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.p-hero{padding:40px var(--gut) 24px}
+.p-hero h1{font:900 clamp(38px,5vw,68px)/1.18 var(--serif);margin:8px 0 16px}
+.p-hero h1 span{display:inline-block}
+.p-hero .lead{font-size:clamp(17px,1.5vw,19px);color:var(--ink-2);max-width:34em;margin:0 0 24px}
+.p-hero .actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.p-hero .shot{display:block;margin-top:36px}
+.shot img,.feat img{border-radius:var(--r);border:1px solid var(--soft-line);background:#fff;width:100%}
+.cap{font-size:14.5px;color:var(--muted);margin:12px 0 0}
+.feats{display:grid;gap:64px}
+.feat{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.feat:nth-child(even)>div{order:2}.feat:nth-child(even){grid-template-columns:7fr 5fr}
+.feat h2{font:900 clamp(26px,2.8vw,36px)/1.3 var(--serif);margin:0 0 10px;text-wrap:balance}
+.feat p{margin:0;color:var(--ink-2)}
+.feat img.tall{max-width:300px;margin:0 auto}
+.join input[name=want]{display:none}
+@media (max-width:760px){.p-hero{padding-top:24px}.p-hero .actions .btn{width:100%}.feats{gap:48px}.feat,.feat:nth-child(even){grid-template-columns:1fr;gap:18px}.feat:nth-child(even)>div{order:0}}
+</style>
+</head>
+<body>
+<script src="../../assets/layout.js" data-page="works"></script>
+<main>
+  <div class="wrap p-hero">
+    <a class="tlink plain" href="../">← 所有作品</a>
+    <h1><span>病房交班系統</span> <span>Ward Handoff</span></h1>
+    <p class="lead">整個病房共用一份交班單。昨天寫過的不用重抄，誰改了什麼看得到，交班前能直接印出來。</p>
+    <div class="actions"><a class="btn primary" href="../../demo/handoff/">試玩示範 <span class="arrow">↗</span></a><a class="tlink" href="#join">加入候補</a></div>
+    <a class="shot" href="../../demo/handoff/" aria-label="開啟試玩示範"><img src="../../img/works/handoff.jpg" alt="交班單實際畫面：每位病人一列，有診斷、病程與計畫、待辦、檢查和治療" width="1600" height="900"></a>
+    <p class="cap">本頁畫面和試玩版的病人全是虛構的。試玩版不用註冊，修改只留在你的畫面，關掉就還原。</p>
+  </div>
+
+  <section>
+    <div class="wrap feats">
+      <article class="feat"><div><h2>大家改的是同一份</h2><p>多人可以同時編輯，畫面每幾秒自動同步。別人正在寫哪一格會標出來，每次修改也留下是誰、什麼時候改的。</p></div><img src="../../img/works/handoff-coedit.jpg" alt="林住院醫師正在編輯陳小美的病程與計畫，該格以紫色框標示" width="1200" height="675" loading="lazy"></article>
+      <article class="feat"><div><h2>昨天的內容，今天接著寫</h2><p>前一天還在院的病人會自動帶入，不用重抄。待辦一項一項打勾，過敏這類注意事項另外標出來。</p></div><img src="../../img/works/handoff-todo.jpg" alt="待辦清單與注意事項：追蹤今日 BUN／Cr、衛教口服補液已完成、對 Penicillin 過敏" width="1200" height="675" loading="lazy"></article>
+      <article class="feat"><div><h2>要紙本，就印成 A4</h2><p>橫印、直印都可以，欄寬能先在預覽畫面調好。列印時可以把姓名去識別化。</p></div><img src="../../img/works/handoff-print.jpg" alt="A4 橫印預覽畫面，姓名已去識別化" width="1200" height="675" loading="lazy"></article>
+      <article class="feat"><div><h2>手機上一次看一位</h2><p>查房時用手機打開，一次顯示一位病人，左右切換。電腦、平板和手機看到的是同一份。</p></div><img src="../../img/works/handoff-phone.jpg" class="tall" alt="手機版交班單，一次顯示一位病人" width="780" height="1300" loading="lazy"></article>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <form class="panel join" id="join" data-join novalidate>
+        <div>
+          <h2>想在你的單位用？</h2>
+          <p>留下 Email，開放使用時第一個通知你。欄位和流程也可以依科別或單位調整，做成<a href="../../contact/?ref=%E7%97%85%E6%88%BF%E4%BA%A4%E7%8F%AD%E7%B3%BB%E7%B5%B1">客製化版本</a>。</p>
+        </div>
+        <div>
+          <div class="field">
+            <input type="email" name="email" placeholder="你的 Email" autocomplete="email" required aria-label="Email">
+            <button class="btn primary" type="submit">加入候補</button>
+          </div>
+          <input type="checkbox" name="want" value="病房交班系統" checked hidden>
+          <div class="result" aria-live="polite"></div>
+          <div class="fine">只用來寄造物週報和上線通知，隨時可以退訂。</div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="../../site.js"></script>
+<script src="../../assets/main.js"></script>
+</body>
+</html>
