@@ -16,6 +16,8 @@
 |---|---|
 | `/` | 主標、精選作品（`featured: true`）、通往教學／小實驗／服務流程的入口、IG 與信箱（`#follow`，帳號名稱由 `site.social` 的連結取得，圖在 `img/ig/`）、週報訂閱（`#weekly`） |
 | `/works/` | 全部作品，讀 `works`。有 `url` 的放大顯示，沒有的收進「準備公開」小卡。單件連結：`/works/#work-<slug>` |
+| `/works/handoff/` | 病房交班系統介紹頁，附候補表單 |
+| `/demo/handoff/` | 病房交班系統試玩版。由 `tools/handoff-demo/build.mjs` 產生，**不要直接改**，更新方式見 `tools/handoff-demo/README.md` |
 | `/guides/` | 教學列表，讀 `guides`；每篇在 `/guides/<slug>/` |
 | `/lab/` | 每週小實驗（`apps`）、造物週報與候補（`#joinForm`）、許願池（`#wish`）、公開數據（`metrics` 有數字才出現） |
 | `/services/` | 三種 App 類型與案例、合作流程（`#process`） |
@@ -29,7 +31,8 @@
 ## 新增或更新作品
 在 `works` 加一筆：`slug`（英文）、`name`、`nameEn`、`kind`、`tagline`、`url`、`image`、`featured`。
 - `url` 留空：作品頁收進「準備公開」小卡，不需要 `image`。
-- `waitlist: true`（`url` 留空、`image` 必填）：放大顯示，按鈕是「加入候補」，連到 `/lab/?want=<slug>#joinForm` 並先勾好該項目。
+- `waitlist: true`：多一個「加入候補」按鈕，連到 `/lab/?want=<slug>#joinForm` 並先勾好該項目。
+- `page`：作品的介紹頁，例如 `works/handoff/`。
 - 截圖請用真實畫面；有個資的請改成虛構資料。
 
 ## 新增教學

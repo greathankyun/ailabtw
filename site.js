@@ -109,8 +109,8 @@ window.AILAB = {
    *   url       開啟 App 的網址。留空 = 尚未公開，卡片顯示「即將公開」，按鈕改成「詢問這類工具」
    *   image     16:9 真實截圖（放 img/works/）
    *   cta       開啟按鈕文字，預設「開啟 App」
-   *   waitlist  true = 還不能直接打開，但有截圖且開放候補：放大顯示，主按鈕「加入候補」，
-   *             並自動出現在 /lab/ 名單的勾選項目（此時 url 留空、image 必填）
+   *   waitlist  true = 開放候補：多一個「加入候補」按鈕，並自動出現在 /lab/ 名單的勾選項目（image 必填）
+   *   page      介紹頁位置（例：works/handoff/）。有填的話，圖片和標題會連到介紹頁
    */
   works: [
     {
@@ -150,8 +150,10 @@ window.AILAB = {
       featured: false,
       kind: "workflow",
       waitlist: true,
-      tagline: "同一份交班單多人一起編輯，前一天的在院病人自動帶入，待辦逐項打勾，還能印成 A4。可依科別或單位調整成客製化版本。畫面為虛構示範資料。",
-      url: "",
+      page: "works/handoff/",
+      cta: "試玩示範",
+      tagline: "同一份交班單多人一起編輯，前一天的在院病人自動帶入，待辦逐項打勾，還能印成 A4。可依科別或單位調整成客製化版本。示範病人全是虛構的。",
+      url: "demo/handoff/",
       image: "img/works/handoff.jpg"
     },
     {
