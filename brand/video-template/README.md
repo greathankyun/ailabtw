@@ -21,7 +21,8 @@ IG Reels 用，1080×1920、30fps，用 Remotion（React）製作。裡面的六
 5. **旁白**：Hank 要求用他的聲音時，用本機的 `hank-voice` skill，原速、不放慢。每段存成 `public/voice/01.wav`、`02.wav`…，唸錯只重做那一段。結尾那句用 seed 7 效果最好。
 6. **對字幕**：用 `hank-voice` 的 `align.py` 產生 `src/timing.json`。
 7. **檢查**：請 Codex 看各段截圖挑錯，修正後輸出；再確認旁白沒漏字、字幕對得上、沒有東西重疊。
-8. **交件**：給 Hank 看成品。發文由 Hank 自己決定。
+8. **首圖**：每支影片都要做一張專用首圖，不從影片畫面截（見下方「首圖」）。
+9. **交件**：成品影片和首圖一起給 Hank 看。發文由 Hank 自己決定。
 
 沒有旁白檔時會自動靜音，可以先看畫面。
 
@@ -35,11 +36,22 @@ IG Reels 用，1080×1920、30fps，用 Remotion（React）製作。裡面的六
 | `src/captions.json` | 每段字幕怎麼斷句 |
 | `src/timing.json` | 每句字幕的開始秒數（由 `align.py` 產生，不手改） |
 | `src/script.json` | 標題與旁白文字（用來預先載入字型） |
+| `src/cover.json` | 首圖的標題、插圖檔名、角色標籤，每支影片都要改 |
+| `src/cover.tsx` | 首圖版面，通常不用改 |
 | `src/Root.tsx` | 段落順序；增減段落時要改 `all`，並讓 `DUR` 的編號一致 |
 | `src/ui.tsx` | 共用零件：標題列、字幕、logo、彈出動畫 |
 
 - 每段秒數 ≈ 0.4 秒開頭 ＋ 旁白長度 ＋ 0.6 秒以上的停留。
 - 結尾固定用編號 `07`。段落數改變時，`src/outro.tsx` 裡的 `"07"`、`DUR`、字幕和音檔編號要一起改。
+
+## 首圖（Hank 2026-12-27 定案）
+
+IG 主頁格子只顯示 9:16 畫面中間的 3:4（y=240～1680），版面已經把重點放在這個範圍內。
+
+1. 改 `src/cover.json`：標題兩行，每行最多 6 個字，寫看完影片能得到什麼，不誇大。標籤可以留空 `[]`。
+2. 插圖由 Codex 生成（`gpt-image` skill），存成 `public/images/cover-編號.png`：橫式 4:3、透明背景、一組大主體、臉要大、沒有文字；底部可以平切，會被黑色桌面蓋住。參考圖用 `cover-01.png` 和要出現的角色。
+3. 輸出後縮到寬 182px 檢查標題讀不讀得到，插圖邊緣有沒有雜點。
+4. 底色只用米白和黑，橘色只當標題底線。
 
 ## 風格規則
 
@@ -59,6 +71,7 @@ npm run studio                        # 預覽
 npm run check                         # 檢查程式
 mkdir -p out/shots && node shots.mjs out/shots 1.4 12 26 53   # 截圖：後面是秒數
 npm run render                        # 輸出 out/film.mp4
+npm run cover                         # 輸出 out/cover.png（首圖）
 ```
 
 Windows 路徑太長時瀏覽器會無法啟動（ENOENT）：把 `node_modules/.remotion` 裡的 `chrome-headless-shell` 資料夾複製到短路徑，再用環境變數 `REMOTION_BROWSER` 指向裡面的 exe。

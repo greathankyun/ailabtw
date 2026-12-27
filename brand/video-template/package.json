@@ -5,7 +5,8 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "check": "tsc -p .",
-    "render": "remotion render src/index.ts film out/film.mp4 --crf=18 --pixel-format=yuv420p --color-space=bt709 --image-format=png"
+    "render": "remotion render src/index.ts film out/film.mp4 --crf=18 --pixel-format=yuv420p --color-space=bt709 --image-format=png",
+    "cover": "remotion still src/index.ts cover out/cover.png"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.0",

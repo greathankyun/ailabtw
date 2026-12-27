@@ -5,7 +5,8 @@ import {Brand, Pill, img} from "./ui";
 
 /** Reels 首圖。IG 主頁只顯示中間 3:4（y=240～1680），重點都放在 y=290～1620。每支影片只改 cover.json */
 const DESK = 1562; // 黑色桌面的上緣，蓋住插圖底部的裁切線
-const size = (s: string, max: number) => Math.min(max, Math.floor(940 / [...s].length));
+// 字級依寬度自動縮放，英數字以 0.62 個中文字寬計
+const size = (s: string, max: number) => Math.min(max, Math.floor(940 / [...s].reduce((n, c) => n + (c.charCodeAt(0) < 128 ? 0.62 : 1), 0)));
 export const Cover = () => (
   <AbsoluteFill style={{background: C.bg, color: C.ink, fontFamily: FONT}}>
     <div style={{position: "absolute", top: 292, left: 78}}><Brand size={60} /></div>
