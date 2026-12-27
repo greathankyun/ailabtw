@@ -104,6 +104,12 @@
     else { a.removeAttribute("href"); a.className = "soon"; a.title = "即將開站"; }
   });
 
+  /* IG 帳號名稱直接從連結取，換帳號只要改 site.js */
+  document.querySelectorAll("[data-handle]").forEach(function (el) {
+    var m = (soc[el.getAttribute("data-handle")] || "").match(/\/@?([\w.]+)\/?$/);
+    if (m) el.textContent = "@" + m[1]; else el.remove();
+  });
+
   /* guides */
   var guides = D.guides || [];
   if ($("guideCards")) {

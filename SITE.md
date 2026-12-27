@@ -14,7 +14,7 @@
 ## 頁面
 | 網址 | 內容 |
 |---|---|
-| `/` | 主標、精選作品（`featured: true`）、通往教學／小實驗／服務流程的入口、週報訂閱（`#weekly`） |
+| `/` | 主標、精選作品（`featured: true`）、通往教學／小實驗／服務流程的入口、IG 與信箱（`#follow`，帳號名稱由 `site.social` 的連結取得，圖在 `img/ig/`）、週報訂閱（`#weekly`） |
 | `/works/` | 全部作品，讀 `works`。有 `url` 的放大顯示，沒有的收進「準備公開」小卡。單件連結：`/works/#work-<slug>` |
 | `/guides/` | 教學列表，讀 `guides`；每篇在 `/guides/<slug>/` |
 | `/lab/` | 每週小實驗（`apps`）、造物週報與候補（`#joinForm`）、許願池（`#wish`）、公開數據（`metrics` 有數字才出現） |

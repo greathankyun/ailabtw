@@ -4,6 +4,7 @@
 
 - 改動放新分支、開 PR，附修改前後截圖。Hank 明確同意後才合併；推到 `main` 會自動上線。
 - 圖片由 Hank 電腦上的 Codex 生成，先給樣張。叫不到 Codex 就停下來問，不要自己畫圖代替。
+- 網站不提 Hank 的醫師身分。對外信箱用 `ailabtw88@gmail.com`。
 - 維持分頁結構，不改回單頁。Logo 不重畫。
 - `/guides/claude-codex/` 和它的 `#skill` 是 IG 導流連結，不能失效。
 

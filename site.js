@@ -20,8 +20,8 @@ window.AILAB = {
 
     // 社群連結。留空會顯示「即將開站」。請確認帳號名稱是否正確。
     social: {
-      instagram: "https://www.instagram.com/ailabtw",
-      threads: "https://www.threads.net/@ailabtw",
+      instagram: "https://www.instagram.com/ailab_tw",
+      threads: "https://www.threads.net/@ailab_tw",
       youtube: ""
     },
 
