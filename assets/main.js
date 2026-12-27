@@ -43,11 +43,13 @@
     var media = w.image
       ? '<img src="' + esc(url(w.image)) + '" alt="' + esc(w.name) + ' 實際畫面" width="1280" height="720" loading="lazy">'
       : '<span class="ph"><span><b>' + esc(w.name) + '</b>畫面整理中</span></span>';
-    var state = live ? "" : '<span class="state">即將公開</span>';
-    var href = live ? ext(w.url) : ' href="' + askUrl(w) + '"';
-    var open = live ? '<a class="tlink"' + ext(w.url) + ' data-track="open_app" data-slug="' + esc(w.slug) + '">' + esc(w.cta || "開啟 App") + ' <span class="arrow">↗</span></a>' : "";
-    var ask = '<a class="tlink plain" href="' + askUrl(w) + '">' + (live ? "我也想做這類工具 →" : "詢問這類工具 →") + '</a>';
-    return '<article class="work" id="work-' + esc(w.slug) + '"><a class="media"' + href + ' aria-label="' + esc(live ? "開啟 " + w.name : w.name + "：詢問這類工具") + '">' + media + state + '</a>' +
+    var wait = !live && w.waitlist, waitUrl = esc(base + "lab/?want=" + encodeURIComponent(w.slug) + "#joinForm");
+    var state = live || wait ? "" : '<span class="state">即將公開</span>';
+    var href = live ? ext(w.url) : ' href="' + (wait ? waitUrl : askUrl(w)) + '"';
+    var open = live ? '<a class="tlink"' + ext(w.url) + ' data-track="open_app" data-slug="' + esc(w.slug) + '">' + esc(w.cta || "開啟 App") + ' <span class="arrow">↗</span></a>'
+      : wait ? '<a class="tlink" href="' + waitUrl + '">加入候補 <span class="arrow">→</span></a>' : "";
+    var ask = '<a class="tlink plain" href="' + askUrl(w) + '">' + (live ? "我也想做這類工具 →" : wait ? "詢問客製化版本 →" : "詢問這類工具 →") + '</a>';
+    return '<article class="work" id="work-' + esc(w.slug) + '"><a class="media"' + href + ' aria-label="' + esc(live ? "開啟 " + w.name : w.name + (wait ? "：加入候補" : "：詢問這類工具")) + '">' + media + state + '</a>' +
       '<h3><a' + href + '>' + workName(w) + '</a></h3><p>' + esc(w.tagline) + '</p><div class="acts">' + open + ask + '</div></article>';
   }
   if ($("featCards")) {
@@ -57,9 +59,9 @@
     $("allWorks").textContent = "看全部 " + works.length + " 件作品 →";
   }
   if ($("workCards")) {
-    /* 能打開的放大；還沒公開的收成小卡 */
-    var soon = works.filter(function (w) { return !w.url; });
-    $("workCards").innerHTML = works.filter(function (w) { return w.url; }).map(workCard).join("");
+    /* 能打開或開放候補的放大；還沒公開的收成小卡 */
+    var soon = works.filter(function (w) { return !w.url && !w.waitlist; });
+    $("workCards").innerHTML = works.filter(function (w) { return w.url || w.waitlist; }).map(workCard).join("");
     $("soonCards").innerHTML = soon.map(function (w) {
       return '<article class="soon-card" id="work-' + esc(w.slug) + '"><h3>' + workName(w) + '</h3><p>' + esc(w.tagline) + '</p><a class="tlink plain" href="' + askUrl(w) + '">詢問這類工具 →</a></article>';
     }).join("");
@@ -137,10 +139,14 @@
       '<div class="card-foot">' + cta + vid + '<span class="price">' + esc(a.price || "上線時公布") + '</span></div></article>';
   }).join("");
 
-  var waitApps = apps.filter(function (a) { return !a.demoUrl; });
+  var waitApps = works.filter(function (w) { return w.waitlist && !w.url; }).map(function (w) { return { id: w.slug, name: w.name }; })
+    .concat(apps.filter(function (a) { return !a.demoUrl; }));
   $("interests").innerHTML = waitApps.map(function (a) {
     return '<label><input type="checkbox" name="want" value="' + esc(a.name) + '" data-id="' + esc(a.id) + '">' + esc(a.name) + '</label>';
   }).join("");
+  /* 從作品卡「加入候補」過來時，先幫訪客勾好 */
+  var pre = new URLSearchParams(location.search).get("want");
+  document.querySelectorAll("#interests input").forEach(function (c) { if (pre && c.getAttribute("data-id") === pre) c.checked = true; });
   document.querySelectorAll("[data-want]").forEach(function (b) {
     b.addEventListener("click", function () {
       var cb = document.querySelector('#interests input[data-id="' + b.getAttribute("data-want") + '"]');

@@ -29,6 +29,7 @@
 ## 新增或更新作品
 在 `works` 加一筆：`slug`（英文）、`name`、`nameEn`、`kind`、`tagline`、`url`、`image`、`featured`。
 - `url` 留空：作品頁收進「準備公開」小卡，不需要 `image`。
+- `waitlist: true`（`url` 留空、`image` 必填）：放大顯示，按鈕是「加入候補」，連到 `/lab/?want=<slug>#joinForm` 並先勾好該項目。
 - 截圖請用真實畫面；有個資的請改成虛構資料。
 
 ## 新增教學

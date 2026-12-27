@@ -109,6 +109,8 @@ window.AILAB = {
    *   url       開啟 App 的網址。留空 = 尚未公開，卡片顯示「即將公開」，按鈕改成「詢問這類工具」
    *   image     16:9 真實截圖（放 img/works/）
    *   cta       開啟按鈕文字，預設「開啟 App」
+   *   waitlist  true = 還不能直接打開，但有截圖且開放候補：放大顯示，主按鈕「加入候補」，
+   *             並自動出現在 /lab/ 名單的勾選項目（此時 url 留空、image 必填）
    */
   works: [
     {
@@ -140,6 +142,17 @@ window.AILAB = {
       tagline: "一張素顏自拍找出四季 12 型個人色彩，推薦唇色、腮紅、眼影與底妝。照片只在手機上分析，不上傳。",
       url: "https://color-match-ez8.pages.dev",
       image: "img/works/color-match.jpg"
+    },
+    {
+      slug: "handoff",
+      name: "病房交班系統",
+      nameEn: "Ward Handoff",
+      featured: false,
+      kind: "workflow",
+      waitlist: true,
+      tagline: "同一份交班單多人一起編輯，前一天的在院病人自動帶入，待辦逐項打勾，還能印成 A4。可依科別或單位調整成客製化版本。畫面為虛構示範資料。",
+      url: "",
+      image: "img/works/handoff.jpg"
     },
     {
       slug: "playlands",
