@@ -31,40 +31,46 @@
 
   <section id="lab">
     <div class="wrap">
-      <div class="lab-cards" id="appCards"></div>
-      <div class="lab-forms">
-        <form class="panel" id="joinForm" novalidate>
-          <h3>造物週報</h3>
+      <form class="panel join" id="joinForm" data-join novalidate>
+        <div>
+          <h2>造物週報</h2>
           <p>每週一封：新工具搶先試用、製作過程、真實數字。勾選想試用的工具，上線時第一個通知你。</p>
+        </div>
+        <div>
           <div class="field">
             <input type="email" name="email" placeholder="你的 Email" autocomplete="email" required aria-label="Email">
             <button class="btn primary" type="submit">加入名單</button>
           </div>
           <div class="interests" id="interests"></div>
-          <div class="result" aria-live="polite" style="margin-top:12px"></div>
+          <div class="result" aria-live="polite"></div>
           <div class="fine">只用來寄造物週報和上線通知，隨時可以退訂。也可以追蹤 <a href="#" data-social="instagram">Instagram</a>、<a href="#" data-social="threads">Threads</a>。</div>
-        </form>
-        <details class="panel wish" id="wish">
-          <summary><span><h3>許願池</h3><span class="sumtxt">工作上有什麼事很煩、又覺得應該有工具能處理？</span></span></summary>
-          <form id="wishForm" novalidate style="display:grid;gap:14px;margin-top:14px">
-            <label style="display:grid;gap:6px;font-weight:700;font-size:15px">你的行業
-              <select name="industry" style="font:500 16px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--soft-line);min-height:48px;padding:0 12px">
+        </div>
+      </form>
+      <div class="lab-cards" id="appCards"></div>
+      <div class="panel wish" id="wish">
+        <img src="../img/scenes/wish-pool.webp" alt="" width="1200" height="800" loading="lazy">
+        <div>
+          <h2>許願池</h2>
+          <p>工作上有什麼事很煩、又覺得應該有工具能處理？</p>
+          <form id="wishForm" novalidate>
+            <label>你的行業
+              <select name="industry">
                 <option value="">選一個最接近的</option>
                 <option>美甲／美睫／美髮</option><option>寵物美容</option><option>補習班／家教</option>
                 <option>餐飲</option><option>健身／瑜伽教室</option><option>診所／身心靈</option>
                 <option>電商／網拍</option><option>其他</option>
               </select>
             </label>
-            <label style="display:grid;gap:6px;font-weight:700;font-size:15px">每天最煩的一件事
-              <textarea name="pain" required placeholder="例：客人預約完常常沒來，又不好意思一個個打電話提醒。" style="font:500 16px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--soft-line);min-height:100px;padding:12px;resize:vertical"></textarea>
+            <label>每天最煩的一件事
+              <textarea name="pain" required placeholder="例：客人預約完常常沒來，又不好意思一個個打電話提醒。"></textarea>
             </label>
-            <label style="display:grid;gap:6px;font-weight:700;font-size:15px">Email <span class="fine" style="margin:0">選填，做出來時通知你</span>
-              <input type="email" name="email" autocomplete="email" placeholder="you@example.com" style="font:500 16px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--soft-line);min-height:48px;padding:0 12px">
+            <label>Email <span class="opt">選填，做出來時通知你</span>
+              <input type="email" name="email" autocomplete="email" placeholder="you@example.com">
             </label>
             <button class="btn ink" type="submit">送出許願</button>
             <div class="result" aria-live="polite"></div>
           </form>
-        </details>
+        </div>
       </div>
     </div>
   </section>

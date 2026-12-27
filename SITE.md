@@ -7,14 +7,15 @@
 - `assets/layout.js`：共用頁首與頁尾。**改選單只改這裡**。
 - `assets/site.css`：共用樣式。
 - `assets/main.js`：共用程式，讀 `site.js` 填進各頁，也處理表單。
+- `img/scenes/`：Codex 生成的軟陶插圖（WebP）。畫風與規則見 `docs/visual-style.md`。
 - `img/works/`：作品的真實截圖（16:9，1280×720 左右的 JPG）。`starvoyager-phone.jpg` 是首屏手機畫面。
 - `favicon.svg`、`favicon-180.png`、`og-image.png`：網站圖示和分享預覽圖。
 
 ## 頁面
 | 網址 | 內容 |
 |---|---|
-| `/` | 主標、精選作品（`featured: true`）、通往教學／小實驗／服務流程的入口 |
-| `/works/` | 全部作品，讀 `works`。單件連結：`/works/#work-<slug>` |
+| `/` | 主標、精選作品（`featured: true`）、通往教學／小實驗／服務流程的入口、週報訂閱（`#weekly`） |
+| `/works/` | 全部作品，讀 `works`。有 `url` 的放大顯示，沒有的收進「準備公開」小卡。單件連結：`/works/#work-<slug>` |
 | `/guides/` | 教學列表，讀 `guides`；每篇在 `/guides/<slug>/` |
 | `/lab/` | 每週小實驗（`apps`）、造物週報與候補（`#joinForm`）、許願池（`#wish`）、公開數據（`metrics` 有數字才出現） |
 | `/services/` | 三種 App 類型與案例、合作流程（`#process`） |
@@ -27,8 +28,8 @@
 
 ## 新增或更新作品
 在 `works` 加一筆：`slug`（英文）、`name`、`nameEn`、`kind`、`tagline`、`url`、`image`、`featured`。
-- `url` 留空：卡片顯示「即將公開」，按鈕改成「詢問這類工具」。
-- `image` 留空：顯示「畫面整理中」。截圖請用真實畫面；有個資的請改成虛構資料。
+- `url` 留空：作品頁收進「準備公開」小卡，不需要 `image`。
+- 截圖請用真實畫面；有個資的請改成虛構資料。
 
 ## 新增教學
 1. 複製 `guides/claude-codex/` 改內容，插圖放 `img/guides/`。

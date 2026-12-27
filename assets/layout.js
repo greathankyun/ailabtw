@@ -27,7 +27,7 @@
         '<span class="motto">把你的想法，做成 App。</span>' +
         '<nav class="foot-links" aria-label="頁尾連結">' + pages.map(link).join("") +
         '<a href="' + base + 'contact/">專案洽詢</a><a href="' + base + 'contact/#privacy">隱私權說明</a>' +
-        '<a href="#" data-social="instagram">Instagram</a><a href="#" data-social="threads">Threads</a><a href="#" data-social="youtube">YouTube</a>' +
+        '<span class="brk"></span><a href="#" data-social="instagram">Instagram</a><a href="#" data-social="threads">Threads</a><a href="#" data-social="youtube">YouTube</a>' +
         '<a class="mail-link" href="#">Email</a></nav></div>' +
         "<small>© " + new Date().getFullYear() + " AILabTW · AI造物所</small></div></footer>");
     }
