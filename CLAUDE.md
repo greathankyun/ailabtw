@@ -11,6 +11,6 @@
 - `/guides/claude-codex/` 和它的 `#skill` 是 IG 導流連結，不能失效。
 
 ## 未完成
-- `site.formEndpoint` 還是空的：訪客要自己寄信，等 Hank 建好 Formspree 後填入。
+- 名單後台（`/admin/`）：程式完成，等 Hank 在 Cloudflare 設定資料庫和密碼（步驟見 `SITE.md`）。
 - 醫師排班系統、財富自由計算機：缺公開網址和截圖。
 - `apps` 的 3 個工具仍是範例。

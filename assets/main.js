@@ -139,7 +139,7 @@
 
   var waitApps = apps.filter(function (a) { return !a.demoUrl; });
   $("interests").innerHTML = waitApps.map(function (a) {
-    return '<label><input type="checkbox" name="want" value="' + esc(a.nameEn || a.name) + '" data-id="' + esc(a.id) + '">' + esc(a.name) + '</label>';
+    return '<label><input type="checkbox" name="want" value="' + esc(a.name) + '" data-id="' + esc(a.id) + '">' + esc(a.name) + '</label>';
   }).join("");
   document.querySelectorAll("[data-want]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -151,16 +151,18 @@
 
   }
 
-  /* forms (Formspree endpoint in site.js, or a prepared email) */
+  /* forms: saved by functions/api/submit.js, or a prepared email if that fails */
+  document.querySelectorAll("#inqForm, form[data-join], #wishForm").forEach(function (f) { // 隱藏欄位，只有機器人會填
+    f.insertAdjacentHTML("beforeend", '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">');
+  });
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-  function submit(form, subject, fields, okMsg) {
+  function submit(form, kind, subject, fields, okMsg) {
     var box = form.querySelector(".result"), btn = form.querySelector("button[type=submit]"), btnHtml = btn.innerHTML;
     var lines = [subject]; Object.keys(fields).forEach(function (k) { if (fields[k]) lines.push(k + "：" + fields[k]); });
     var text = lines.join("\n");
     if (S.formEndpoint) {
       btn.disabled = true; btn.textContent = "送出中…";
-      var payload = Object.assign({ _subject: "[AILabTW] " + subject }, fields);
-      if (fields.Email) payload._replyto = fields.Email;
+      var payload = { kind: kind, fields: fields, website: form.elements["website"].value };
       fetch(S.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
         .then(function (r) { if (!r.ok) throw 0; box.innerHTML = '<div class="ok good">' + okMsg + '</div>'; form.reset(); })
         .catch(function () { fallback(box, text, "暫時無法送出，你填的內容都還在。可以再按一次送出，或用下面的按鈕把訊息寄到 " + esc(email) + "。"); })
@@ -190,19 +192,19 @@
     if (!name) { say(f, "請告訴我怎麼稱呼你。", f.elements["name"]); return; }
     var v = needEmail(f); if (v == null) return;
     if (!problem) { say(f, "請簡單寫下你想解決的問題，一兩句就可以。", f.elements["problem"]); return; }
-    submit(f, "專案洽詢：" + name, { 稱呼: name, Email: v, 想解決的問題: problem, 參考作品或連結: f.elements["ref"].value.trim(), 預算範圍: f.elements["budget"].value, 希望完成時間: f.elements["timeline"].value },
+    submit(f, "inquiry", "專案洽詢：" + name, { 稱呼: name, Email: v, 想解決的問題: problem, 參考作品或連結: f.elements["ref"].value.trim(), 預算範圍: f.elements["budget"].value, 希望完成時間: f.elements["timeline"].value },
       "已收到你的需求，後續會透過你留下的 Email 聯繫。");
   });
   document.querySelectorAll("form[data-join]").forEach(function (f) { f.addEventListener("submit", function (e) {
     e.preventDefault(); var v = needEmail(this); if (v == null) return;
     var want = Array.prototype.map.call(this.querySelectorAll("input[name=want]:checked"), function (c) { return c.value; }).join("、");
-    submit(this, want ? "加入候補名單" : "訂閱造物週報", { Email: v, 想試用: want }, "加入成功！工具上線時第一個通知你。");
+    submit(this, want ? "waitlist" : "newsletter", want ? "加入候補名單" : "訂閱造物週報", { Email: v, 想試用: want }, "加入成功！工具上線時第一個通知你。");
   }); });
   if ($("wishForm")) $("wishForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var pain = this.pain.value.trim();
     if (!pain) { say(this, "請寫下你遇到的麻煩。", this.pain); return; }
     var v = needEmail(this, true); if (v == null) return;
-    submit(this, "許願池", { 行業: this.industry.value, 痛點: pain, Email: v }, "收到你的許願了！這週五會整理成投票。");
+    submit(this, "wish", "許願池", { 行業: this.industry.value, 痛點: pain, Email: v }, "收到你的許願了！這週五會整理成投票。");
   });
 })();

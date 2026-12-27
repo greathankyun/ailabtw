@@ -37,10 +37,21 @@
 3. `guides/claude-codex/SKILL.md` 的內容也嵌在同資料夾的 `index.html`（一鍵複製用），改一邊時兩邊都要改。
 
 ## 上線前要確認
-1. `site.formEndpoint`：到 https://formspree.io 免費建一個表單（用 ailabtw88@gmail.com 註冊），把 `https://formspree.io/f/xxxx` 貼上，洽詢、訂閱、候補、許願就會直接寄到信箱（洽詢信可以直接按回覆）。留空時，表單會整理好訊息，讓訪客一鍵開郵件程式寄給你。
+1. 名單後台：照下面「名單後台」設定 Cloudflare。還沒設定前，表單會改成讓訪客開郵件程式寄信。
 2. 醫師排班系統、財富自由計算機：補上 `url` 和截圖。
 3. `site.social`：確認 IG／Threads 帳號名稱。
 4. `apps` 裡 3 個 `sample: true` 是範例，第一個真工具上線後刪掉。
 
+## 名單後台
+表單資料存在 Cloudflare D1，到 `/admin/` 輸入密碼查看、搜尋、下載、刪除。程式在 `functions/`，資料表會自動建立。
+
+Cloudflare 後台只需設定一次：
+1. 建一個 D1 資料庫，名稱 `ailabtw`。
+2. Pages 專案 `ailabtw` 的 Settings，在 Bindings 加 D1 database：變數名稱 `DB`，選 `ailabtw`。
+3. 同一頁的 Variables and Secrets 加 Secret：名稱 `ADMIN_PASSWORD`，值是至少 12 個字的密碼。換密碼後，舊的登入會全部失效。
+4. 重新部署一次才會生效。Production 和 Preview 是分開設定的。
+
+本機測試：`npx wrangler pages dev . --d1 DB --binding ADMIN_PASSWORD=測試用密碼`
+
 ## 上線方式
-GitHub Pages（`main` 分支、根目錄），推上去就自動更新。
+Cloudflare Pages（`main` 分支、根目錄），推上去就自動更新。其他分支會有各自的預覽網址。
