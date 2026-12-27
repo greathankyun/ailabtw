@@ -29,6 +29,10 @@ Logo 是 Hank 設計的版本，已經轉成乾淨的向量檔，形狀沒有改
 
 限動模板上方 250px、下方 340px 是 IG 介面會蓋住的區域，文字都放在安全範圍內。虛線框是放截圖或貼紙（連結、問題、投票）的位置。
 
+## 直式影片版型（video-template/）
+
+IG Reels 用的影片版型：品牌色、logo、字幕、動畫和結尾自我介紹，附一支 55 秒完整範例。做法見 [`video-template/README.md`](video-template/README.md)。
+
 ## 介紹欄和開張文案
 
 見 `bios-and-launch-copy.md`。
