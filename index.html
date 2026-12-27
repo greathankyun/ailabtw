@@ -36,15 +36,14 @@
     <div class="wrap hero-grid">
       <div>
         <h1><span class="l">把你的想法，</span><span class="l">做成 App。</span></h1>
-        <p class="lead">AI造物所為個人與團隊設計、開發客製 App。從工作流程到互動體驗，先把最重要的功能做出來。</p>
+        <p class="lead">AI造物所設計、開發 App。公開的作品都能直接打開來用，每週也會做一個解決小麻煩的新工具。</p>
         <div class="actions">
-          <a class="btn primary" href="contact/">聊聊你的想法 <span class="arrow">↗</span></a>
-          <a class="tlink" href="works/">看作品 →</a>
+          <a class="btn primary" href="works/">打開作品試用 <span class="arrow">→</span></a>
+          <a class="tlink" href="#weekly">訂閱造物週報</a>
         </div>
       </div>
-      <div class="stage" id="heroStage" aria-label="星航者 App 實際畫面">
-        <div class="plinth"></div>
-        <div class="cube"></div>
+      <div class="stage">
+        <img class="scene" src="img/scenes/hero.webp" alt="" width="1536" height="1024" fetchpriority="high">
         <div class="phone"><img src="img/works/starvoyager-phone.jpg" alt="星航者 Starvoyager 在手機上的實際畫面：星際遊覽車停靠地球" width="720" height="1558" fetchpriority="high"></div>
         <a class="tag" id="heroTag" href="works/"><span class="k">實際畫面｜</span><b>星航者 Starvoyager</b> <span class="arrow">↗</span></a>
       </div>
@@ -64,6 +63,46 @@
       <a class="door" href="lab/"><h2>每週小實驗</h2><p>每週做一個解決小麻煩的工具，可以候補試用，也可以許願。</p><span class="tlink">看小實驗 <span class="arrow">→</span></span></a>
       <a class="door" href="services/"><h2>服務流程</h2><p>從一個想法到第一個可用版本，每一步會拿到什麼。</p><span class="tlink">看流程 <span class="arrow">→</span></span></a>
     </div></div>
+  </section>
+
+  <section class="tight" id="follow">
+    <div class="wrap">
+      <div class="panel ig">
+        <div>
+          <div class="ig-id"><img src="brand/png/logo/favicon-180.png" alt="" width="180" height="180" loading="lazy"><div><h2>在 IG 看我怎麼做</h2><b data-handle="instagram"></b></div></div>
+          <p>每週的新工具、製作過程，還有做到一半踩到的坑。想要什麼工具，也可以直接留言許願。</p>
+          <div class="actions">
+            <a class="btn ink" href="#" data-social="instagram"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>追蹤 Instagram</a>
+            <a class="tlink" href="#" data-social="threads">Threads <span class="arrow">↗</span></a>
+          </div>
+          <p class="mailrow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>合作或問題，寫信到 <a class="mail-text" href="#">ailabtw88@gmail.com</a></span></p>
+        </div>
+        <a class="ig-pics" href="#" data-social="instagram" aria-label="打開 AI造物所的 Instagram">
+          <img src="img/ig/hello.webp" alt="" width="640" height="640" loading="lazy">
+          <img src="img/ig/week.webp" alt="" width="640" height="640" loading="lazy">
+          <img src="img/ig/starvoyager.webp" alt="" width="640" height="640" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight" id="weekly">
+    <div class="wrap">
+      <form class="panel join" data-join novalidate>
+        <div>
+          <h2>造物週報</h2>
+          <p>每週一封：新工具搶先試用、製作過程、真實數字。</p>
+        </div>
+        <div>
+          <div class="field">
+            <input type="email" name="email" placeholder="你的 Email" autocomplete="email" required aria-label="Email">
+            <button class="btn primary" type="submit">加入名單</button>
+          </div>
+          <div class="result" aria-live="polite"></div>
+          <div class="fine">只用來寄造物週報和上線通知，隨時可以退訂。</div>
+        </div>
+      </form>
+    </div>
   </section>
 </main>
 

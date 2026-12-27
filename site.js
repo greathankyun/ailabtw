@@ -20,8 +20,8 @@ window.AILAB = {
 
     // 社群連結。留空會顯示「即將開站」。請確認帳號名稱是否正確。
     social: {
-      instagram: "https://www.instagram.com/ailabtw",
-      threads: "https://www.threads.net/@ailabtw",
+      instagram: "https://www.instagram.com/ailab_tw",
+      threads: "https://www.threads.net/@ailab_tw",
       youtube: ""
     },
 
@@ -39,7 +39,7 @@ window.AILAB = {
    * 每週實驗
    *   id        英文代號，不可重複
    *   name      中文名稱      nameEn  英文名稱
-   *   week      第幾週
+   *   week      第幾週      image   情境插圖 3:2（放 img/scenes/，可留空）
    *   status    "shipped" 已上線 / "building" 製作中 / "idea" 構想
    *   tagline   一句話說明    problem 解決什麼痛點
    *   tags      標籤（陣列）
@@ -52,6 +52,7 @@ window.AILAB = {
   apps: [
     {
       id: "noshow-calculator",
+      image: "img/scenes/lab-noshow.webp",
       name: "放鳥損失計算機",
       nameEn: "NoShow Calculator",
       week: 1,
@@ -67,6 +68,7 @@ window.AILAB = {
     },
     {
       id: "price-card",
+      image: "img/scenes/lab-pricecard.webp",
       name: "價目表產生器",
       nameEn: "PriceCard",
       week: 2,
@@ -82,6 +84,7 @@ window.AILAB = {
     },
     {
       id: "rebook-ping",
+      image: "img/scenes/lab-rebook.webp",
       name: "回訪提醒",
       nameEn: "RebookPing",
       week: 3,
@@ -105,7 +108,7 @@ window.AILAB = {
    *   kind      服務類別："workflow" 工作流程工具 / "learning" 教學與互動模擬 / "experience" 內容與體驗型 App
    *   tagline   一句話用途（卡片上顯示）
    *   url       開啟 App 的網址。留空 = 尚未公開，卡片顯示「即將公開」，按鈕改成「詢問這類工具」
-   *   image     16:9 真實截圖（放 img/works/）。留空會顯示「畫面整理中」
+   *   image     16:9 真實截圖（放 img/works/）
    *   cta       開啟按鈕文字，預設「開啟 App」
    */
   works: [

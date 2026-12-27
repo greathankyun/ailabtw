@@ -56,7 +56,18 @@
     $("featCards").innerHTML = feat.map(workCard).join("");
     $("allWorks").textContent = "看全部 " + works.length + " 件作品 →";
   }
-  if ($("workCards")) $("workCards").innerHTML = works.map(workCard).join("");
+  if ($("workCards")) {
+    /* 能打開的放大；還沒公開的收成小卡 */
+    var soon = works.filter(function (w) { return !w.url; });
+    $("workCards").innerHTML = works.filter(function (w) { return w.url; }).map(workCard).join("");
+    $("soonCards").innerHTML = soon.map(function (w) {
+      return '<article class="soon-card" id="work-' + esc(w.slug) + '"><h3>' + workName(w) + '</h3><p>' + esc(w.tagline) + '</p><a class="tlink plain" href="' + askUrl(w) + '">詢問這類工具 →</a></article>';
+    }).join("");
+    $("soonWorks").hidden = !soon.length;
+    /* 卡片是後來才填的，帶 #work-… 進來時補捲一次 */
+    var target = location.hash.indexOf("#work-") === 0 && $(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }
   /* hero: real-screenshot tag link */
   var sv = works.filter(function (w) { return w.slug === "starvoyager"; })[0], t = $("heroTag");
   if (t && sv && sv.url) { t.href = sv.url; t.target = "_blank"; t.rel = "noopener"; t.innerHTML = "<span class=\"k\">實際畫面｜</span><b>" + esc(sv.name) + " " + esc(sv.nameEn) + "</b>・開啟 App <span class=\"arrow\">↗</span>"; }
@@ -69,8 +80,8 @@
 
   /* contact: prefill the reference work passed from a work card */
   var ref = new URLSearchParams(location.search).get("ref");
-  if ($("refInput") && ref) $("refInput").value = ref;
-  /* links to a folded block (#privacy, #wish) open it */
+  if ($("refInput") && ref) { $("refInput").value = ref; $("moreInfo").open = true; }
+  /* links to a folded block (#privacy) open it */
   function unfold() { var d = location.hash.length > 1 && $(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true; }
   addEventListener("hashchange", unfold); unfold();
   document.querySelectorAll('a[href="#privacy"]').forEach(function (a) { a.addEventListener("click", function () { $("privacy").open = true; }); });
@@ -93,6 +104,12 @@
     else { a.removeAttribute("href"); a.className = "soon"; a.title = "即將開站"; }
   });
 
+  /* IG 帳號名稱直接從連結取，換帳號只要改 site.js */
+  document.querySelectorAll("[data-handle]").forEach(function (el) {
+    var m = (soc[el.getAttribute("data-handle")] || "").match(/\/@?([\w.]+)\/?$/);
+    if (m) el.textContent = "@" + m[1]; else el.remove();
+  });
+
   /* guides */
   var guides = D.guides || [];
   if ($("guideCards")) {
@@ -112,7 +129,7 @@
       : '<a class="btn sm" href="#joinForm" data-want="' + esc(a.id) + '">加入候補</a>';
     var vid = a.videoUrl ? '<a class="btn sm"' + ext(a.videoUrl) + '>看 Demo</a>' : "";
     var chips = (a.tags || []).concat((a.offer || []).map(function (o) { return offLabel[o] || o; }));
-    return '<article class="card"><div class="card-top"><span class="eyebrow">Week ' + esc(String(a.week).padStart(2, "0")) + '</span><span>' +
+    return '<article class="card">' + (a.image ? '<img class="pic" src="' + esc(url(a.image)) + '" alt="" width="1200" height="800" loading="lazy">' : "") + '<div class="card-top"><span class="eyebrow">Week ' + esc(String(a.week).padStart(2, "0")) + '</span><span>' +
       (a.sample ? '<span class="badge sample">範例</span> ' : "") + '<span class="badge ' + esc(a.status) + '">' + esc(stLabel[a.status] || a.status) + '</span></span></div>' +
       '<h3>' + esc(a.name) + '</h3><div class="en">' + esc(a.nameEn) + '</div><p class="tag">' + esc(a.tagline) + '</p>' +
       (a.problem ? '<p class="pain">' + esc(a.problem) + '</p>' : "") +
@@ -176,11 +193,11 @@
     submit(f, "專案洽詢：" + name, { 稱呼: name, Email: v, 想解決的問題: problem, 參考作品或連結: f.elements["ref"].value.trim(), 預算範圍: f.elements["budget"].value, 希望完成時間: f.elements["timeline"].value },
       "已收到你的需求，後續會透過你留下的 Email 聯繫。");
   });
-  if ($("joinForm")) $("joinForm").addEventListener("submit", function (e) {
+  document.querySelectorAll("form[data-join]").forEach(function (f) { f.addEventListener("submit", function (e) {
     e.preventDefault(); var v = needEmail(this); if (v == null) return;
     var want = Array.prototype.map.call(this.querySelectorAll("input[name=want]:checked"), function (c) { return c.value; }).join("、");
     submit(this, want ? "加入候補名單" : "訂閱造物週報", { Email: v, 想試用: want }, "加入成功！工具上線時第一個通知你。");
-  });
+  }); });
   if ($("wishForm")) $("wishForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var pain = this.pain.value.trim();
