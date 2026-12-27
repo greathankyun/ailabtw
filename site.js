@@ -13,10 +13,9 @@ window.AILAB = {
   site: {
     email: "ailabtw88@gmail.com",
 
-    // 表單送出網址（電子報、候補名單、許願池共用，信件主旨會標明是哪一個）。
-    // 建議用 Formspree（免費）：formspree.io 建表單後貼上 https://formspree.io/f/xxxxxxx
-    // 留空時，表單會整理好訊息，讓訪客一鍵寄到上面的信箱。
-    formEndpoint: "",
+    // 表單送出網址。資料存進自己的 Cloudflare 資料庫，到 /admin/ 看（設定見 SITE.md）。
+    // 送不出去或留空時，表單會整理好訊息，讓訪客一鍵寄到上面的信箱。
+    formEndpoint: "/api/submit",
 
     // 社群連結。留空會顯示「即將開站」。請確認帳號名稱是否正確。
     social: {

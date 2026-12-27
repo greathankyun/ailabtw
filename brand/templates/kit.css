@@ -1,7 +1,7 @@
 /* AILabTW promo kit — shared styles. Colors: ink #171512 / orange #FE5300 / cream #FCF1E2
-   亮橘只用在 Logo 和標題旁的小方塊；不做橘底、橘字、橘按鈕。整面色塊用灰綠 .sage，重點底線用淡杏色。 */
+   亮橘只用在 Logo 和標題旁的小方塊；不做橘底、橘字、橘按鈕。底色只用米白和黑 .dark，不用其他色塊；重點底線用淡杏色。 */
 @import url("https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap");
-:root{--ink:#171512;--orange:#FE5300;--cream:#FCF1E2;--cream2:#F3E2CA;--muted:#7A7064;--sage:#CFD8CB;--sage-d:#4F6B60;--sage-l:#A9BDB1;--apricot:#F6CDA6;
+:root{--ink:#171512;--orange:#FE5300;--cream:#FCF1E2;--cream2:#F3E2CA;--muted:#7A7064;--sage-d:#4F6B60;--sage-l:#A9BDB1;--apricot:#F6CDA6;
   --tc:"Noto Sans TC","Archivo",sans-serif;--en:"Archivo","Noto Sans TC",sans-serif;--mono:"JetBrains Mono","Noto Sans TC",monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#888;font-family:var(--tc);padding:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
@@ -10,7 +10,6 @@ body{background:#888;font-family:var(--tc);padding:40px;display:flex;flex-wrap:w
 .story{width:1080px;height:1920px;padding:250px 96px 340px}   /* IG safe zone: top 250 / bottom 340 */
 .og{width:1200px;height:630px;padding:70px 80px}
 .dark{background:var(--ink);color:var(--cream)}
-.sage{background:var(--sage);color:var(--ink)}
 /* chrome */
 .top{display:flex;align-items:center;gap:22px;height:56px}
 .top img{height:44px}
@@ -27,8 +26,7 @@ h1.xl{font-size:150px}
 h1.m{font-size:96px}
 h2{font:900 76px/1.2 var(--tc);margin:30px 0 0}
 h1 em,h2 em{font-style:normal;background:linear-gradient(transparent 60%,var(--apricot) 60%,var(--apricot) 92%,transparent 92%)}
-.dark h1 em,.dark h2 em{background:linear-gradient(transparent 60%,var(--sage-d) 60%,var(--sage-d) 92%,transparent 92%)}
-.sage h1 em,.sage h2 em{background:linear-gradient(transparent 60%,var(--cream) 60%,var(--cream) 92%,transparent 92%)}
+.dark h1 em,.dark h2 em{background:linear-gradient(transparent 60%,#8F5F3A 60%,#8F5F3A 92%,transparent 92%)}
 p.sub{font:500 42px/1.6 var(--tc);margin-top:36px;opacity:.82}
 .big{font:900 260px/1 var(--en);letter-spacing:-.03em}
 .mono{font-family:var(--mono)}

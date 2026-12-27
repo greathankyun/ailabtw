@@ -349,3 +349,4 @@ footer small{display:block;color:var(--muted);font-size:13px;margin-top:14px}
 
 /* smallest phones: keep logo, theme, contact and menu on one line */
 @media (max-width:350px){.bar{gap:8px}.lockup{height:20px}.bar .cta{padding:0 10px}.bar .cta .arrow{display:none}}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
