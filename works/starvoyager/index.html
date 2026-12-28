@@ -18,11 +18,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+TC&text=%E6%98%9F%E8%88%AA%E8%80%85Starvoyager&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 <style>
 .p-hero{padding:40px var(--gut) 24px}
-.p-hero h1{font:900 clamp(38px,5vw,68px)/1.18 var(--serif);margin:8px 0 16px}
-.p-hero h1 span{display:inline-block}
+/* 星航者專屬標準字：WDXL Lubrifont TC（OFL）。只載入標題用到的字，改標題時 <link> 的 text= 也要改 */
+.p-hero h1{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px .16em;font:400 clamp(92px,13.5vw,172px)/1 "WDXL Lubrifont TC",var(--sans);margin:14px 0 28px -.03em}
+.p-hero h1 .en{font-size:.4em}
 .p-hero .lead{font-size:clamp(17px,1.5vw,19px);color:var(--ink-2);max-width:34em;margin:0 0 24px}
 .p-hero .actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 .bh{position:relative;margin-top:32px;border-radius:var(--r-lg);overflow:hidden;background:#000;color:#fff}
@@ -54,7 +56,7 @@
 <main>
   <div class="wrap p-hero">
     <a class="tlink plain" href="../">← 所有作品</a>
-    <h1><span>星航者</span> <span>Starvoyager</span></h1>
+    <h1><span>星航者</span> <span class="en">Starvoyager</span></h1>
     <p class="lead">駕駛太空船，在 1:1 真實尺度的太陽系裡飛行。這顆黑洞你可以先轉轉看，再打開 App 飛過去。</p>
     <div class="actions"><a class="btn primary" href="https://starvoyager.pages.dev" target="_blank" rel="noopener">開啟 App <span class="arrow">↗</span></a><a class="tlink" href="#join">訂閱造物週報</a></div>
     <div class="bh">

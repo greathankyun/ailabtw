@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>Project full-bleed · 作品滿版貼文</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+TC&display=swap">
+<!-- 作品滿版貼文：真實畫面鋪滿整張。只給畫面本身好看的作品用；整張是表格的作品（如交班系統）用 project-showcase.html。
+     換作品時改圖片、object-position、作品名和一句說明。重新輸出 PNG：node render.js
+     大字用 WDXL Lubrifont TC（OFL，可商用），是星航者的專屬標準字；其他作品的大字拿掉 .lub，用 Noto Sans TC 900。 -->
+<style>
+.full{background:#000;color:#fff;padding:64px}
+.full>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.full::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0000 24%,#0000 45%,#000c 82%)}
+.full>:not(.bg){position:relative;z-index:1}
+.full h1{font:900 230px/1 var(--tc);letter-spacing:-.03em;margin:auto 0 0 -8px;white-space:nowrap}
+.full h1.lub{font:400 330px/1 "WDXL Lubrifont TC",var(--tc);letter-spacing:0;margin-left:-12px}
+.full .line{display:flex;justify-content:space-between;align-items:flex-end;margin-top:34px}
+.full p{font:700 42px/1.4 var(--tc)}
+.full .id{font:700 28px/1.8 var(--mono)}
+</style>
+</head><body contenteditable="true" spellcheck="false">
+<section class="frame post full" data-name="starvoyager-fullbleed"><img class="bg" src="../../img/works/starvoyager-blackhole.jpg" style="object-position:47% 50%" alt="星航者的黑洞"><div class="top"><img src="../logo/lockup-dark.svg" alt="AI造物所"></div>
+<h1 class="lub">星航者</h1>
+<div class="line"><p>1:1 真實尺度的太陽系，<br>打開瀏覽器就能飛。</p><span class="id">@ailab_tw</span></div></section>
+</body></html>
