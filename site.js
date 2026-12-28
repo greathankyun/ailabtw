@@ -108,13 +108,18 @@ window.AILAB = {
    *   tagline   一句話用途（卡片上顯示）
    *   url       開啟 App 的網址。留空 = 尚未公開，卡片顯示「即將公開」，按鈕改成「詢問這類工具」
    *   image     16:9 真實截圖（放 img/works/）
+   *   line      首頁精選橫幅用的一句話（22 字內，要能排成一行）
+   *   short / brief / cover  作品頁滿版用的短名、短說明、底圖；不填就用 name / tagline / image
    *   cta       開啟按鈕文字，預設「開啟 App」
    *   waitlist  true = 開放候補：多一個「加入候補」按鈕，並自動出現在 /lab/ 名單的勾選項目（image 必填）
-   *   page      介紹頁位置（例：works/handoff/）。有填的話，圖片和標題會連到介紹頁
+   *   page      介紹頁位置（例：works/handoff/）。有填的話，作品頁會多一個「看介紹」
    */
   works: [
     {
       slug: "starvoyager",
+      line: "駕駛太空船，探索 1:1 真實尺度的太陽系。",
+      cover: "img/works/starvoyager-blackhole.jpg",
+      brief: "駕駛太空船探索 1:1 真實尺度的太陽系，從太空百科、宇宙故事到巡航觀賞。",
       name: "星航者",
       nameEn: "Starvoyager",
       featured: true,
@@ -126,6 +131,9 @@ window.AILAB = {
     },
     {
       slug: "color-match",
+      line: "一張素顏照，找出你的四季 12 型。照片不上傳。",
+      short: "色彩鑑定",
+      brief: "一張素顏照，找出你的四季 12 型。照片只在你的裝置上分析，不上傳。",
       name: "個人色彩鑑定",
       nameEn: "Color Match",
       featured: true,
@@ -136,6 +144,9 @@ window.AILAB = {
     },
     {
       slug: "handoff",
+      line: "整個病房共用一份交班單，昨天寫過的不用重抄。",
+      short: "交班系統",
+      brief: "整個病房共用一份交班單，昨天寫過的不用重抄。示範病人全是虛構的。",
       name: "病房交班系統",
       nameEn: "Ward Handoff",
       featured: true,

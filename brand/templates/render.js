@@ -12,6 +12,7 @@ const groups = {
   'stories.html': 'stories',
   'project-showcase.html': 'project-showcase',
   'project-starvoyager.html': 'project-starvoyager',
+  'project-fullbleed.html': 'project-fullbleed',
   'og-image.html': 'web'
 };
 // [svg, width, height, output, transparent background?]
