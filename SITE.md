@@ -14,8 +14,8 @@
 ## 頁面
 | 網址 | 內容 |
 |---|---|
-| `/` | 主標、精選作品（`featured: true`）、通往教學／小實驗／服務流程的入口、IG 與信箱（`#follow`，帳號名稱由 `site.social` 的連結取得，圖在 `img/ig/`）、週報訂閱（`#weekly`） |
-| `/works/` | 全部作品，讀 `works`。有 `url` 的放大顯示，沒有的收進「準備公開」小卡。單件連結：`/works/#work-<slug>` |
+| `/` | 主標、精選作品（`featured: true`，三件排成一條滿版橫幅，滑到的那件展開；手機左右滑）、通往教學／小實驗／服務流程的入口、IG 與信箱（`#follow`，帳號名稱由 `site.social` 的連結取得，圖在 `img/ig/`）、週報訂閱（`#weekly`） |
+| `/works/` | 全部作品，讀 `works`。有 `url` 的一件一個滿版畫面，沒有的收進「準備公開」小卡。單件連結：`/works/#work-<slug>` |
 | `/works/starvoyager/` | 星航者介紹頁，附週報表單。可轉動的黑洞在 `assets/blackhole.js`，只有這頁載入；檔頭的授權聲明要保留 |
 | `/works/handoff/` | 病房交班系統介紹頁，附候補表單 |
 | `/demo/handoff/` | 病房交班系統試玩版。由 `tools/handoff-demo/build.mjs` 產生，**不要直接改**，更新方式見 `tools/handoff-demo/README.md` |
@@ -31,6 +31,8 @@
 
 ## 新增或更新作品
 在 `works` 加一筆：`slug`（英文）、`name`、`nameEn`、`kind`、`tagline`、`url`、`image`、`featured`。
+- `short`、`line`、`brief`、`cover`（選填）：滿版用的短名、首頁一句話、作品頁短說明、底圖。
+- 每件作品的配色和大字字體在 `assets/site.css` 的 `.w-<slug>`，沒設定就是黑底白字。大字用特別字體時，`index.html` 和 `works/index.html` 的字體連結也要補上用到的字。
 - `url` 留空：作品頁收進「準備公開」小卡，不需要 `image`。
 - `waitlist: true`：多一個「加入候補」按鈕，連到 `/lab/?want=<slug>#joinForm` 並先勾好該項目。
 - `page`：作品的介紹頁，例如 `works/handoff/`。

@@ -38,32 +38,50 @@
   function workName(w) { return esc(w.name) + (w.nameEn ? ' <span class="en">' + esc(w.nameEn) + '</span>' : ""); }
   function askUrl(w) { return esc(base + "contact/?ref=" + encodeURIComponent(w.name)); }
   function workUrl(w) { return esc(base + "works/#work-" + w.slug); }
-  function workCard(w) {
-    var live = !!w.url;
-    var media = w.image
-      ? '<img src="' + esc(url(w.image)) + '" alt="' + esc(w.name) + ' 實際畫面" width="1280" height="720" loading="lazy">'
-      : '<span class="ph"><span><b>' + esc(w.name) + '</b>畫面整理中</span></span>';
-    var wait = w.waitlist, waitUrl = esc(base + "lab/?want=" + encodeURIComponent(w.slug) + "#joinForm");
-    var state = live || wait ? "" : '<span class="state">即將公開</span>';
-    /* page：有介紹頁的作品，圖片和標題連到介紹頁 */
-    var href = w.page ? ' href="' + esc(url(w.page)) + '"' : live ? ext(url(w.url)) : ' href="' + (wait ? waitUrl : askUrl(w)) + '"';
-    var open = live ? '<a class="tlink"' + ext(url(w.url)) + ' data-track="open_app" data-slug="' + esc(w.slug) + '">' + esc(w.cta || "開啟 App") + ' <span class="arrow">↗</span></a>'
-      : "";
-    if (wait) open += '<a class="tlink' + (live ? " plain" : "") + '" href="' + waitUrl + '">加入候補 <span class="arrow">→</span></a>';
-    var ask = '<a class="tlink plain" href="' + askUrl(w) + '">' + (wait ? "詢問客製化版本 →" : live ? "我也想做這類工具 →" : "詢問這類工具 →") + '</a>';
-    return '<article class="work" id="work-' + esc(w.slug) + '"><a class="media"' + href + ' aria-label="' + esc(w.page ? w.name + "：看介紹" : live ? "開啟 " + w.name : w.name + (wait ? "：加入候補" : "：詢問這類工具")) + '">' + media + state + '</a>' +
-      '<h3><a' + href + '>' + workName(w) + '</a></h3><p>' + esc(w.tagline) + '</p><div class="acts">' + open + ask + '</div></article>';
+  /* 滿版作品：作品頁一件一個畫面，首頁精選（home）三件排成一條。配色和字體在 site.css 的 .w-<slug>，沒設定的用黑底白字 */
+  function workFull(w, home) {
+    var tag = home ? "h3" : "h2", waitUrl = esc(base + "lab/?want=" + encodeURIComponent(w.slug) + "#joinForm");
+    var name = esc(w.short || w.name) + (w.nameEn ? ' <span class="en">' + esc(w.nameEn) + "</span>" : "");
+    function more(href, text) { return '<a class="tlink plain" href="' + href + '">' + text + " →</a>"; }
+    return '<section class="full w-' + esc(w.slug) + '"' + (home ? "" : ' id="work-' + esc(w.slug) + '"') + '><img class="shot" src="' + esc(url(w.cover || w.image)) + '" alt="' + esc(w.name) + ' 畫面">' +
+      '<div class="wrap"><' + tag + ' class="t">' + (home ? '<a href="' + workUrl(w) + '">' + name + "</a>" : name) + "</" + tag + ">" +
+      '<div class="row"><p>' + esc(home && w.line || w.brief || w.tagline) + '</p><div class="acts">' +
+      (w.url ? '<a class="btn go"' + ext(url(w.url)) + ' data-track="open_app" data-slug="' + esc(w.slug) + '">' + esc(w.cta || "開啟 App") + ' <span class="arrow">↗</span></a>' : "") +
+      (w.page ? more(esc(url(w.page)), "看介紹") : "") + (w.waitlist ? more(waitUrl, "加入候補") : "") +
+      (home ? "" : more(askUrl(w), w.waitlist ? "詢問客製化版本" : "我也想做這類工具")) + "</div></div></div></section>";
   }
   if ($("featCards")) {
-    var feat = works.filter(function (w) { return w.featured; });
+    var feat = works.filter(function (w) { return w.featured && w.image; });
     if (!feat.length) feat = works.slice(0, 3);
-    $("featCards").innerHTML = feat.map(workCard).join("");
+    var reel = $("featCards");
+    reel.innerHTML = feat.map(function (w) { return workFull(w, true); }).join("");
     $("allWorks").textContent = "看全部 " + works.length + " 件作品 →";
+    var panels = [].slice.call(reel.children);
+    var openPanel = function (p) { panels.forEach(function (x) { x.classList.toggle("on", x === p); }); };
+    openPanel(panels[0]);
+    panels.forEach(function (p) {
+      p.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") openPanel(p); });
+      p.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) openPanel(p); });
+      /* 觸控：第一下展開，展開後才開連結。手機是左右滑，不用展開 */
+      p.addEventListener("click", function (e) { if (!p.classList.contains("on") && innerWidth > 900) { e.preventDefault(); openPanel(p); } });
+    });
   }
   if ($("workCards")) {
     /* 能打開或開放候補的放大；還沒公開的收成小卡 */
     var soon = works.filter(function (w) { return !w.url && !w.waitlist; });
-    $("workCards").innerHTML = works.filter(function (w) { return w.url || w.waitlist; }).map(workCard).join("");
+    var shown = works.filter(function (w) { return w.url || w.waitlist; });
+    $("workCards").innerHTML = shown.map(function (w) { return workFull(w); }).join("");
+    $("workNav").innerHTML = shown.map(function (w) { return '<a href="#work-' + esc(w.slug) + '">' + esc(w.short || w.name) + "</a>"; }).join("") + (soon.length ? '<a href="#soonWorks">準備公開</a>' : "");
+    /* 捲到哪一件，上方就標哪一件 */
+    if ("IntersectionObserver" in window) {
+      var seen = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var a = $("workNav").querySelector('a[href="#' + e.target.id + '"]');
+          if (e.isIntersecting) { a.setAttribute("aria-current", "true"); $("workNav").scrollLeft = a.offsetLeft - 60; } else a.removeAttribute("aria-current");
+        });
+      }, { rootMargin: "-50% 0px -50% 0px" });
+      document.querySelectorAll(".full,#soonWorks").forEach(function (el) { seen.observe(el); });
+    }
     $("soonCards").innerHTML = soon.map(function (w) {
       return '<article class="soon-card" id="work-' + esc(w.slug) + '"><h3>' + workName(w) + '</h3><p>' + esc(w.tagline) + '</p><a class="tlink plain" href="' + askUrl(w) + '">詢問這類工具 →</a></article>';
     }).join("");

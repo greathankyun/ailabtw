@@ -18,22 +18,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<!-- 作品大字：星航者用 WDXL Lubrifont TC、遊戲群島用 Chiron GoRound TC（都是 OFL），只載入用到的字 -->
+<link href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+TC&text=%E6%98%9F%E8%88%AA%E8%80%85Starvoyager&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@900&text=%E9%81%8A%E6%88%B2%E7%BE%A4%E5%B3%B6Playlands&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
 <script src="../assets/layout.js" data-page="works"></script>
 
 <main>
-  <div class="page-head"><div class="wrap">
-    <h1>作品</h1>
-    <p>有「開啟 App」的都能直接打開來用。</p>
-  </div></div>
+  <div class="work-bar"><div class="wrap"><h1>作品</h1><nav id="workNav" aria-label="跳到作品"></nav></div></div>
+  <div id="workCards"></div>
 
-  <section>
-    <div class="wrap"><div class="works all" id="workCards"></div></div>
-  </section>
-
-  <section class="tight" id="soonWorks" hidden>
+  <section id="soonWorks" hidden>
     <div class="wrap">
       <div class="head"><h2>準備公開</h2><span class="rule"></span></div>
       <div class="soon-cards" id="soonCards"></div>

@@ -314,20 +314,90 @@ footer small{display:block;color:var(--muted);font-size:13px;margin-top:14px}
 .page-head p{font-size:clamp(17px,1.5vw,19px);color:var(--ink-2);max-width:34em;margin:16px 0 0}
 .page-head+section{padding-top:0}
 .page-head+#services{padding-top:24px}
-.works.all{grid-template-columns:1fr;gap:56px}
-@media (min-width:901px){
-  .works.all .work{display:grid;grid-template-columns:8fr 5fr;grid-template-rows:1fr auto auto 1fr;column-gap:48px}
-  .works.all .work .media{grid-row:1/-1}
-  .works.all .work :is(h3,p,.acts){grid-column:2}
-  .works.all .work h3{grid-row:1;align-self:end;font-size:32px;margin-top:0}
-  .works.all .work p{font-size:17px;margin-bottom:16px}
-  .works.all .work .acts{margin-top:0}
-  .works.all .work:nth-child(even){grid-template-columns:5fr 8fr}
-  .works.all .work:nth-child(even) .media{grid-column:2;grid-row:1/-1}
-  .works.all .work:nth-child(even) :is(h3,p,.acts){grid-column:1}
+/* 作品頁：每件作品一個滿版畫面 */
+.work-bar{position:sticky;top:72px;z-index:20;background:var(--paper);border-bottom:1px solid var(--soft-line)}
+.work-bar .wrap{display:flex;align-items:center;gap:28px;height:56px}
+.work-bar h1{font:900 22px/1 var(--serif);margin:0;flex:none}
+.work-bar nav{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;position:relative;scroll-behavior:smooth}
+.work-bar nav a{flex:none;line-height:44px;text-decoration:none;color:var(--ink-2);font-size:16px}
+.work-bar nav a:hover,.work-bar nav a[aria-current]{color:var(--ink);font-weight:700}
+.full{--bg:#000;--fg:#fff;--btn:#fff;--on:#171512;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0 0 36px;background:var(--bg);color:var(--fg);height:clamp(520px,calc(100svh - 190px),860px);scroll-margin-top:44px}
+.full .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.full::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 38%,var(--bg) 92%)}
+.full .wrap{position:relative;z-index:2;width:100%}
+.full .t{font:900 clamp(84px,min(15vw,27svh),216px)/1 var(--sans);letter-spacing:-.03em;margin:0 0 20px -.03em;white-space:nowrap}
+.full .t .en{font-size:.2em;letter-spacing:0;font-weight:700}
+.full .row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px}
+.full p{margin:0;font-size:18px;font-weight:500;max-width:27em}
+.full .acts{display:flex;align-items:center;gap:6px 24px;flex:none}
+.full .go{background:var(--btn);border-color:var(--btn);color:var(--on)}
+.full .tlink.plain{color:inherit}.full .tlink.plain:hover{border-bottom-color:currentColor}
+.w-starvoyager .shot{object-position:50% 45%}
+.w-starvoyager .t{font-family:"WDXL Lubrifont TC",var(--sans);font-weight:400;letter-spacing:0;font-size:clamp(112px,min(20vw,34svh),280px)}
+.w-starvoyager .t .en{font-weight:400}
+.w-color-match{--bg:#F6DDDB;--fg:#7E2743;--btn:#7E2743;--on:#fff}
+.w-color-match .t{font-family:var(--serif)}
+.w-color-match .shot{left:auto;width:66%;height:auto;aspect-ratio:16/9}
+.w-color-match::before{background:linear-gradient(90deg,#F6DDDB 34%,#F6DDDB00 38%),linear-gradient(#F6DDDB00 30%,#F6DDDB 53%)}
+.w-handoff{--bg:#fff;--fg:#14527F;--btn:#14527F;--on:#fff}
+.w-handoff .shot{height:auto;aspect-ratio:16/9}
+.w-handoff::before{background:linear-gradient(#fff0 26%,#fff 52%)}
+.w-playlands{--bg:#E5DCC6;--fg:#3A2A1C;--btn:#8E2B22;--on:#fff}
+.w-playlands .t{font-family:"Chiron GoRound TC",var(--sans)}
+.w-playlands .shot{left:auto;width:84%;height:auto;aspect-ratio:16/9}
+.w-playlands::before{background:linear-gradient(90deg,#E5DCC6 16%,#E5DCC600 40%),linear-gradient(#E5DCC600 34%,#E5DCC6 64%)}
+.soon-card,#soonWorks{scroll-margin-top:44px}   /* 加上 html 的 scroll-padding，剛好停在兩排選單下面 */
+@media (max-width:960px){.work-bar{top:60px}.full,.soon-card,#soonWorks{scroll-margin-top:46px}.full .row{flex-direction:column;align-items:flex-start}.full .acts{flex-wrap:wrap}}
+@media (max-width:600px){
+  .work-bar .wrap{gap:18px}.work-bar nav{gap:18px}
+  .full{padding-bottom:20px}.full p{font-size:16px}.full .row{gap:12px}
+  .full .t{font-size:min(21.5vw,96px);margin-bottom:14px}.w-starvoyager .t{font-size:min(30vw,136px)}
+  .full .t .en{display:none}
+  .full.w-color-match .shot{left:-96%;right:auto;width:196%;max-width:none}
+  .w-handoff .shot{width:190%;max-width:none}
+  .w-playlands .shot{left:0;width:190%;max-width:none}
+  .w-color-match::before,.w-playlands::before{background:linear-gradient(transparent 25%,var(--bg) 52%)}
 }
-.works.all .work,.soon-card{scroll-margin-top:96px}
-@media (max-width:600px){.page-head{padding:32px 0 28px}.works.all{gap:36px}}
+
+/* 首頁精選：滿版橫幅。滑到（或點到）的那件展開，其他收窄 */
+.reel{--open:62vw;display:flex;height:clamp(440px,62svh,600px);overflow:hidden}
+.reel .full{flex:1 1 0;min-width:0;height:100%;padding-bottom:28px;transition:flex-grow .45s ease}
+.reel .full.on{flex-grow:3.26}
+.reel .t{font-size:min(3.9vw,74px);margin-bottom:16px;transition:font-size .45s ease}
+.reel .on .t{font-size:min(8.6vw,150px)}
+.reel .w-starvoyager .t{font-size:min(5vw,96px)}
+.reel .w-starvoyager.on .t{font-size:min(11.5vw,200px)}
+.reel .t a{text-decoration:none}
+.reel .t .en{opacity:0;transition:opacity .2s}.reel .on .t .en{opacity:1}
+.reel .wrap{max-width:none;padding:0 20px;transform:translateY(116px);transition:transform .45s ease}
+.reel .on .wrap{transform:none;padding-left:var(--gut)}
+.reel .row{flex-direction:column;align-items:flex-start;gap:12px;height:116px;width:calc(var(--open) - 48px);visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+.reel .on .row{visibility:visible;opacity:1}
+.reel p{max-width:none;white-space:nowrap;font-size:17px}
+.reel .full .shot{left:0;right:auto;top:0;width:var(--open);height:100%;object-fit:cover;object-position:50% 0;max-width:none;transition:transform .45s ease}
+.reel .full.w-starvoyager .shot{object-position:50% 45%}
+.reel .full:not(.on) .shot{transform:translateX(-21vw)}
+.reel .full.w-color-match:not(.on) .shot{transform:translateX(-36vw)}
+.reel .full.w-handoff:not(.on) .shot{transform:none}
+.reel .full.w-handoff .shot{object-position:0 0}
+.reel .full::before{background:linear-gradient(transparent 32%,var(--bg) 70%)}
+/* 色彩鑑定的截圖左邊本來就有大字，展開時淡掉，才不會和作品名疊在一起 */
+.reel .w-color-match::after{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:var(--open);background:linear-gradient(90deg,var(--bg) 46%,transparent 62%);opacity:0;transition:opacity .3s}
+.reel .w-color-match.on::after{opacity:1}
+@media (max-width:900px){
+  .reel{height:480px;gap:10px;padding:0 var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);scrollbar-width:none}
+  .reel .full,.reel .full.on{flex:0 0 min(86%,440px);scroll-snap-align:start;padding-bottom:20px}
+  .reel .t,.reel .on .t{font-size:min(17.5vw,88px)}
+  .reel .w-starvoyager .t,.reel .w-starvoyager.on .t{font-size:min(24vw,120px)}
+  .reel .t .en{display:none}
+  .reel .wrap,.reel .on .wrap{transform:none;padding:0 18px}
+  .reel .row{width:auto;height:auto;visibility:visible;opacity:1}
+  .reel p{white-space:normal;font-size:16px}
+  .reel .full .shot,.reel .full:not(.on) .shot{width:100%;transform:none}
+  .reel .full.w-color-match .shot{left:0;width:100%;object-position:84% 0}
+  .reel .w-color-match::after{display:none}
+}
+@media (max-width:600px){.page-head{padding:32px 0 28px}}
 .soon-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .soon-card{border:1px solid var(--soft-line);background:var(--card);border-radius:var(--r);padding:24px 28px 14px}
 .soon-card h3{font:900 21px/1.4 var(--serif);margin:0 0 4px}
