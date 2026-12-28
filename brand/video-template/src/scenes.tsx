@@ -18,7 +18,7 @@ const Small = ({top, children}: {top: number; children: ReactNode}) => <div styl
 export const S1 = () => {
   const t = useT(), k = cue("01", 1);
   return (
-    <Scene id="01" title={["你裝的 AI skill", "會偷你的密碼嗎？"]}>
+    <Scene id="01" title={["你裝的 AI skill", "會不會偷你的密碼？"]}>
       <Pop at={0} style={{top: 395, width: "100%", display: "flex", justifyContent: "center"}}><Pill color={C.ink} size={56} style={{padding: "12px 44px 20px"}}>{SERIES.period} 這一週</Pill></Pop>
       <Pic src="user-doubt" size={960} box={[56, 60.5, 24, 12]} style={{left: 60, top: 510, transform: `rotate(${Math.sin(t * 3) * 0.8}deg)`, transformOrigin: "50% 100%"}} />
       {[[70, 640, 190], [900, 560, 150], [960, 760, 110]].map(([x, y, s], i) => <Pop key={i} at={k + i * 0.18} style={{left: x, top: y, fontSize: s, fontWeight: 900, lineHeight: 1, color: C.brand}}>?</Pop>)}
