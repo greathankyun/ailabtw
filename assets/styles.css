@@ -88,7 +88,7 @@
 }
 @media (max-width:600px){
   .st-top{padding-top:24px;padding-bottom:16px}
-  .wall .set,.kin .set{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wall .set{grid-template-columns:1fr 1fr}.kin .set{grid-template-columns:repeat(3,minmax(0,1fr))}
   .maker .go .btn{width:100%}
   .lesson .pair{grid-template-columns:1fr 1fr}
 }

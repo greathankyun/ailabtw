@@ -68,7 +68,7 @@ const maker = `<div class="maker">
 </div>`;
 
 fs.rmSync(out, { recursive: true, force: true });
-const first = styles[0], n = styles.length;
+const first = styles.find((s) => s.slug === "temple-painting") || styles[0], n = styles.length;
 write("", page({
   up: "../", cls: "index", title: "AI 圖片風格大全", url: "styles/", img: "img/styles/original.webp",
   desc: `${n} 種 AI 圖片風格，用同一隻橘貓示範。左右拖拉看差別，輸入主題就能複製提示詞。`,

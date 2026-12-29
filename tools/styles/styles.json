@@ -194,25 +194,25 @@
    "fix": "寫明「沒有時間碼與文字」"
   },
   {
-   "slug": "symmetrical-pastel",
+   "slug": "pastel-set",
    "cat": "film",
-   "name": "對稱粉彩構圖",
-   "en": "Symmetrical pastel",
+   "name": "粉彩布景",
+   "en": "Pastel set design",
    "look": [
-    "正中對稱",
-    "粉色系",
-    "像布景"
+    "粉紅配薄荷綠",
+    "正面平視",
+    "像小舞台"
    ],
-   "prompt": "正面平視、完全左右對稱的電影構圖，粉紅、薄荷綠、奶油黃的粉彩配色，布景像精緻模型，光線平均",
-   "promptEn": "perfectly symmetrical frontal composition, pastel pink mint and cream palette, miniature-like set, even lighting",
+   "prompt": "正面平視的電影布景，粉紅、薄荷綠、奶油黃的粉彩配色，道具像精緻的紙模型，構圖端正，光線平均，影子很淡",
+   "promptEn": "frontal film set design, pastel pink, mint and cream palette, props like delicate paper models, tidy composition, even lighting, faint shadows",
    "good": [
     "海報",
     "貼文",
     "商品"
    ],
-   "bad": "動感或緊張的場面",
-   "fail": "左右歪斜",
-   "fix": "把「主角在正中央，背景左右相同」放最前面"
+   "bad": "緊張或寫實的場面",
+   "fail": "顏色太多，失去粉彩感",
+   "fix": "只留三種粉彩色，其他物件跟著換色"
   },
   {
    "slug": "watercolor",

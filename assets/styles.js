@@ -76,5 +76,5 @@
     filter();
   });
   function fromHash() { var h = location.hash.slice(1); if (all.some(function (s) { return s.slug === h; })) select(h); }
-  addEventListener("hashchange", fromHash); fromHash();
+  addEventListener("hashchange", fromHash); select(cur.slug); fromHash();
 })();

@@ -204,6 +204,13 @@ window.AILAB = {
       url: "guides/claude-codex/",
       images: ["img/guides/claude-bot.webp", "img/guides/codex-bot.webp"],
       cta: "看教學、拿 skill"
+    },
+    {
+      name: "自己寫出想要的圖片風格",
+      tagline: "八個短單元：拆解風格、照片換風格、做一整組圖。搭配 AI 圖片風格大全，提示詞可以直接複製。",
+      url: "styles/learn/",
+      images: ["img/styles/thumb/watercolor.webp", "img/styles/thumb/needle-felt.webp"],
+      cta: "看教學"
     }
   ]
 };
