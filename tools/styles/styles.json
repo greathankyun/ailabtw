@@ -881,6 +881,28 @@
    "fix": "寫「一針一線，繡線有厚度」"
   },
   {
+   "slug": "original",
+   "cat": "digital",
+   "name": "柔光 3D 動畫",
+   "en": "Stylized 3D animated film",
+   "look": [
+    "毛髮細緻",
+    "暖燈配藍夜",
+    "淺景深"
+   ],
+   "prompt": "精緻柔光 3D 動畫電影風格，表面柔和、毛髮細緻，左側強烈的暖黃燈光照亮主角，右側是深藍夜色和冷藍輪廓光，冷暖對比鮮明，背景淺景深",
+   "promptEn": "stylized 3D animated film look, soft polished rendering, detailed fur, strong warm light from the left, deep blue night with cool rim light on the right, shallow depth of field",
+   "good": [
+    "貼文",
+    "桌布"
+   ],
+   "bad": "要印成單色或細線的圖",
+   "fail": "表面太亮，看起來像塑膠玩具",
+   "fix": "加上「毛髮細緻、表面柔和霧面、光線有明暗層次」",
+   "full": "精緻柔光 3D 動畫電影風格。一隻圓胖的橘色虎斑貓拉麵師傅，瞇著眼開心微笑，頭上綁白色頭巾，穿深藍色日式工作服和白圍裙，一手高舉撈麵網瀝麵，另一手拿筷子夾麵。前方是一大碗拉麵，左邊是冒著蒸氣的銅鍋，右邊是竹筷筒。背景是夜晚的日式屋台，掛著素面燈籠和紅色布簾，遠方是模糊的水岸燈火和月亮。左側強烈的暖黃燈光照亮貓臉與蒸氣，右側是深藍夜色和冷藍輪廓光，冷暖對比鮮明。毛髮細緻，背景淺景深。橫式 4:3。不要文字、Logo、浮水印。",
+   "fullEn": "Stylized 3D animated film look with soft, polished rendering. A chubby orange tabby cat ramen chef, eyes squinting in a happy smile, white headband, navy Japanese work jacket and white apron, one paw raising a noodle strainer, the other holding chopsticks. A big bowl of ramen in front, a steaming copper pot on the left, a bamboo chopstick holder on the right. Night-time Japanese street stall with a plain paper lantern and red fabric curtains, blurred waterfront lights and a moon behind. Strong warm light from the left on the face and steam, deep blue night with cool rim light on the right. Detailed fur, shallow depth of field. 4:3 landscape. No text, logo or watermark."
+  },
+  {
    "slug": "isometric",
    "cat": "digital",
    "name": "等距小場景",

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<!-- 這頁由 tools/styles/build.mjs 產生，不要直接改 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 圖片提示詞產生器｜AI造物所</title>
+<meta name="description" content="看圖挑風格，從 2,088 種裡選一種，填主題就有完整的中文或英文提示詞。">
+<link rel="canonical" href="https://ailabtw.pages.dev/styles/maker/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ailabtw.pages.dev/styles/maker/">
+<meta property="og:title" content="AI 圖片提示詞產生器">
+<meta property="og:description" content="看圖挑風格，從 2,088 種裡選一種，填主題就有完整的中文或英文提示詞。">
+<meta property="og:image" content="https://ailabtw.pages.dev/img/styles/original.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../favicon-180.png">
+<script>try{if(localStorage.getItem("ailab-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<script src="../../assets/layout.js" data-page="toolbox"></script>
+<main class="mk">
+<nav class="tabs" aria-label="風格大全"><div class="wrap"><a href="../../styles/">同主角比較 49</a><a href="../../styles/library/">風格圖庫 2,039</a><a href="../../styles/maker/" aria-current="page">提示詞產生器</a><a href="../../styles/learn/">教學</a></div></nav><script>(function(a){if(a)a.parentNode.scrollLeft=a.offsetLeft-24})(document.querySelector(".tabs [aria-current]"))</script><div class="wrap st-top"><h1>提示詞產生器</h1><p>寫下想畫的東西，看圖挑一種風格，提示詞會跟著更新。</p></div>
+<div class="wrap mk-grid"><form id="mkForm" onsubmit="return false">
+  <div class="mode" role="radiogroup" aria-label="要做什麼"><label><input type="radio" name="mode" value="new" checked>畫一張新的</label><label><input type="radio" name="mode" value="photo">改我上傳的照片</label></div>
+  <h2><label for="subject" id="subjLabel">想畫什麼</label></h2>
+  <textarea id="subject" rows="3" placeholder="例：一隻黑貓坐在咖啡館窗邊喝咖啡，窗外下雨"></textarea>
+  <div class="mk-h"><h2>風格</h2><button class="tlink plain" type="button" id="dice">隨機換一種</button></div>
+  <input type="search" id="q" placeholder="從 2,088 種裡找：水彩、底片、Clay…" aria-label="搜尋風格">
+  <ul class="picks" id="picks"></ul><p class="none" id="none" hidden>找不到這種風格，換個說法試試。</p>
+  <h2>細節 <span class="opt">不選就讓 AI 決定</span></h2>
+  <div class="opts"><label>用途<select id="use"></select></label><label>比例<select id="ratio"></select></label><label>構圖<select id="comp"></select></label><label>光線<select id="light"></select></label><label>配色<select id="color"></select></label><label>背景<select id="bg"></select></label></div>
+  <label class="full">圖上要寫的字<input type="text" id="words" placeholder="留白就不放字。例：週三公休" maxlength="60"></label>
+  <label class="full">不想看到的東西<input type="text" id="avoid" placeholder="例：多餘的人、太暗的背景"></label>
+  <label class="chk"><input type="checkbox" id="set">做一整組 4 張，畫風一致</label>
+</form>
+<div class="mk-out"><img id="mkImg" src="../../img/styles/watercolor.webp" alt="" width="960" height="720"><div class="pick"><h2><span id="mkName"></span><span class="en" id="mkEn"></span></h2><button class="tlink plain" type="button" id="mkZoom">看完整圖</button></div>
+  <div class="uses" id="lang" role="group" aria-label="提示詞語言"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
+  <pre id="mkText" tabindex="0" aria-label="提示詞"></pre><p class="fine" id="mkNote"></p>
+  <div class="go"><button class="btn ink" type="button" id="mkCopy" aria-live="polite">複製提示詞</button><button class="btn" type="button" id="mkReset">全部清掉</button></div></div></div>
+</main>
+<script src="../../site.js"></script>
+<script src="../../assets/main.js"></script>
+<script src="../../assets/style-tools.js"></script>
+</body>
+</html>
