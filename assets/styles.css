@@ -1,0 +1,94 @@
+/* 風格大全專用（/styles/）。一張大圖＋整面小圖牆，不用卡片 */
+.st-top{padding-top:36px;padding-bottom:20px}
+.st-top h1{font:900 clamp(38px,4.6vw,60px)/1.15 var(--serif);margin:0}
+.st-top p{margin:12px 0 0;color:var(--ink-2);max-width:36em}
+.bench{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:start;padding-bottom:72px}
+.desk{position:sticky;top:88px}
+
+/* 左右拖拉比較：兩張圖疊在一起，range 控制分界線 */
+.cmp{--x:50%;position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--paper-2);border-radius:6px;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .left{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp::after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:var(--x);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#FCF1E2;color:#171512;display:grid;place-items:center;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.35);z-index:1}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:2;touch-action:pan-y}
+.cmp:has(input:focus-visible){outline:3px solid var(--orange);outline-offset:2px}
+.cmp .lb{position:absolute;bottom:10px;background:rgba(23,21,18,.82);color:#FCF1E2;font-size:13.5px;line-height:1;padding:8px 10px;pointer-events:none;border-radius:2px}
+.cmp .lb.a{left:10px}.cmp .lb.b{right:10px}
+
+.pick{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin:16px 0 0}
+.pick h2{font:900 30px/1.3 var(--serif);margin:0}
+.pick .en{font:500 15px var(--sans);color:var(--muted);margin-left:10px}
+.pick .links{display:flex;gap:4px 20px;flex-wrap:wrap}
+.look{margin:2px 0 14px;color:var(--ink-2)}
+.maker label{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+.maker input[type=text]{width:100%;min-height:48px;font:500 16px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:2px;padding:0 14px}
+.maker .mode{display:flex;gap:4px 20px;flex-wrap:wrap;margin:8px 0 12px;font-size:15px}
+.maker .mode label{display:flex;align-items:center;gap:8px;font-weight:500;min-height:40px;margin:0;cursor:pointer}
+.maker .mode input{accent-color:var(--ink);width:18px;height:18px}
+.maker pre{margin:0;padding:16px;background:var(--paper-2);white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px/1.8 var(--sans);border-radius:2px}
+.maker .go{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center;margin-top:12px}
+
+/* 圖牆 */
+.find{position:sticky;top:72px;z-index:5;background:var(--paper);padding:14px 0 10px;margin-top:-14px}
+.find input{width:100%;min-height:46px;font:500 16px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:2px;padding:0 14px}
+.uses{display:flex;gap:4px 18px;overflow-x:auto;scrollbar-width:none;margin-top:4px}
+.uses button{flex:none;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-2);font:500 15px var(--sans);min-height:44px;padding:0;cursor:pointer}
+.uses button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+.wall h3{font:900 19px/1.4 var(--serif);margin:22px 0 8px}
+.wall .set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;margin:0;padding:0;list-style:none}
+.wall a{display:block;text-decoration:none;font-size:14px;line-height:1.35}
+.wall img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;margin-bottom:5px}
+.wall a:hover{text-decoration:underline;text-underline-offset:3px}
+.wall a[aria-current] img{outline:3px solid var(--ink);outline-offset:2px}
+.wall a[aria-current]{font-weight:700}
+.none{padding:32px 0;color:var(--ink-2)}
+.st-more{padding-top:56px;padding-bottom:56px}
+.st-more .cols{border-top:1px solid var(--line);padding-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px 64px}
+.st-more h2{font:900 28px/1.35 var(--serif);margin:0 0 8px}
+.st-more p{margin:0 0 14px;color:var(--ink-2)}
+.st-more form .field{max-width:480px}
+
+/* 單一風格頁 */
+.one{padding:24px 0 64px}
+.one .bench{padding:20px 0 0;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.one .maker{margin-top:20px}
+.one h1{font:900 clamp(36px,4.4vw,56px)/1.15 var(--serif);margin:0}
+.one .en{display:block;font:500 17px var(--sans);color:var(--muted);margin-top:6px}
+.facts{margin:0 0 24px;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:5.5em 1fr;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--soft-line)}
+.facts dt{font-weight:700}.facts dd{margin:0;color:var(--ink-2)}
+.kin{padding-top:8px;padding-bottom:64px}
+.kin h2{font:900 26px/1.35 var(--serif);margin:0 0 14px}
+.kin .set{grid-template-columns:repeat(6,minmax(0,1fr))}
+
+/* 教學 */
+.lesson{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding-bottom:72px;align-items:start}
+.lesson nav{position:sticky;top:96px;display:grid;font-size:15.5px}
+.lesson nav a{text-decoration:none;padding:9px 0;border-bottom:1px solid var(--soft-line);color:var(--ink-2)}
+.lesson nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.lesson section{padding:0 0 56px;max-width:44em}
+.lesson h2{font:900 clamp(26px,3vw,36px)/1.35 var(--serif);margin:0 0 12px}
+.lesson li{margin-bottom:8px}
+.lesson pre{margin:18px 0;padding:18px;background:var(--paper-2);white-space:pre-wrap;overflow-wrap:anywhere;font:500 15.5px/1.85 var(--sans);border-radius:2px}
+.lesson table{border-collapse:collapse;width:100%;margin:18px 0}
+.lesson th,.lesson td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--soft-line);vertical-align:top}
+.lesson .src{font-size:14.5px;color:var(--muted)}
+.lesson .pair{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:18px 0}
+.lesson .pair img{border-radius:3px}
+.lesson figure{margin:0}.lesson figcaption{font-size:14px;margin-top:4px;color:var(--ink-2)}
+
+@media (max-width:960px){
+  .find{top:60px}
+  .bench,.one .bench{grid-template-columns:minmax(0,1fr);gap:20px}
+  .desk{position:static}
+  .index .desk .cmp{border-radius:0;margin:0 calc(var(--gut) * -1)}
+  .lesson{grid-template-columns:1fr;gap:28px}.lesson nav{position:static}
+  .st-more .cols{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .st-top{padding-top:24px;padding-bottom:16px}
+  .wall .set{grid-template-columns:1fr 1fr}.kin .set{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .maker .go .btn{width:100%}
+  .lesson .pair{grid-template-columns:1fr 1fr}
+}

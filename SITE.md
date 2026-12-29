@@ -20,6 +20,7 @@
 | `/works/handoff/` | 病房交班系統介紹頁，附候補表單 |
 | `/demo/handoff/` | 病房交班系統試玩版。由 `tools/handoff-demo/build.mjs` 產生，**不要直接改**，更新方式見 `tools/handoff-demo/README.md` |
 | `/guides/` | 教學列表，讀 `guides`；每篇在 `/guides/<slug>/` |
+| `/styles/` | AI 圖片風格大全：左右拖拉比較、搜尋、組提示詞。每種風格一頁 `/styles/<slug>/`，教學在 `/styles/learn/`。整個資料夾由 `tools/styles/build.mjs` 產生，**不要直接改** |
 | `/lab/` | 每週小實驗（`apps`）、造物週報與候補（`#joinForm`）、許願池（`#wish`）、公開數據（`metrics` 有數字才出現） |
 | `/services/` | 三種 App 類型與案例、合作流程（`#process`） |
 | `/about/` | 關於工作室 |
@@ -42,6 +43,12 @@
 1. 複製 `guides/claude-codex/` 改內容，插圖放 `img/guides/`。
 2. 在 `site.js` 的 `guides` 加一筆。
 3. `guides/claude-codex/SKILL.md` 的內容也嵌在同資料夾的 `index.html`（一鍵複製用），改一邊時兩邊都要改。
+
+## 新增圖片風格
+1. 在 `tools/styles/styles.json` 加一筆：`slug`、`cat`、`name`、`en`、`look`（特徵）、`prompt`、`promptEn`、`good`、`bad`、`fail`、`fix`。
+2. 圖由 Codex 以 `img/styles/original.webp` 當參考生成，主角和構圖不變：大圖 `img/styles/<slug>.webp`（1200×900），小圖 `img/styles/thumb/<slug>.webp`（400×300）。
+3. 執行 `node tools/styles/build.mjs`。沒有圖的風格不會上架，`sitemap.xml` 會一起更新。
+- 提示詞自己寫，不搬別人的圖文，不用在世創作者、動畫公司或角色的名字。教學內容在 `tools/styles/learn.html`。
 
 ## 上線前要確認
 1. 名單後台：已設定完成（2026-12-27，D1 與密碼都已接上）。設定方式留在下面「名單後台」備查；萬一送不出去，表單會改成讓訪客開郵件程式寄信。

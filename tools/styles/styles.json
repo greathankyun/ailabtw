@@ -1,0 +1,1051 @@
+{
+ "categories": [
+  {
+   "id": "photo",
+   "name": "攝影與底片"
+  },
+  {
+   "id": "film",
+   "name": "電影與影像"
+  },
+  {
+   "id": "paint",
+   "name": "繪畫媒材"
+  },
+  {
+   "id": "taiwan",
+   "name": "台灣與華人"
+  },
+  {
+   "id": "asia",
+   "name": "日本與亞洲"
+  },
+  {
+   "id": "world",
+   "name": "世界傳統與古代"
+  },
+  {
+   "id": "art",
+   "name": "藝術史流派"
+  },
+  {
+   "id": "comic",
+   "name": "插畫與漫畫"
+  },
+  {
+   "id": "print",
+   "name": "印刷與平面設計"
+  },
+  {
+   "id": "craft",
+   "name": "材質與手作"
+  },
+  {
+   "id": "digital",
+   "name": "3D、遊戲與數位"
+  },
+  {
+   "id": "mood",
+   "name": "時代美學與氛圍"
+  }
+ ],
+ "styles": [
+  {
+   "slug": "analog-film",
+   "cat": "photo",
+   "name": "底片感",
+   "en": "Analog film",
+   "look": [
+    "細顆粒",
+    "暖色高光",
+    "陰影帶一點綠"
+   ],
+   "prompt": "35mm 彩色底片攝影，細緻顆粒，高光溫暖柔和，陰影微微偏綠，對比偏低，邊緣輕微失焦",
+   "promptEn": "35mm color film photograph, fine grain, warm highlights, slightly green shadows, soft contrast",
+   "good": [
+    "貼文",
+    "桌布",
+    "商品"
+   ],
+   "bad": "要看清楚細節的規格圖",
+   "fail": "顆粒像雜訊，畫面變髒",
+   "fix": "加上「顆粒細緻均勻，主體臉部清楚」"
+  },
+  {
+   "slug": "ccd-camera",
+   "cat": "photo",
+   "name": "CCD 數位相機",
+   "en": "Early-2000s CCD camera",
+   "look": [
+    "高光過曝",
+    "顏色偏冷",
+    "小相機的銳利感"
+   ],
+   "prompt": "2000 年代初 CCD 小型數位相機隨手拍，直射閃光，高光略過曝，膚色與白色偏冷，輕微數位雜訊與色邊",
+   "promptEn": "early-2000s compact CCD digital camera snapshot, on-camera flash, blown highlights, cool tones, slight chromatic fringing",
+   "good": [
+    "貼文",
+    "頭像"
+   ],
+   "bad": "正式商業形象照",
+   "fail": "變成一般手機照",
+   "fix": "寫明「直射閃光」與「高光過曝」，少寫漂亮、高畫質"
+  },
+  {
+   "slug": "disposable-flash",
+   "cat": "photo",
+   "name": "一次性相機直閃",
+   "en": "Disposable camera flash",
+   "look": [
+    "主體很亮",
+    "背景很暗",
+    "影子硬"
+   ],
+   "prompt": "一次性底片相機夜間直閃，主體被正面強光照亮，背景快速變暗，邊緣有生硬影子，色彩濃，顆粒明顯",
+   "promptEn": "disposable camera, harsh direct flash at night, bright subject, dark background, hard shadow, visible grain",
+   "good": [
+    "貼文",
+    "頭像"
+   ],
+   "bad": "需要柔和光線的商品照",
+   "fail": "背景太亮，看不出閃光",
+   "fix": "加上「背景只剩遠處燈點」"
+  },
+  {
+   "slug": "studio-editorial",
+   "cat": "photo",
+   "name": "雜誌棚拍",
+   "en": "Studio editorial",
+   "look": [
+    "背景乾淨",
+    "光線有方向",
+    "材質清楚"
+   ],
+   "prompt": "時尚雜誌棚拍攝影，單一純色背景紙，大型柔光箱從左側打光，陰影乾淨，材質細節銳利，構圖留白",
+   "promptEn": "studio editorial photograph, seamless paper backdrop, large softbox from the left, crisp texture, generous negative space",
+   "good": [
+    "商品",
+    "海報",
+    "簡報"
+   ],
+   "bad": "想要生活感的畫面",
+   "fail": "背景出現棚燈或雜物",
+   "fix": "加上「畫面裡沒有攝影器材」"
+  },
+  {
+   "slug": "cinematic-still",
+   "cat": "film",
+   "name": "電影劇照",
+   "en": "Cinematic still",
+   "look": [
+    "淺景深",
+    "冷暖對比",
+    "像正在發生的一刻"
+   ],
+   "prompt": "電影劇照，寬螢幕鏡頭語言，淺景深，暖色主光配冷藍環境光，空氣中有薄霧，情緒真實不擺拍",
+   "promptEn": "cinematic film still, shallow depth of field, warm key light against cool ambient, light haze, candid moment",
+   "good": [
+    "海報",
+    "桌布",
+    "貼文"
+   ],
+   "bad": "需要平均明亮的說明圖",
+   "fail": "太暗，看不到主角",
+   "fix": "加上「主角臉部有足夠的光」"
+  },
+  {
+   "slug": "film-noir",
+   "cat": "film",
+   "name": "黑色電影",
+   "en": "Film noir",
+   "look": [
+    "黑白",
+    "強烈陰影",
+    "百葉窗光"
+   ],
+   "prompt": "1940 年代黑色電影，黑白畫面，低調打光，硬邊陰影，百葉窗條紋光影落在場景上，煙霧與高反差",
+   "promptEn": "1940s film noir, black and white, low-key lighting, hard shadows, venetian-blind light, smoke, high contrast",
+   "good": [
+    "海報",
+    "貼文"
+   ],
+   "bad": "食物、兒童商品",
+   "fail": "只變成一般黑白照",
+   "fix": "寫出光的形狀，例如「條紋光影橫過主角」"
+  },
+  {
+   "slug": "vhs",
+   "cat": "film",
+   "name": "VHS 錄影帶",
+   "en": "VHS tape",
+   "look": [
+    "掃描線",
+    "顏色暈開",
+    "畫面抖動"
+   ],
+   "prompt": "1990 年代家用 VHS 錄影帶畫面，水平掃描線，紅藍色暈開，畫面邊緣輕微扭曲，解析度低，沒有任何字幕或時間碼",
+   "promptEn": "1990s home VHS footage, scan lines, color bleeding, tracking distortion, low resolution, no timestamp",
+   "good": [
+    "貼文",
+    "桌布"
+   ],
+   "bad": "要印刷的素材",
+   "fail": "自動加上日期文字",
+   "fix": "寫明「沒有時間碼與文字」"
+  },
+  {
+   "slug": "pastel-set",
+   "cat": "film",
+   "name": "粉彩布景",
+   "en": "Pastel set design",
+   "look": [
+    "粉紅配薄荷綠",
+    "正面平視",
+    "像小舞台"
+   ],
+   "prompt": "正面平視的電影布景，粉紅、薄荷綠、奶油黃的粉彩配色，道具像精緻的紙模型，構圖端正，光線平均，影子很淡",
+   "promptEn": "frontal film set design, pastel pink, mint and cream palette, props like delicate paper models, tidy composition, even lighting, faint shadows",
+   "good": [
+    "海報",
+    "貼文",
+    "商品"
+   ],
+   "bad": "緊張或寫實的場面",
+   "fail": "顏色太多，失去粉彩感",
+   "fix": "只留三種粉彩色，其他物件跟著換色"
+  },
+  {
+   "slug": "watercolor",
+   "cat": "paint",
+   "name": "水彩",
+   "en": "Watercolor",
+   "look": [
+    "顏色暈開",
+    "紙紋",
+    "留白"
+   ],
+   "prompt": "透明水彩畫，濕畫法讓顏色自然暈開，邊緣有水痕，看得到冷壓水彩紙紋理，亮部直接留白",
+   "promptEn": "transparent watercolor, wet-on-wet bleeding, visible water edges, cold-press paper texture, white of the paper for highlights",
+   "good": [
+    "繪本",
+    "貼文",
+    "簡報"
+   ],
+   "bad": "需要銳利邊線的圖示",
+   "fail": "像平滑的數位漸層",
+   "fix": "加上「看得到水痕與紙紋」"
+  },
+  {
+   "slug": "impasto-oil",
+   "cat": "paint",
+   "name": "油畫厚塗",
+   "en": "Impasto oil",
+   "look": [
+    "筆觸厚",
+    "顏料突起",
+    "有反光"
+   ],
+   "prompt": "厚塗油畫，畫刀與粗筆留下突起的顏料，筆觸順著形體走，側光讓顏料邊緣有細小反光，色彩飽滿",
+   "promptEn": "impasto oil painting, thick palette-knife strokes following the form, raised paint catching side light, rich color",
+   "good": [
+    "海報",
+    "桌布"
+   ],
+   "bad": "小尺寸圖示",
+   "fail": "筆觸只像濾鏡",
+   "fix": "寫「顏料有真實厚度與影子」"
+  },
+  {
+   "slug": "crayon",
+   "cat": "paint",
+   "name": "蠟筆",
+   "en": "Crayon",
+   "look": [
+    "線條粗",
+    "塗不滿",
+    "童趣"
+   ],
+   "prompt": "兒童蠟筆畫，粗糙畫紙，筆壓不均，色塊沒有塗滿、露出紙的白點，線條歪歪的但充滿活力",
+   "promptEn": "child's crayon drawing, rough paper, uneven pressure, gaps showing white paper, wobbly lively lines",
+   "good": [
+    "繪本",
+    "貼文",
+    "貼紙"
+   ],
+   "bad": "正式簡報",
+   "fail": "畫得太工整",
+   "fix": "加上「比例不必正確，線條歪斜」"
+  },
+  {
+   "slug": "pencil-sketch",
+   "cat": "paint",
+   "name": "鉛筆素描",
+   "en": "Pencil sketch",
+   "look": [
+    "灰階",
+    "排線",
+    "輕重變化"
+   ],
+   "prompt": "石墨鉛筆素描，以細密排線表現明暗，線條有輕重，暗部疊線，亮部留紙白，邊緣有少許未完成的草稿線",
+   "promptEn": "graphite pencil drawing, fine hatching for tone, varied line weight, paper-white highlights, loose construction lines",
+   "good": [
+    "頭像",
+    "簡報",
+    "繪本"
+   ],
+   "bad": "需要顏色辨識的商品",
+   "fail": "太像黑白照片",
+   "fix": "加上「看得到一筆一筆的排線」"
+  },
+  {
+   "slug": "taiwanese-gouache",
+   "cat": "taiwan",
+   "name": "膠彩",
+   "en": "Taiwanese gouache (toyo-ga)",
+   "look": [
+    "礦物顏料的顆粒",
+    "霧面",
+    "溫潤"
+   ],
+   "prompt": "台灣膠彩畫，礦物顏料細顆粒與霧面質感，薄層疊染，細而柔的輪廓線，色彩溫潤沉穩，背景帶淡淡顏料顆粒",
+   "promptEn": "Taiwanese toyo-ga glue-color painting, fine mineral pigment grain, matte layered washes, soft thin outlines, calm warm palette",
+   "good": [
+    "海報",
+    "貼文",
+    "桌布"
+   ],
+   "bad": "霓虹或科技主題",
+   "fail": "變成日系動畫感",
+   "fix": "加上「霧面礦物顏料，沒有光滑漸層」"
+  },
+  {
+   "slug": "temple-painting",
+   "cat": "taiwan",
+   "name": "廟宇彩繪",
+   "en": "Taiwanese temple painting",
+   "look": [
+    "金線",
+    "紅綠藍",
+    "雲紋裝飾"
+   ],
+   "prompt": "台灣廟宇樑枋彩繪，朱紅、石綠、群青配金色勾邊，墨線清楚，四周有祥雲與卷草紋飾，木板表面略帶歲月痕跡",
+   "promptEn": "Taiwanese temple beam painting, vermilion, malachite green and ultramarine with gold outlines, cloud scrolls, aged wood surface",
+   "good": [
+    "海報",
+    "貼文"
+   ],
+   "bad": "極簡風格的品牌",
+   "fail": "裝飾蓋過主角",
+   "fix": "加上「主角占中央，紋飾只在邊緣」"
+  },
+  {
+   "slug": "glove-puppet",
+   "cat": "taiwan",
+   "name": "布袋戲偶",
+   "en": "Taiwanese glove puppet",
+   "look": [
+    "木雕臉",
+    "刺繡戲服",
+    "小戲台"
+   ],
+   "prompt": "台灣傳統布袋戲偶造型，木雕上漆的臉，金線刺繡的絲綢戲服，站在雕花彩繪小戲台上，舞台暖光",
+   "promptEn": "traditional Taiwanese glove puppet, lacquered carved-wood face, gold-embroidered silk costume, small ornate painted stage, warm stage light",
+   "good": [
+    "海報",
+    "頭像",
+    "貼文"
+   ],
+   "bad": "需要寫實人物的情境",
+   "fail": "變成一般布偶",
+   "fix": "寫明「木雕上漆的臉」與「刺繡戲服」"
+  },
+  {
+   "slug": "ink-wash",
+   "cat": "taiwan",
+   "name": "水墨",
+   "en": "Ink wash",
+   "look": [
+    "墨色濃淡",
+    "大片留白",
+    "宣紙"
+   ],
+   "prompt": "水墨畫，宣紙上的濃淡墨色，濕筆暈染與乾筆飛白並用，大片留白，只用少量朱紅點綴，沒有題字與印章",
+   "promptEn": "Chinese ink wash painting on xuan paper, wet diffusion and dry-brush texture, large empty space, a touch of vermilion, no calligraphy or seal",
+   "good": [
+    "海報",
+    "簡報",
+    "桌布"
+   ],
+   "bad": "資訊很多的畫面",
+   "fail": "自動加上題字和印章",
+   "fix": "寫明「沒有題字、落款、印章」"
+  },
+  {
+   "slug": "ukiyo-e",
+   "cat": "asia",
+   "name": "浮世繪",
+   "en": "Ukiyo-e",
+   "look": [
+    "黑線框",
+    "平塗",
+    "漸層天空"
+   ],
+   "prompt": "浮世繪木版畫，粗細有變化的黑色輪廓線，平塗色塊，靛藍與朱紅，天空有版畫漸層，看得到木紋與和紙，沒有文字印章",
+   "promptEn": "ukiyo-e woodblock print, varied black outlines, flat color blocks, indigo and vermilion, bokashi gradient sky, wood grain, no text or seals",
+   "good": [
+    "海報",
+    "貼文",
+    "桌布"
+   ],
+   "bad": "要立體感的商品",
+   "fail": "出現看不懂的假字",
+   "fix": "寫明「沒有文字與印章」"
+  },
+  {
+   "slug": "showa-retro",
+   "cat": "asia",
+   "name": "昭和復古",
+   "en": "Showa retro",
+   "look": [
+    "褪色紅黃",
+    "老廣告感",
+    "印刷網點"
+   ],
+   "prompt": "1960 年代昭和時期日本廣告插畫，褪色的紅、芥末黃與藍綠，手繪寫實人物感，粗印刷網點，紙張泛黃，沒有文字",
+   "promptEn": "1960s Showa-era Japanese advertising illustration, faded red, mustard and teal, coarse print dots, yellowed paper, no text",
+   "good": [
+    "海報",
+    "商品",
+    "貼文"
+   ],
+   "bad": "高科技產品",
+   "fail": "自動加上日文招牌字",
+   "fix": "寫明「所有招牌與包裝都空白」"
+  },
+  {
+   "slug": "persian-miniature",
+   "cat": "asia",
+   "name": "波斯細密畫",
+   "en": "Persian miniature",
+   "look": [
+    "沒有透視",
+    "花紋密",
+    "金色邊框"
+   ],
+   "prompt": "波斯細密畫，扁平無透視的空間，極細線條與寶石色彩，衣服與地毯布滿花紋，外圍有金色花草邊框，沒有書法文字",
+   "promptEn": "Persian miniature painting, flattened perspective, ultra-fine lines, jewel tones, patterned textiles, gold floral border, no calligraphy",
+   "good": [
+    "海報",
+    "桌布"
+   ],
+   "bad": "小尺寸頭像",
+   "fail": "細節糊成一團",
+   "fix": "減少場景物件，保留邊框與衣服花紋"
+  },
+  {
+   "slug": "batik",
+   "cat": "asia",
+   "name": "蠟染",
+   "en": "Batik",
+   "look": [
+    "蠟裂紋",
+    "靛藍",
+    "重複圖案"
+   ],
+   "prompt": "印尼蠟染布，靛藍、深褐與米白，輪廓由細小蠟點組成，色塊裡有自然的蠟裂紋，背景是重複的傳統花紋，看得到棉布織紋",
+   "promptEn": "Indonesian batik textile, indigo, brown and cream, dotted wax lines, natural crackle, repeating motifs, cotton weave",
+   "good": [
+    "商品",
+    "桌布",
+    "貼文"
+   ],
+   "bad": "需要寫實光影的畫面",
+   "fail": "像印刷花紋而不是染布",
+   "fix": "加上「蠟裂紋與布料織紋」"
+  },
+  {
+   "slug": "stained-glass",
+   "cat": "world",
+   "name": "花窗玻璃",
+   "en": "Stained glass",
+   "look": [
+    "黑色鉛線",
+    "透光",
+    "寶石色"
+   ],
+   "prompt": "彩繪玻璃花窗，粗細不一的黑色鉛條分割色塊，寶石色半透明玻璃，光從後方穿透，玻璃帶氣泡與波紋",
+   "promptEn": "stained glass window, dark lead lines, translucent jewel-toned glass, backlit, bubbles and ripples in the glass",
+   "good": [
+    "海報",
+    "桌布",
+    "貼紙"
+   ],
+   "bad": "細小文字或介面",
+   "fail": "鉛線太細，像卡通描邊",
+   "fix": "寫「每個色塊都由鉛條分開」"
+  },
+  {
+   "slug": "roman-mosaic",
+   "cat": "world",
+   "name": "羅馬馬賽克",
+   "en": "Roman mosaic",
+   "look": [
+    "小石塊拼成",
+    "邊緣有縫",
+    "泥土色"
+   ],
+   "prompt": "古羅馬馬賽克，由不規則小方石拼成，石塊順著形體排列，看得到灰漿縫，赭紅、米白、灰藍的天然石材色，幾何邊框",
+   "promptEn": "ancient Roman mosaic, irregular stone tesserae following the form, visible grout, ochre, cream and slate blue, geometric border",
+   "good": [
+    "海報",
+    "桌布"
+   ],
+   "bad": "小圖示",
+   "fail": "石塊太整齊，像像素圖",
+   "fix": "寫「石塊大小不一，順著輪廓排列」"
+  },
+  {
+   "slug": "illuminated-manuscript",
+   "cat": "world",
+   "name": "泥金手抄本",
+   "en": "Illuminated manuscript",
+   "look": [
+    "金箔",
+    "藤蔓邊框",
+    "羊皮紙"
+   ],
+   "prompt": "中世紀泥金手抄本插圖，羊皮紙底，金箔閃光，群青與朱紅，扁平人物，四周是藤蔓與小花邊框，沒有任何字母",
+   "promptEn": "medieval illuminated manuscript miniature, vellum, burnished gold leaf, ultramarine and vermilion, vine border, no lettering",
+   "good": [
+    "海報",
+    "貼文"
+   ],
+   "bad": "現代科技產品",
+   "fail": "出現假的拉丁文字",
+   "fix": "寫明「只有圖與邊框，沒有字母」"
+  },
+  {
+   "slug": "azulejo",
+   "cat": "world",
+   "name": "葡萄牙瓷磚",
+   "en": "Azulejo tiles",
+   "look": [
+    "藍白",
+    "方磚接縫",
+    "手繪筆觸"
+   ],
+   "prompt": "葡萄牙藍白瓷磚畫，由整齊方形釉面磚拼成一整幅畫，看得到磚縫，鈷藍手繪濃淡，白底有光澤，外圍巴洛克花邊",
+   "promptEn": "Portuguese azulejo tile panel, square glazed tiles with visible joints, hand-painted cobalt blue on white, baroque border",
+   "good": [
+    "海報",
+    "商品",
+    "桌布"
+   ],
+   "bad": "需要多種顏色辨識的圖",
+   "fail": "每塊磚各畫一張小圖",
+   "fix": "寫「所有磚合成同一幅畫」"
+  },
+  {
+   "slug": "impressionism",
+   "cat": "art",
+   "name": "印象派",
+   "en": "Impressionism",
+   "look": [
+    "短筆觸",
+    "光線閃動",
+    "陰影有顏色"
+   ],
+   "prompt": "印象派油畫，短而分開的筆觸，捕捉當下光線，陰影用藍紫色而不是黑色，輪廓鬆動，倒影閃爍",
+   "promptEn": "Impressionist oil painting, short broken brushstrokes, fleeting light, blue-violet shadows, loose edges, shimmering reflections",
+   "good": [
+    "桌布",
+    "海報",
+    "貼文"
+   ],
+   "bad": "需要精確輪廓的說明圖",
+   "fail": "筆觸太亂，認不出主角",
+   "fix": "加上「主角輪廓仍清楚可辨」"
+  },
+  {
+   "slug": "cubism",
+   "cat": "art",
+   "name": "立體派",
+   "en": "Cubism",
+   "look": [
+    "幾何切面",
+    "多角度重疊",
+    "土色"
+   ],
+   "prompt": "分析立體派繪畫，把主體拆成幾何切面，同時呈現正面與側面，褐、灰、赭色為主，背景與主角的切面互相穿插",
+   "promptEn": "Analytic Cubist painting, faceted planes, simultaneous viewpoints, browns, grays and ochres, interlocking subject and background",
+   "good": [
+    "海報",
+    "貼文"
+   ],
+   "bad": "商品外觀展示",
+   "fail": "只像低多邊形模型",
+   "fix": "寫「同時看到正面與側面」"
+  },
+  {
+   "slug": "art-nouveau",
+   "cat": "art",
+   "name": "新藝術",
+   "en": "Art Nouveau",
+   "look": [
+    "曲線",
+    "植物紋",
+    "裝飾外框"
+   ],
+   "prompt": "新藝術風格裝飾海報，流動的曲線輪廓，植物藤蔓與花朵外框，橄欖綠、金、磚紅的柔和配色，主角身後有圓形光環裝飾，沒有文字",
+   "promptEn": "Art Nouveau decorative poster, flowing whiplash lines, floral frame, olive, gold and brick palette, circular halo motif, no text",
+   "good": [
+    "海報",
+    "商品",
+    "貼文"
+   ],
+   "bad": "冷硬的科技主題",
+   "fail": "自動加上標題字",
+   "fix": "寫明「標題區留空」"
+  },
+  {
+   "slug": "pop-art",
+   "cat": "art",
+   "name": "普普藝術",
+   "en": "Pop art",
+   "look": [
+    "大色塊",
+    "網點",
+    "粗黑線"
+   ],
+   "prompt": "1960 年代普普藝術，高飽和平塗色塊，粗黑輪廓線，放大的印刷網點，紅黃藍對比，背景簡單有力，沒有文字與對話框",
+   "promptEn": "1960s Pop Art, saturated flat colors, bold black outlines, oversized halftone dots, red yellow blue contrast, no text or speech bubbles",
+   "good": [
+    "海報",
+    "貼文",
+    "貼紙"
+   ],
+   "bad": "安靜溫柔的主題",
+   "fail": "變成一般漫畫",
+   "fix": "寫「放大的網點與極少的顏色」"
+  },
+  {
+   "slug": "picture-book",
+   "cat": "comic",
+   "name": "童書繪本",
+   "en": "Picture book",
+   "look": [
+    "柔和",
+    "角色可愛",
+    "像在說故事"
+   ],
+   "prompt": "溫暖的兒童繪本插畫，水粉與色鉛筆混合，圓潤角色，柔和不均勻的邊緣，紙張質感，畫面像故事裡的一頁，沒有文字",
+   "promptEn": "warm children's picture-book illustration, gouache and colored pencil, rounded characters, soft uneven edges, paper texture, no text",
+   "good": [
+    "繪本",
+    "貼文",
+    "貼紙"
+   ],
+   "bad": "嚴肅的商業報告",
+   "fail": "太光滑，像 3D 動畫",
+   "fix": "加上「看得到筆觸與紙紋」"
+  },
+  {
+   "slug": "flat-illustration",
+   "cat": "comic",
+   "name": "扁平插畫",
+   "en": "Flat illustration",
+   "look": [
+    "純色塊",
+    "少細節",
+    "幾何形"
+   ],
+   "prompt": "扁平向量插畫，簡化的幾何形狀，五種以內的純色，沒有漸層與紋理，只用一層簡單陰影，輪廓乾淨",
+   "promptEn": "flat vector illustration, simplified geometric shapes, five solid colors or fewer, no gradients, one simple shadow layer",
+   "good": [
+    "簡報",
+    "貼文",
+    "貼紙"
+   ],
+   "bad": "需要真實材質的商品",
+   "fail": "又出現漸層和光澤",
+   "fix": "寫明顏色數量，加上「沒有漸層」"
+  },
+  {
+   "slug": "manga-screentone",
+   "cat": "comic",
+   "name": "黑白漫畫網點",
+   "en": "Manga screentone",
+   "look": [
+    "黑白",
+    "網點",
+    "速度線"
+   ],
+   "prompt": "日式黑白漫畫，俐落沾水筆線條，黑色塊面對比強，灰階用網點表現，背景有集中線，單一畫格，沒有文字與對話框",
+   "promptEn": "black and white manga panel, crisp pen lines, solid blacks, screentone shading, focus lines, single panel, no text or speech bubbles",
+   "good": [
+    "貼文",
+    "頭像",
+    "貼紙"
+   ],
+   "bad": "需要顏色的商品圖",
+   "fail": "出現灰色漸層",
+   "fix": "寫「灰色只能用網點」"
+  },
+  {
+   "slug": "american-comic",
+   "cat": "comic",
+   "name": "美式漫畫",
+   "en": "American comic",
+   "look": [
+    "粗墨線",
+    "強烈陰影",
+    "四色印刷"
+   ],
+   "prompt": "復古美式漫畫，粗獷墨線與大面積黑影，四色印刷色彩，細小網點，動作誇張，透視強烈，沒有文字與對話框",
+   "promptEn": "vintage American comic art, bold inks, heavy spot blacks, four-color printing, fine Ben-Day dots, dynamic perspective, no text",
+   "good": [
+    "海報",
+    "貼文",
+    "貼紙"
+   ],
+   "bad": "安靜的居家情境",
+   "fail": "像既有英雄角色",
+   "fix": "只描述線條和印刷，不寫角色名字"
+  },
+  {
+   "slug": "risograph",
+   "cat": "print",
+   "name": "孔版印刷",
+   "en": "Risograph",
+   "look": [
+    "兩三色",
+    "錯位",
+    "油墨顆粒"
+   ],
+   "prompt": "孔版印刷插畫，只用螢光粉、藍、黃三色油墨，疊印產生新顏色，套色輕微錯位，油墨顆粒明顯，未塗布紙",
+   "promptEn": "risograph print, three spot inks fluorescent pink, blue and yellow, overprint mixing, slight misregistration, grainy ink, uncoated paper",
+   "good": [
+    "海報",
+    "貼文",
+    "貼紙"
+   ],
+   "bad": "需要真實膚色的照片",
+   "fail": "顏色太多",
+   "fix": "寫明「只有三色油墨」"
+  },
+  {
+   "slug": "linocut",
+   "cat": "print",
+   "name": "麻膠版畫",
+   "en": "Linocut",
+   "look": [
+    "粗刻痕",
+    "黑白強烈",
+    "手工感"
+   ],
+   "prompt": "麻膠版畫，單色黑墨印在米白紙上，粗獷刻刀痕，留白處有殘留刻線，油墨壓印不均，形狀簡化",
+   "promptEn": "linocut print, single black ink on cream paper, bold gouge marks, chatter lines in the white areas, uneven ink, simplified shapes",
+   "good": [
+    "海報",
+    "商品",
+    "貼紙"
+   ],
+   "bad": "細節很多的場景",
+   "fail": "線條太細，像鋼筆畫",
+   "fix": "加上「線條粗，形狀簡化」"
+  },
+  {
+   "slug": "travel-poster",
+   "cat": "print",
+   "name": "復古旅遊海報",
+   "en": "Vintage travel poster",
+   "look": [
+    "大色塊",
+    "簡化風景",
+    "遼闊"
+   ],
+   "prompt": "1930 年代復古旅遊海報插畫，簡化的大色塊，層次分明的遠中近景，暖色夕光與長影子，邊緣俐落，微粗紙張質感，沒有文字",
+   "promptEn": "1930s vintage travel poster illustration, simplified color planes, layered depth, warm low sun, crisp edges, subtle paper grain, no text",
+   "good": [
+    "海報",
+    "貼文",
+    "桌布"
+   ],
+   "bad": "近距離商品細節",
+   "fail": "自動加上地名",
+   "fix": "寫明「不要標題，上方留空」"
+  },
+  {
+   "slug": "blueprint",
+   "cat": "print",
+   "name": "工程藍圖",
+   "en": "Blueprint",
+   "look": [
+    "藍底白線",
+    "結構線",
+    "剖面"
+   ],
+   "prompt": "工程藍圖，深藍底、白色細線，正投影輪廓與局部剖面，輔助線與尺寸線但沒有數字文字，淡淡格線與摺痕",
+   "promptEn": "technical blueprint, white fine lines on deep blue, orthographic outline with partial cutaway, dimension lines without numbers, faint grid and folds",
+   "good": [
+    "簡報",
+    "海報",
+    "商品"
+   ],
+   "bad": "需要情緒的畫面",
+   "fail": "填滿亂碼數字",
+   "fix": "寫明「尺寸線不要數字和文字」"
+  },
+  {
+   "slug": "clay",
+   "cat": "craft",
+   "name": "軟陶黏土",
+   "en": "Clay",
+   "look": [
+    "指紋",
+    "圓角",
+    "微縮布景"
+   ],
+   "prompt": "手工黏土定格動畫質感，表面有指紋與細小壓痕，圓潤厚實的造型，微縮布景，柔和棚燈，邊緣略不規則",
+   "promptEn": "handmade clay stop-motion look, fingerprints and small dents, chunky rounded forms, miniature set, soft studio light",
+   "good": [
+    "貼文",
+    "頭像",
+    "商品"
+   ],
+   "bad": "需要銳利精密的產品",
+   "fail": "太光滑，像塑膠",
+   "fix": "加上「看得到指紋」"
+  },
+  {
+   "slug": "needle-felt",
+   "cat": "craft",
+   "name": "羊毛氈",
+   "en": "Needle felt",
+   "look": [
+    "毛邊",
+    "纖維",
+    "柔軟"
+   ],
+   "prompt": "羊毛氈手作玩偶，表面有細小羊毛纖維與針戳痕跡，邊緣毛茸茸，所有道具也由羊毛氈做成，柔和自然光",
+   "promptEn": "needle-felted wool, fine loose fibers and needle marks, fuzzy edges, every prop also made of felt, soft natural light",
+   "good": [
+    "頭像",
+    "貼文",
+    "貼紙"
+   ],
+   "bad": "金屬或玻璃產品",
+   "fail": "只有主角是羊毛氈",
+   "fix": "寫「場景和道具也都是羊毛氈」"
+  },
+  {
+   "slug": "layered-papercut",
+   "cat": "craft",
+   "name": "層疊紙雕",
+   "en": "Layered papercut",
+   "look": [
+    "一層層紙",
+    "影子",
+    "深度"
+   ],
+   "prompt": "多層紙雕立體場景，每層色紙之間有真實間距與柔和影子，切邊俐落，看得到紙張纖維，由前到後約六層",
+   "promptEn": "layered papercut diorama, separate sheets of colored paper with real gaps and soft shadows, clean cut edges, paper fibers, about six layers",
+   "good": [
+    "海報",
+    "貼文",
+    "簡報"
+   ],
+   "bad": "需要圓潤立體的角色",
+   "fail": "像平面插畫",
+   "fix": "加上「每層紙之間有影子」"
+  },
+  {
+   "slug": "embroidery",
+   "cat": "craft",
+   "name": "刺繡",
+   "en": "Embroidery",
+   "look": [
+    "線條走向",
+    "布面",
+    "微微凸起"
+   ],
+   "prompt": "手工刺繡，繡在亞麻布上，緞面繡與長短針填色，繡線順著毛流與形體走，有絲線光澤和微微凸起，看得到布料織紋",
+   "promptEn": "hand embroidery on linen, satin and long-and-short stitches following the form, silky thread sheen, slightly raised, visible weave",
+   "good": [
+    "商品",
+    "貼紙",
+    "頭像"
+   ],
+   "bad": "大場景風景",
+   "fail": "線條像畫上去的",
+   "fix": "寫「一針一線，繡線有厚度」"
+  },
+  {
+   "slug": "isometric",
+   "cat": "digital",
+   "name": "等距小場景",
+   "en": "Isometric scene",
+   "look": [
+    "斜上方視角",
+    "像小模型",
+    "整齊"
+   ],
+   "prompt": "等距視角 3D 小場景，從斜上方 45 度觀看，沒有透視變形，整個場景放在一塊方形底座上，圓角乾淨，柔和陰影，純色背景",
+   "promptEn": "isometric 3D miniature scene, 45-degree top-down view, no perspective distortion, on a square base, clean rounded forms, soft shadows, plain background",
+   "good": [
+    "簡報",
+    "貼文",
+    "商品"
+   ],
+   "bad": "人物表情特寫",
+   "fail": "變成一般透視",
+   "fix": "把「等距視角、平行線不收斂」放最前面"
+  },
+  {
+   "slug": "low-poly",
+   "cat": "digital",
+   "name": "低多邊形",
+   "en": "Low poly",
+   "look": [
+    "三角面",
+    "切面清楚",
+    "簡化"
+   ],
+   "prompt": "低多邊形 3D，由清楚的三角形平面組成，每個面一個顏色，沒有平滑曲面，簡化造型，方向光突顯切面",
+   "promptEn": "low-poly 3D, clearly visible triangular facets, one flat color per face, no smooth surfaces, directional light",
+   "good": [
+    "簡報",
+    "貼文",
+    "桌布"
+   ],
+   "bad": "毛髮或食物質感",
+   "fail": "表面又變平滑",
+   "fix": "寫「每個三角面都看得見」"
+  },
+  {
+   "slug": "voxel",
+   "cat": "digital",
+   "name": "體素",
+   "en": "Voxel art",
+   "look": [
+    "小方塊堆成",
+    "像積木世界"
+   ],
+   "prompt": "體素藝術，所有物件都由大小相同的小立方體堆成，邊緣呈階梯狀，色彩明亮，柔和環境遮蔽陰影",
+   "promptEn": "voxel art, everything built from equal-sized small cubes, stepped edges, bright colors, soft ambient occlusion",
+   "good": [
+    "貼文",
+    "頭像",
+    "貼紙"
+   ],
+   "bad": "柔軟曲線的商品",
+   "fail": "方塊大小不一",
+   "fix": "寫「所有方塊大小相同」"
+  },
+  {
+   "slug": "pixel-16bit",
+   "cat": "digital",
+   "name": "16 位元像素",
+   "en": "16-bit pixel art",
+   "look": [
+    "小方格",
+    "有限顏色",
+    "遊戲感"
+   ],
+   "prompt": "16 位元時代的遊戲像素畫，低解析度像素格清楚，有限色盤，抖色表現陰影，邊緣沒有模糊，沒有介面與文字",
+   "promptEn": "16-bit era pixel art, clear low-resolution pixel grid, limited palette, dithered shading, no anti-aliasing blur, no UI or text",
+   "good": [
+    "貼文",
+    "頭像",
+    "貼紙"
+   ],
+   "bad": "印刷大海報的寫實主題",
+   "fail": "像素大小不一或模糊",
+   "fix": "寫「像素格對齊、邊緣銳利」"
+  },
+  {
+   "slug": "vaporwave",
+   "cat": "mood",
+   "name": "蒸氣波",
+   "en": "Vaporwave",
+   "look": [
+    "粉紫青",
+    "日落格線",
+    "懷舊電腦"
+   ],
+   "prompt": "蒸氣波美學，粉紅、紫、青色漸層，復古電腦繪圖質感，棋盤格地面，大型漸層夕陽，古典石膏像裝飾，輕微掃描線，沒有文字",
+   "promptEn": "vaporwave aesthetic, pink purple and cyan gradients, retro computer graphics, checkerboard floor, gradient sun, classical bust, faint scan lines, no text",
+   "good": [
+    "桌布",
+    "貼文",
+    "海報"
+   ],
+   "bad": "正式商務簡報",
+   "fail": "元素塞太多",
+   "fix": "只留兩個代表元素，例如格線和夕陽"
+  },
+  {
+   "slug": "cyberpunk",
+   "cat": "mood",
+   "name": "賽博龐克",
+   "en": "Cyberpunk",
+   "look": [
+    "霓虹",
+    "雨夜",
+    "機械零件"
+   ],
+   "prompt": "賽博龐克雨夜，洋紅與青色霓虹反射在濕地面，密集高樓與管線，主角帶少量機械零件，霧氣瀰漫，招牌只有抽象光形沒有文字",
+   "promptEn": "cyberpunk rainy night, magenta and cyan neon reflected on wet ground, dense towers and cables, subtle cybernetic parts, haze, abstract signs without text",
+   "good": [
+    "海報",
+    "桌布",
+    "貼文"
+   ],
+   "bad": "清新自然的品牌",
+   "fail": "招牌出現亂碼",
+   "fix": "寫「招牌只有光的形狀，沒有字」"
+  },
+  {
+   "slug": "steampunk",
+   "cat": "mood",
+   "name": "蒸汽龐克",
+   "en": "Steampunk",
+   "look": [
+    "黃銅齒輪",
+    "蒸汽",
+    "皮革"
+   ],
+   "prompt": "蒸汽龐克，維多利亞時代的機械幻想，黃銅齒輪、鉚釘、銅管與壓力表，皮革與木頭，蒸汽瀰漫，暖褐色調，壓力表沒有數字",
+   "promptEn": "steampunk, Victorian mechanical fantasy, brass gears, rivets, copper pipes, leather and wood, drifting steam, warm brown palette",
+   "good": [
+    "海報",
+    "桌布",
+    "頭像"
+   ],
+   "bad": "極簡產品",
+   "fail": "齒輪貼滿卻沒有用途",
+   "fix": "寫「齒輪和管線要連接到機器」"
+  },
+  {
+   "slug": "y2k",
+   "cat": "mood",
+   "name": "Y2K 千禧風",
+   "en": "Y2K",
+   "look": [
+    "亮面",
+    "金屬銀",
+    "泡泡感"
+   ],
+   "prompt": "2000 年前後的 Y2K 千禧美學，亮面銀色金屬與半透明塑膠，冰藍與粉紅，圓潤泡泡造型，星芒高光，未來感玩具質地，沒有文字",
+   "promptEn": "Y2K aesthetic, glossy chrome and translucent plastic, icy blue and pink, bubbly rounded forms, star-shaped glints, futuristic toy feel, no text",
+   "good": [
+    "貼文",
+    "頭像",
+    "商品"
+   ],
+   "bad": "傳統或自然主題",
+   "fail": "變成蒸氣波",
+   "fix": "寫「亮面銀色與半透明塑膠」，不要寫夕陽和格線"
+  }
+ ]
+}
