@@ -21,7 +21,7 @@
 | `/demo/handoff/` | 病房交班系統試玩版。由 `tools/handoff-demo/build.mjs` 產生，**不要直接改**，更新方式見 `tools/handoff-demo/README.md` |
 | `/guides/` | 教學列表，讀 `guides`；每篇在 `/guides/<slug>/` |
 | `/toolbox/` | 實用工具：列出所有免費工具（選單入口）。由 `tools/styles/build.mjs` 產生，新工具加在該檔的 `toolbox` |
-| `/styles/` | AI 圖片風格大全：同一隻橘貓的左右比較、並排、放大看圖、組提示詞。每種風格一頁 `/styles/<slug>/`，教學在 `/styles/learn/` |
+| `/styles/` | AI 圖片風格大全：同一隻橘貓，在圖牆勾 1–6 種一起比（兩種可拖拉）、放大看圖、組提示詞。`#clay,vhs` 可分享比較結果。每種風格一頁 `/styles/<slug>/`，教學在 `/styles/learn/` |
 | `/styles/library/` | 風格圖庫：約 2,000 種公開授權的風格，搜尋、分類、放大看圖。出處與授權寫在頁尾，**不能刪** |
 | `/styles/maker/` | 提示詞產生器：選項與中英文字在 `assets/style-tools.js` 的 `O`。`?s=<slug>` 可直接帶入風格 |
 |  | 以上 `styles/`、`toolbox/` 都由 `tools/styles/build.mjs` 產生，**不要直接改** |
