@@ -20,7 +20,11 @@
 | `/works/handoff/` | 病房交班系統介紹頁，附候補表單 |
 | `/demo/handoff/` | 病房交班系統試玩版。由 `tools/handoff-demo/build.mjs` 產生，**不要直接改**，更新方式見 `tools/handoff-demo/README.md` |
 | `/guides/` | 教學列表，讀 `guides`；每篇在 `/guides/<slug>/` |
-| `/styles/` | AI 圖片風格大全：左右拖拉比較、搜尋、組提示詞。每種風格一頁 `/styles/<slug>/`，教學在 `/styles/learn/`。整個資料夾由 `tools/styles/build.mjs` 產生，**不要直接改** |
+| `/toolbox/` | 實用工具：列出所有免費工具（選單入口）。由 `tools/styles/build.mjs` 產生，新工具加在該檔的 `toolbox` |
+| `/styles/` | AI 圖片風格大全：同一隻橘貓的左右比較、並排、放大看圖、組提示詞。每種風格一頁 `/styles/<slug>/`，教學在 `/styles/learn/` |
+| `/styles/library/` | 風格圖庫：約 2,000 種公開授權的風格，搜尋、分類、放大看圖。出處與授權寫在頁尾，**不能刪** |
+| `/styles/maker/` | 提示詞產生器：選項與中英文字在 `assets/style-tools.js` 的 `O`。`?s=<slug>` 可直接帶入風格 |
+|  | 以上 `styles/`、`toolbox/` 都由 `tools/styles/build.mjs` 產生，**不要直接改** |
 | `/lab/` | 每週小實驗（`apps`）、造物週報與候補（`#joinForm`）、許願池（`#wish`）、公開數據（`metrics` 有數字才出現） |
 | `/services/` | 三種 App 類型與案例、合作流程（`#process`） |
 | `/about/` | 關於工作室 |
@@ -43,6 +47,9 @@
 1. 複製 `guides/claude-codex/` 改內容，插圖放 `img/guides/`。
 2. 在 `site.js` 的 `guides` 加一筆。
 3. `guides/claude-codex/SKILL.md` 的內容也嵌在同資料夾的 `index.html`（一鍵複製用），改一邊時兩邊都要改。
+
+## 風格圖庫的資料
+`tools/styles/library.json`：`s` 代號、`z` 中文名、`e` 英文名、`p` 英文特徵、`c` 類別、`o` 特徵的來源（沒寫是 Odysseus，`c` 是 Clio）。圖在 `img/styles/lib/<代號>.webp`（480×270）。圖和英文特徵取自 Odysseus（CC BY 4.0，要標出處並說明改了什麼）。只收授權清楚的來源，有真實人名、品牌、角色的不收。改完執行 `node tools/styles/build.mjs`。
 
 ## 新增圖片風格
 1. 在 `tools/styles/styles.json` 加一筆：`slug`、`cat`、`name`、`en`、`look`（特徵）、`prompt`、`promptEn`、`good`、`bad`、`fail`、`fix`。

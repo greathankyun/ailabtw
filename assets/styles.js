@@ -6,29 +6,48 @@
   var cur = all.filter(function (s) { return s.slug === data.current; })[0] || all[0];
   var left = { slug: "original", name: "原圖" };
 
+  var T = window.STYLE_TOOLS;
+  function by(slug) { return all.filter(function (s) { return s.slug === slug; })[0]; }
+  /* 左邊不能和右邊一樣：看原圖本身時，左邊換成水彩 */
+  function leftNow() { return left.slug !== cur.slug ? left : cur.slug === "original" ? { slug: "watercolor", name: "水彩" } : { slug: "original", name: "原圖" }; }
+  function item(slug) {
+    var s = by(slug), o = slug === "original";
+    return { img: img + slug + ".webp", name: o ? "原圖：" + s.name : s.name, en: s.en, note: s.look.join("、"), prompt: function () { return o ? s.full : prompt(s); } };
+  }
+
   /* 比較滑桿 */
   var cmp = $("cmp"), range = $("cmpRange");
   range.addEventListener("input", function () { cmp.style.setProperty("--x", range.value + "%"); });
 
+  document.querySelectorAll("[data-view]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      cmp.classList.toggle("side", b.dataset.view === "side");
+      document.querySelectorAll("[data-view]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+    });
+  });
+  function zoom(slug) {
+    var l = [cur.slug, leftNow().slug].filter(by); if (by("original") && l.indexOf("original") < 0) l.push("original");
+    T.zoom(l.map(item), Math.max(0, l.indexOf(slug)));
+  }
+  $("zoomBtn").addEventListener("click", function () { zoom(cur.slug); });
+  $("imgRight").addEventListener("click", function () { zoom(cur.slug); });
+  $("imgLeft").addEventListener("click", function () { zoom(leftNow().slug); });
+
   /* 提示詞 */
-  function prompt() {
+  function prompt(st) {
+    st = st || cur;
     var photo = document.querySelector("input[name=mode]:checked").value === "photo";
     var subject = $("subject").value.trim();
     var first = photo
       ? "請把我上傳的照片重畫成下面的風格。保留人物長相、動作和構圖。" + (subject ? "\n補充：" + subject : "")
       : "請畫一張圖。\n主題：" + (subject || DEFAULT);
-    return first + "\n風格：" + cur.prompt + "。\n要求：背景和道具也用同一種風格，從頭重畫，不要只套濾鏡。不要文字、Logo 和浮水印。";
+    return first + "\n風格：" + st.prompt + "。\n要求：背景和道具也用同一種風格，從頭重畫，不要只套濾鏡。不要文字、Logo 和浮水印。";
   }
   function paint() { $("promptText").textContent = prompt(); }
   $("subject").addEventListener("input", paint);
   document.querySelectorAll("input[name=mode]").forEach(function (r) { r.addEventListener("change", paint); });
-  $("copyBtn").addEventListener("click", function () {
-    var b = this;
-    function show(t) { b.textContent = t; clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = "複製提示詞"; }, 2200); }
-    function manual() { var r = document.createRange(), s = getSelection(); r.selectNodeContents($("promptText")); s.removeAllRanges(); s.addRange(r); show("已選取，請手動複製"); }
-    if (!navigator.clipboard) return manual();
-    navigator.clipboard.writeText(prompt()).then(function () { show("已複製"); }, manual);
-  });
+  $("copyBtn").addEventListener("click", function () { T.copy(this, prompt(), $("promptText")); });
+  document.querySelectorAll("[data-copy]").forEach(function (b) { b.addEventListener("click", function () { var p = $(b.dataset.copy); T.copy(b, p.textContent, p); }); });
   paint();
 
   /* 以下只有總覽頁才有 */
@@ -37,7 +56,7 @@
   function select(slug, push) {
     cur = all.filter(function (s) { return s.slug === slug; })[0]; if (!cur) return;
     $("imgRight").src = img + cur.slug + ".webp"; $("imgRight").alt = cur.name + "風格的橘貓拉麵師傅";
-    $("lbRight").textContent = cur.name;
+    $("lbRight").textContent = cur.name; paintLeft();
     $("curName").textContent = cur.name; $("curEn").textContent = cur.en;
     $("curLook").textContent = cur.look.join("、"); $("curPage").href = cur.slug + "/";
     links.forEach(function (a) { if (a.dataset.slug === slug) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
@@ -50,10 +69,11 @@
     e.preventDefault(); select(a.dataset.slug, true);
     if (innerWidth <= 960) $("desk").scrollIntoView();
   });
+  function paintLeft() { var l = leftNow(); $("imgLeft").src = img + l.slug + ".webp"; $("lbLeft").textContent = l.name; }
   $("pin").addEventListener("click", function () {
     var pinned = left.slug !== "original";
     left = pinned ? { slug: "original", name: "原圖" } : { slug: cur.slug, name: cur.name };
-    $("imgLeft").src = img + left.slug + ".webp"; $("lbLeft").textContent = left.name;
+    paintLeft();
     this.textContent = pinned ? "固定在左邊，和別種比" : "左邊換回原圖";
   });
 
@@ -66,7 +86,7 @@
       a.parentNode.hidden = !ok; if (ok) n++;
     });
     document.querySelectorAll("#wall .grp").forEach(function (g) { g.hidden = !g.querySelector("li:not([hidden])"); });
-    $("none").hidden = n > 0;
+    $("none").hidden = n > 0; $("libLink").href = "library/?q=" + encodeURIComponent($("q").value.trim());
   }
   $("q").addEventListener("input", filter);
   $("uses").addEventListener("click", function (e) {

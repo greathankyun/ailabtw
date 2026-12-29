@@ -23,9 +23,9 @@
 <link rel="stylesheet" href="../../assets/styles.css">
 </head>
 <body>
-<script src="../../assets/layout.js" data-page="styles"></script>
+<script src="../../assets/layout.js" data-page="toolbox"></script>
 <main class="one">
-<div class="wrap"><a class="tlink plain" href="../#american-comic">← 所有風格</a>
+<nav class="tabs" aria-label="風格大全"><div class="wrap"><a href="../../styles/">同主角比較 49</a><a href="../../styles/library/">風格圖庫 2,039</a><a href="../../styles/maker/">提示詞產生器</a><a href="../../styles/learn/">教學</a></div></nav><script>(function(a){if(a)a.parentNode.scrollLeft=a.offsetLeft-24})(document.querySelector(".tabs [aria-current]"))</script><div class="wrap"><a class="tlink plain" href="../#american-comic">← 所有風格</a>
 <h1>美式漫畫<span class="en">American comic</span></h1>
 <div class="bench"><div><div class="cmp" id="cmp">
   <img id="imgRight" src="../../img/styles/american-comic.webp" alt="美式漫畫風格的橘貓拉麵師傅" width="1200" height="900" fetchpriority="high">
@@ -34,6 +34,7 @@
   <span class="knob" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 5l-5 5 5 5M13 5l5 5-5 5"/></svg></span>
   <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="左右拖拉，比較兩張圖">
 </div>
+<div class="modes"><div role="group" aria-label="看圖方式"><button type="button" data-view="drag" aria-pressed="true">拖拉比較</button><button type="button" data-view="side" aria-pressed="false">並排完整圖</button></div><button type="button" id="zoomBtn">放大看完整圖</button></div>
 <div class="maker">
   <label for="subject">你想畫什麼？</label>
   <input type="text" id="subject" placeholder="例：一隻戴頭巾的橘貓，在夜晚的麵攤撈麵" autocomplete="off">
@@ -42,11 +43,11 @@
   <div class="go"><button class="btn ink" type="button" id="copyBtn" aria-live="polite">複製提示詞</button><span class="fine" style="margin:0">貼到 ChatGPT、Gemini 等可以生圖的工具</span></div>
 </div></div>
 <div><dl class="facts"><div><dt>特徵</dt><dd>粗墨線、強烈陰影、四色印刷</dd></div><div><dt>適合</dt><dd>海報、貼文、貼紙</dd></div><div><dt>不適合</dt><dd>安靜的居家情境</dd></div><div><dt>常見失敗</dt><dd>像既有英雄角色</dd></div><div><dt>怎麼修</dt><dd>只描述線條和印刷，不寫角色名字</dd></div><div><dt>英文提示詞</dt><dd lang="en">vintage American comic art, bold inks, heavy spot blacks, four-color printing, fine Ben-Day dots, dynamic perspective, no text</dd></div></dl></div></div></div>
-<div class="wrap kin wall"><h2>接著看</h2><ul class="set"><li><a href="../picture-book/" data-slug="picture-book"><img src="../../img/styles/thumb/picture-book.webp" alt="" width="400" height="300" loading="lazy">童書繪本</a></li><li><a href="../flat-illustration/" data-slug="flat-illustration"><img src="../../img/styles/thumb/flat-illustration.webp" alt="" width="400" height="300" loading="lazy">扁平插畫</a></li><li><a href="../manga-screentone/" data-slug="manga-screentone"><img src="../../img/styles/thumb/manga-screentone.webp" alt="" width="400" height="300" loading="lazy">黑白漫畫網點</a></li><li><a href="../layered-papercut/" data-slug="layered-papercut"><img src="../../img/styles/thumb/layered-papercut.webp" alt="" width="400" height="300" loading="lazy">層疊紙雕</a></li><li><a href="../vaporwave/" data-slug="vaporwave"><img src="../../img/styles/thumb/vaporwave.webp" alt="" width="400" height="300" loading="lazy">蒸氣波</a></li><li><a href="../disposable-flash/" data-slug="disposable-flash"><img src="../../img/styles/thumb/disposable-flash.webp" alt="" width="400" height="300" loading="lazy">一次性相機直閃</a></li></ul></div>
+<div class="wrap kin wall"><h2>接著看</h2><ul class="set"><li><a href="../picture-book/" data-slug="picture-book"><img src="../../img/styles/thumb/picture-book.webp" alt="" width="400" height="300" loading="lazy">童書繪本</a></li><li><a href="../flat-illustration/" data-slug="flat-illustration"><img src="../../img/styles/thumb/flat-illustration.webp" alt="" width="400" height="300" loading="lazy">扁平插畫</a></li><li><a href="../manga-screentone/" data-slug="manga-screentone"><img src="../../img/styles/thumb/manga-screentone.webp" alt="" width="400" height="300" loading="lazy">黑白漫畫網點</a></li><li><a href="../layered-papercut/" data-slug="layered-papercut"><img src="../../img/styles/thumb/layered-papercut.webp" alt="" width="400" height="300" loading="lazy">層疊紙雕</a></li><li><a href="../pixel-16bit/" data-slug="pixel-16bit"><img src="../../img/styles/thumb/pixel-16bit.webp" alt="" width="400" height="300" loading="lazy">16 位元像素</a></li><li><a href="../ccd-camera/" data-slug="ccd-camera"><img src="../../img/styles/thumb/ccd-camera.webp" alt="" width="400" height="300" loading="lazy">CCD 數位相機</a></li></ul></div>
 </main>
 <script src="../../site.js"></script>
 <script src="../../assets/main.js"></script>
-<script type="application/json" id="stData">{"img":"../../img/styles/","current":"american-comic","styles":[{"slug":"american-comic","name":"美式漫畫","en":"American comic","look":["粗墨線","強烈陰影","四色印刷"],"good":["海報","貼文","貼紙"],"prompt":"復古美式漫畫，粗獷墨線與大面積黑影，四色印刷色彩，細小網點，動作誇張，透視強烈，沒有文字與對話框","catName":"插畫與漫畫"}]}</script>
-<script src="../../assets/styles.js"></script>
+<script type="application/json" id="stData">{"img":"../../img/styles/","current":"american-comic","styles":[{"slug":"watercolor","name":"水彩","en":"Watercolor","look":["顏色暈開","紙紋","留白"],"good":["繪本","貼文","簡報"],"prompt":"透明水彩畫，濕畫法讓顏色自然暈開，邊緣有水痕，看得到冷壓水彩紙紋理，亮部直接留白","catName":"繪畫媒材"},{"slug":"american-comic","name":"美式漫畫","en":"American comic","look":["粗墨線","強烈陰影","四色印刷"],"good":["海報","貼文","貼紙"],"prompt":"復古美式漫畫，粗獷墨線與大面積黑影，四色印刷色彩，細小網點，動作誇張，透視強烈，沒有文字與對話框","catName":"插畫與漫畫"},{"slug":"original","name":"柔光 3D 動畫","en":"Stylized 3D animated film","look":["毛髮細緻","暖燈配藍夜","淺景深"],"good":["貼文","桌布"],"prompt":"精緻柔光 3D 動畫電影風格，表面柔和、毛髮細緻，左側強烈的暖黃燈光照亮主角，右側是深藍夜色和冷藍輪廓光，冷暖對比鮮明，背景淺景深","catName":"3D、遊戲與數位","full":"精緻柔光 3D 動畫電影風格。一隻圓胖的橘色虎斑貓拉麵師傅，瞇著眼開心微笑，頭上綁白色頭巾，穿深藍色日式工作服和白圍裙，一手高舉撈麵網瀝麵，另一手拿筷子夾麵。前方是一大碗拉麵，左邊是冒著蒸氣的銅鍋，右邊是竹筷筒。背景是夜晚的日式屋台，掛著素面燈籠和紅色布簾，遠方是模糊的水岸燈火和月亮。左側強烈的暖黃燈光照亮貓臉與蒸氣，右側是深藍夜色和冷藍輪廓光，冷暖對比鮮明。毛髮細緻，背景淺景深。橫式 4:3。不要文字、Logo、浮水印。","fullEn":"Stylized 3D animated film look with soft, polished rendering. A chubby orange tabby cat ramen chef, eyes squinting in a happy smile, white headband, navy Japanese work jacket and white apron, one paw raising a noodle strainer, the other holding chopsticks. A big bowl of ramen in front, a steaming copper pot on the left, a bamboo chopstick holder on the right. Night-time Japanese street stall with a plain paper lantern and red fabric curtains, blurred waterfront lights and a moon behind. Strong warm light from the left on the face and steam, deep blue night with cool rim light on the right. Detailed fur, shallow depth of field. 4:3 landscape. No text, logo or watermark."}]}</script>
+<script src="../../assets/style-tools.js"></script><script src="../../assets/styles.js"></script>
 </body>
 </html>
