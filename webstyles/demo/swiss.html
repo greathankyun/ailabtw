@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>對齊年會</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}ul,ol{list-style:none;padding:0}img{display:block;max-width:100%}a{color:inherit}h1,h2,h3{text-wrap:balance;font-weight:inherit;word-break:keep-all;overflow-wrap:anywhere}i{font-style:normal}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--key);outline-offset:4px}
+:root{--key:#E4002B;--g:clamp(10px,1.4vw,24px);--m:clamp(18px,2.4vw,40px)}
+body{background:#F4F4F2;color:#0c0c0c;font:500 17px/1.5 "Inter Tight","Noto Sans TC",sans-serif}
+.gr{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);padding:0 var(--m)}
+.ov{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:0;transition:opacity .2s}.ov i{background:color-mix(in srgb,var(--key) 13%,transparent);height:100vh;transform:scaleY(0);transform-origin:50% 0;transition:transform .5s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--i)*22ms)}.on .ov{opacity:1}.on .ov i{transform:none}
+.top{padding-top:var(--m);align-items:start}.top>*{grid-column:span 3}.top button{border:0;background:none;text-align:left;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;justify-self:end}
+.h{min-height:100vh;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+.c{position:absolute;border-radius:50%;background:var(--key);width:58vw;aspect-ratio:1;right:-9vw;top:-10vw;transform:translateY(var(--y,0))}.num{position:absolute;right:var(--m);top:calc(50% - 37vw/2 - 4vh);font-weight:700;font-size:44vw;line-height:.8;letter-spacing:-.075em;color:#0c0c0c;mix-blend-mode:multiply}
+h1{grid-column:1/11;align-self:end;font-weight:900;font-size:clamp(56px,11.6vw,216px);line-height:1.02;letter-spacing:-.045em;margin-left:-.05em;position:relative}.h .gr{position:relative;z-index:2}.ft{padding-top:26px;padding-bottom:var(--m)}.ft p{grid-column:span 3}.ft p:nth-child(2){grid-column:4/7}.ft p:nth-child(3){grid-column:7/10}
+.s{padding-top:16vh;row-gap:0}.s h2{grid-column:1/4;font-weight:900;font-size:clamp(28px,3vw,54px);line-height:1.1;letter-spacing:-.02em}.s ol{grid-column:4/13}.s li{display:grid;grid-template-columns:repeat(9,1fr);column-gap:var(--g);border-top:2px solid;padding:16px 0 34px;transition:background .15s,color .15s}.s li b{grid-column:4/8;font-weight:900;font-size:clamp(24px,2.7vw,48px);line-height:1.15;letter-spacing:-.02em}.s li span{grid-column:span 3}.s li small{grid-column:8/10;font-size:16px}.s li:hover{background:var(--key)}
+.p{padding-top:18vh;padding-bottom:var(--m);align-items:end}.p a{grid-column:span 4;text-decoration:none;border-top:2px solid;padding-top:14px}.p a b{display:block;font-weight:700;font-size:10.4vw;line-height:.95;letter-spacing:-.06em}.p a:hover{color:var(--key)}
+@media(max-width:760px){.top>*:nth-child(n+3):not(button){display:none}.top>*{grid-column:span 6}.c{width:120vw;right:-34vw;top:6vh}.num{font-size:92vw;top:14vh}h1{grid-column:1/13;font-size:19vw}.ft p,.ft p:nth-child(n){grid-column:span 6;margin-bottom:12px}.s h2,.s ol{grid-column:1/13}.s h2{margin-bottom:26px}.s li b{grid-column:4/10}.s li small{grid-column:4/10}.p a{grid-column:1/13;margin-top:26px}.p a b{font-size:27vw}}
+</style></head><body>
+<div class="ov gr" aria-hidden="true" id="ov"></div>
+<header class="h"><div class="c" id="c"></div><div class="num" aria-hidden="true">12</div>
+<div class="gr top"><b data-f="name">對齊設計年會</b><span>第十二屆</span><span>兩天，十四場，一個舞台</span><button id="b" aria-pressed="false">顯示格線</button></div>
+<div class="gr" style="align-content:end"><h1 data-f="title">先畫格線，再打破它</h1></div>
+<div class="gr ft"><p>11 月 14 日至 15 日<br>09:30 開場</p><p>舊鐵道倉庫，三號庫<br>走路七分鐘到車站</p><p>中文演講<br>現場同步字幕</p></div></header>
+<section class="gr s"><h2>第一天</h2><ol><li><span>09:30</span><b>為什麼是十二欄</b><small>許則安<br>書籍設計</small></li><li><span>10:40</span><b>字距是一種禮貌</b><small>郭以寧<br>字體設計</small></li><li><span>13:30</span><b>一張時刻表救了一條線</b><small>高橋遼<br>資訊設計</small></li><li><span>15:00</span><b>把海報貼歪的人</b><small>林沛<br>平面設計</small></li></ol></section>
+<section class="gr s"><h2>第二天</h2><ol><li><span>09:30</span><b>讓老人也看得懂的藥袋</b><small>方可晴<br>服務設計</small></li><li><span>11:00</span><b>紅色用多少才夠</b><small>Lena Brandt<br>品牌設計</small></li><li><span>14:00</span><b>拆掉格線之後</b><small>全體講者<br>對談</small></li></ol></section>
+<section class="gr p"><a href="#">單日票<b>1,800</b></a><a href="#">兩日票<b>3,000</b></a><a href="#">學生票<b>900</b></a></section>
+<script>ov.innerHTML=[...Array(12)].map((_,i)=>`<i style="--i:${i}"></i>`).join("");b.onclick=()=>{const o=document.body.classList.toggle("on");b.setAttribute("aria-pressed",o);b.textContent=o?"隱藏格線":"顯示格線"};if(!matchMedia("(prefers-reduced-motion:reduce)").matches)addEventListener("scroll",()=>c.style.setProperty("--y",scrollY*.35+"px"),{passive:true})</script>
+</body></html>

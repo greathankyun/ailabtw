@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>燈塔守夜人</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}ul,ol{list-style:none;padding:0}img{display:block;max-width:100%}a{color:inherit}h1,h2,h3{text-wrap:balance;font-weight:inherit;word-break:keep-all;overflow-wrap:anywhere}i{font-style:normal}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--key);outline-offset:4px}
+:root{--key:#FFCB5C}
+body{background:#0E1030;color:#fff;font:400 20px/1.8 DotGothic16,monospace;-webkit-font-smoothing:none;overflow:hidden}
+main{height:100vh;position:relative;overflow:hidden}#bg{position:absolute;inset:0;background:url(../../img/webstyles/src/pixel-1.webp) 0 50%/auto 116%;image-rendering:pixelated;transition:background-position 1.6s steps(24),filter 1.2s steps(6)}
+.sl{position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 3px,#0e103026 3px 4px);pointer-events:none}
+.bx{background:#14163Fee;border:4px solid #fff;box-shadow:0 0 0 4px #0E1030,inset 0 0 0 4px #4A4FA8}
+.ti{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:26px;z-index:3;background:#0e103059}h1{font-weight:400;font-size:clamp(46px,8.6vw,150px);line-height:1.15;color:var(--key);text-shadow:.045em .045em 0 #C2452D,.09em .09em 0 #0E1030}.ti p{padding:0 20px;font-size:21px;text-shadow:2px 2px #0E1030}.st{border:0;padding:16px 34px;background:var(--key);color:#0E1030;font-size:24px;box-shadow:0 6px 0 #C2452D;animation:bl 1.2s steps(2) infinite}@keyframes bl{50%{opacity:.72}}.st:active{transform:translateY(6px);box-shadow:none}
+.hud{position:absolute;left:26px;right:26px;top:24px;display:flex;justify-content:space-between;align-items:start;z-index:2}.hud div{padding:10px 18px}.li{display:flex;gap:4px;margin-top:4px}.li i{width:20px;height:12px;background:#4A4FA8}.li i.o{background:var(--key)}
+.dg{position:absolute;left:26px;right:26px;bottom:26px;padding:22px 28px;z-index:2;min-height:214px}.dg b{color:var(--key);font-weight:400}#t{min-height:3.6em;font-size:clamp(19px,1.7vw,26px)}.op{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:6px}.op button{background:none;border:0;padding:8px 0 8px 28px;position:relative;font-size:clamp(18px,1.5vw,23px)}.op button:hover,.op button:focus{outline:0;color:var(--key)}.op button:hover:before,.op button:focus:before{content:"▶";position:absolute;left:0}
+.hide{visibility:hidden}
+@media(max-width:700px){.dg{left:14px;right:14px;bottom:14px;padding:16px;min-height:300px}.op{display:grid}.hud{left:14px;right:14px;top:14px;font-size:17px}#t{min-height:5.4em}h1{padding:0 12px;font-size:15vw}}
+h1{word-break:normal}</style></head><body><main><div id="bg"></div><div class="sl"></div>
+<div class="hud hide" id="hud"><div class="bx"><span id="nm" data-f="name">燈塔守夜人</span><div class="li" id="lf" aria-label="燈油"></div></div><div class="bx" id="bag">背包：空的</div></div>
+<div class="ti" id="ti"><h1 data-f="title">今晚換你點燈</h1><p>五分鐘的文字冒險，四種結局。</p><button class="st" id="go">開始遊戲</button></div>
+<div class="bx dg hide" id="dg"><b id="who"></b><p id="t"></p><div class="op" id="op"></div></div></main>
+<script>
+// 場景：[說話的人, 台詞, 鏡頭位置%, 夜色, [選項, 下一幕, 燈油變化, 拿到的東西]]
+const S={a:["老守燈人","你來啦。我今天得去鎮上一趟。燈油只剩一半，撐得到天亮就撐。",0,1,[["「交給我。」","b",0],["「你要去哪？」","a2",0]]],a2:["老守燈人","去看一個老朋友。她每年都說不用來，每年都多煮一碗。",0,1,[["「路上小心。」","b",0]]],
+b:["你","天黑得很快。碼頭那邊有一盞小燈在晃，塔上也該點火了。",40,.75,[["先去碼頭","c",-1],["直接上塔點燈","d",-1]]],c:["漁夫","網子勾到東西，拉不動。你幫我照一下，這桶油給你。",75,.65,[["幫他照燈","c2",2,"油桶"],["「抱歉，我得上塔。」","d",-1]]],c2:["漁夫","是一只舊銅鈴。留著吧，霧大的時候搖一搖，比燈有用。",75,.6,[["收下，上塔","d",-1,"銅鈴"]]],
+d:["你","火點起來了。過了午夜，霧從海上整片壓過來，看不見船。",100,.45,[["把燈開到最亮","e",-2],["搖銅鈴","f",0,0,"銅鈴"],["省著點用，等霧散","g",-1]]],
+e:["海上","一長兩短的汽笛聲。有船看見你了。燈在天亮前十分鐘才熄。",60,.9,[["結局一：剛剛好。再玩一次","a",9]]],f:["海上","鈴聲傳得比光還遠。三艘船跟著聲音，慢慢靠了岸。",60,1,[["結局二：聽得見的燈塔。再玩一次","a",9]]],g:["你","霧到早上都沒散。沒有船，也沒有人怪你。桌上多了一碗還熱的麵。",20,1,[["結局三：平靜的一晚。再玩一次","a",9]]],h:["你","油沒了。你在黑暗裡坐著，發現整片海都在發光。",60,.7,[["結局四：藍眼淚。再玩一次","a",9]]]};
+let oil,bag,tm;const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;function ui(){lf.innerHTML=[...Array(6)].map((_,i)=>`<i class="${i<oil?"o":""}"></i>`).join("");document.getElementById("bag").textContent="背包："+(bag.length?bag.join("、"):"空的")}
+function show(k){if(k==="a"){oil=3;bag=[]}if(oil<=0&&!"fg".includes(k))k="h";oil=Math.max(0,oil);ui();const s=S[k];bg.style.backgroundPosition=s[2]+"% 50%";bg.style.filter=`brightness(${s[3]})`;who.textContent=s[0];op.innerHTML="";clearInterval(tm);let i=0;const end=()=>{clearInterval(tm);t.textContent=s[1];if(op.children.length)return;s[4].filter(o=>!o[4]||bag.includes(o[4])).forEach(o=>{const b=document.createElement("button");b.textContent=o[0];b.onclick=()=>{oil=Math.min(6,oil+o[2]);if(o[3])bag.push(o[3]);show(o[1])};op.append(b)});op.firstChild.focus({preventScroll:true})};if(calm)return end();tm=setInterval(()=>{t.textContent=s[1].slice(0,++i);if(i>=s[1].length)end()},38);t.onclick=end}
+go.onclick=()=>{ti.classList.add("hide");hud.classList.remove("hide");dg.classList.remove("hide");show("a")};addEventListener("keydown",e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...op.children],i=b.indexOf(document.activeElement);b.length&&b[(i+d+b.length)%b.length].focus()});
+if(!calm)addEventListener("pointermove",e=>{if(!ti.classList.contains("hide"))bg.style.backgroundPosition=e.clientX/innerWidth*30+"% 50%"})
+</script></body></html>

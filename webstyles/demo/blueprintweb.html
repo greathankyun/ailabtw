@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>等高線建築</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}ul,ol{list-style:none;padding:0}img{display:block;max-width:100%}a{color:inherit}h1,h2,h3{text-wrap:balance;font-weight:inherit;word-break:keep-all;overflow-wrap:anywhere}i{font-style:normal}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--key);outline-offset:4px}
+:root{--key:#04398D}
+body{background:var(--key);color:#fff;font:400 15px/1.75 "B612 Mono","Noto Sans TC",monospace;background-image:linear-gradient(#ffffff1c 1px,transparent 1px),linear-gradient(90deg,#ffffff1c 1px,transparent 1px),linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.sh{margin:24px;border:2px solid;position:relative}.h{min-height:calc(100vh - 48px);display:grid;grid-template-columns:1fr;overflow:hidden}
+.dr{position:absolute;right:-2vw;top:0;bottom:0;width:78vw;display:grid;place-items:center}.dr div{position:relative;width:100%}.dr img{width:100%;mix-blend-mode:screen;filter:contrast(1.15);-webkit-mask:radial-gradient(ellipse 50% 50%,#000 72%,transparent);mask:radial-gradient(ellipse 50% 50%,#000 72%,transparent)}
+.x{position:absolute;width:44px;height:44px;margin:-22px;border:0;background:none;display:grid;place-items:center}.x:before{content:"";width:18px;height:18px;border:2px solid #fff;border-radius:50%;background:var(--key);transition:.2s}.x:after{content:"";position:absolute;inset:4px;border:1px solid #fff;border-radius:50%;animation:pu 2.6s infinite}@keyframes pu{from{transform:scale(.5);opacity:1}to{transform:scale(1.5);opacity:0}}.x[aria-pressed=true]:before{background:#fff}
+.tt{position:relative;z-index:2;padding:3.4vw;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;max-width:52vw}h1{font-weight:700;max-width:5.2em;font-size:clamp(40px,5.6vw,104px);line-height:1.12}
+.nt{border-top:2px solid;padding-top:14px;max-width:23em;min-height:8.4em}.nt b{font-size:20px}
+.bl{position:absolute;right:0;bottom:0;border:solid;border-width:2px 0 0 2px;background:var(--key);display:grid;grid-template-columns:auto auto;z-index:2}.bl span{padding:8px 18px;border-bottom:1px solid #fff8}.bl span:nth-child(odd){border-right:1px solid #fff8}.bl span:nth-last-child(-n+2){border-bottom:0}
+.tb{width:100%;border-collapse:collapse}.tb th,.tb td{text-align:left;font-weight:400;border-bottom:1px solid #fff8;padding:20px 24px;vertical-align:baseline}.tb td:nth-child(2){font:700 clamp(22px,2.6vw,44px)/1.3 "Noto Sans TC"}.tb tr:hover td{background:#fff;color:var(--key)}.tb tr:last-child td{border:0}
+.sc{padding:12vh 3.4vw;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end}.sc h2{font-weight:700;font-size:clamp(28px,3.6vw,64px);line-height:1.3}.ru{height:46px;background:repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 12px) 0 0/100% 14px no-repeat,repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 60px) 0 0/100% 28px no-repeat;border-top:2px solid}
+@media(max-width:800px){.sh{margin:12px}.h{min-height:calc(100svh - 24px)}.dr{width:126vw;right:-16vw;top:4vh}.tt{max-width:none;padding:22px;padding-bottom:120px}h1{font-size:13vw}.bl{left:0;border-left:0}.tb th:nth-child(n+3),.tb td:nth-child(n+3){display:none}.tb td{padding:16px}.sc{grid-template-columns:1fr;padding:70px 22px}}
+h1{word-break:normal}</style></head><body>
+<header class="sh h"><div class="dr"><div id="d"><img src="../../img/webstyles/src/arch-1.webp" alt="山坡住宅的等角剖面線稿"><button class="x" style="left:47%;top:11.5%" aria-pressed="true" data-i="0" aria-label="屋頂"></button><button class="x" style="left:30%;top:46%" aria-pressed="false" data-i="1" aria-label="樓梯"></button><button class="x" style="left:47%;top:67%" aria-pressed="false" data-i="2" aria-label="客廳"></button><button class="x" style="left:26%;top:84%" aria-pressed="false" data-i="3" aria-label="地基"></button></div></div>
+<div class="tt"><div><p data-f="name">等高線建築事務所</p><h1 data-f="title">房子要先聽山的</h1></div><div class="nt" id="nt" aria-live="polite"></div></div>
+<div class="bl"><span>圖名</span><span>坡屋，剖面</span><span>比例</span><span>1 : 50</span><span>圖號</span><span>A-07</span></div></header>
+<section class="sc"><h2>我們先去基地住一晚，<br>才開始畫圖。</h2><div><div class="ru"></div><p>哪裡積水、風從哪邊來、早上幾點曬到床，圖上看不到。畫圖平均四個月，蓋房子十四個月。</p></div></section>
+<section class="sh"><table class="tb"><tr><th>圖號</th><th>案名</th><th>坡度</th><th>完工</th></tr><tr><td>A-07</td><td>坡屋</td><td>28°</td><td>2026</td></tr><tr><td>A-05</td><td>兩棵樟樹之間</td><td>12°</td><td>2024</td></tr><tr><td>A-04</td><td>擋土牆圖書館</td><td>31°</td><td>2023</td></tr><tr><td>A-02</td><td>給一隻狗的迴廊</td><td>5°</td><td>2021</td></tr></table></section>
+<section class="sc"><h2>有一塊斜的地嗎？</h2><p>寄地籍圖和一張下雨天的照片來。<br>第一次見面不收費，在基地見。</p></section>
+<script>const N=[["屋頂","順著山坡的角度斜下去，雨水不會停。瓦下留了 40 mm 的空氣層。"],["樓梯","三層樓高差七公尺，樓梯放在中間，走兩步就有一扇窗。"],["客廳","最大的窗朝西北。下午不曬，看得到整個山谷。"],["地基","沒有挖平山坡。十二根樁，各自找到岩盤。"]];function go(i){nt.innerHTML=`<b>${N[i][0]}</b><br>${N[i][1]}`;d.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",i==j))}d.onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.i)};go(0)</script></body></html>
