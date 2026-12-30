@@ -14,18 +14,29 @@
 
   me.insertAdjacentHTML("afterend", '<header id="hdr"><div class="wrap bar">' +
     '<a class="brand" href="' + base + '" aria-label="AI造物所 首頁">' + logo + "</a>" +
+    (page === "home" ? '<nav class="dock" id="dock" aria-label="快速入口"></nav>' : "") +
     '<nav class="main" id="mainNav" aria-label="主要導覽">' + pages.map(link).join('<span class="sep" aria-hidden="true">/</span>') + "</nav>" +
     '<button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="切換成深色版面"><svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.5 1.5M14.5 14.5 16 16M4 16l1.5-1.5M14.5 5.5 16 4"/></svg><svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg><span class="lbl">深色版</span></button>' +
     '<a class="btn ink sm cta" href="' + base + 'contact/" data-track="nav_contact"' + (page === "contact" ? ' aria-current="page"' : "") + '>洽詢專案 <span class="arrow">↗</span></a>' +
     '<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="開啟選單"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h16M2 10h16M2 15h16"/></svg></button>' +
     "</div></header>");
 
-  // 首頁：場景看得到時，選單只留桌上沒有的；捲過去再換成完整選單
+  // 首頁：往下滑一點，桌上的名牌就飛到頂部；滑回最上面再回到桌上。兩邊不會同時出現
   if (page === "home") {
-    var rootEl = document.documentElement; rootEl.classList.add("on-desk");
+    var rootEl = document.documentElement; rootEl.classList.add("home");
     document.addEventListener("DOMContentLoaded", function () {
-      var s = document.querySelector(".studio"); if (!s || !window.IntersectionObserver) { rootEl.classList.remove("on-desk"); return; }
-      new IntersectionObserver(function (e) { rootEl.classList.toggle("on-desk", e[0].isIntersecting); }, { rootMargin: "-160px 0px 0px" }).observe(s);
+      var tags = document.querySelectorAll(".spot"), dock = document.getElementById("dock"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, up = false;
+      tags.forEach(function (t) { var a = document.createElement("a"); a.href = t.href; a.textContent = t.querySelector("span").textContent; dock.appendChild(a); });
+      function move(first) {
+        var now = scrollY > 60; if (now === up) return; up = now;
+        var from = [].map.call(tags, function (t) { return t.querySelector("span").getBoundingClientRect(); });
+        rootEl.classList.toggle("docked", up);
+        if (up && first !== true && !calm) [].forEach.call(dock.children, function (c, i) {
+          var r = c.getBoundingClientRect(), f = from[i];
+          c.animate([{ transform: "translate(" + (f.left + f.width / 2 - r.left - r.width / 2) + "px," + (Math.min(f.top, innerHeight) - r.top) + "px)" }, { transform: "none" }], { duration: 420, delay: i * 35, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" });
+        });
+      }
+      addEventListener("scroll", move, { passive: true }); move(true);
     });
   }
 
