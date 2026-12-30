@@ -423,7 +423,7 @@ footer small{display:block;color:var(--muted);font-size:13px;margin-top:14px}
 
 /* 首頁：軟陶工作室。場景滿版，物件本身就是入口，名牌貼在桌緣 */
 .clay :is(h1,h2),.clay~.band h2{font-family:"Chiron GoRound TC","Noto Sans TC",sans-serif;font-weight:800;letter-spacing:0}
-.studio{position:relative;overflow:hidden;background:#F7E3CB;color:#171512;height:min(56.31vw,calc(100svh - 72px));min-height:min(56.31vw,600px)}
+.studio{position:relative;overflow:hidden;background:#F7E3CB;color:#171512;height:min(56.31vw,max(calc(100svh - 72px),49vw,600px))}
 .studio .set{position:absolute;right:0;bottom:0;width:110%;aspect-ratio:1672/941}
 .studio .bg{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 100%}
 [data-theme="dark"] .studio .bg{filter:brightness(.9)}
