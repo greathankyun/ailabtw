@@ -29,5 +29,6 @@ h1{word-break:keep-all;overflow-wrap:anywhere}
 <section class="ft"><img src="../../img/webstyles/src/mag-2.webp" alt="穿深紅色大衣走路的模特兒"><div class="tx"><h2>一件大衣<br>的重量</h2><p class="by">文字　沈予安<br>攝影　陸青</p><div class="co"><p>這件大衣有三公斤半。設計師說，她要的就是這個重量：穿上去的那一刻，肩膀會自己打開，走路會慢下來。</p><p>布料來自一家只剩四台織機的工廠。每一公尺要織兩個小時，染三次，第三次才會出現她想要的紅，暗一點，像放了一夜的酒。</p><p>她做了十一個版本。前十個都太輕。「輕的衣服很好穿，」她說，「但你脫下來就忘了。」</p><p>第十一件，助理穿著走出工作室，十分鐘後才回來。她問去了哪裡，助理說沒有去哪裡，只是不想停。</p></div></div></section>
 <section class="pq"><img src="../../img/webstyles/src/mag-3.webp" alt="紅色布料和手套特寫"><q>輕的衣服很好穿，<br>但你脫下來就忘了。</q></section>
 <section class="ix"><h2>這一期</h2><nav><a href="#"><i class="bo">12</i>黑色有幾種<small>色彩</small></a><a href="#"><i class="bo">34</i>一件大衣的重量<small>封面故事</small></a><a href="#"><i class="bo">58</i>手套回來了<small>配件</small></a><a href="#"><i class="bo">72</i>裁縫街最後一盞燈<small>人物</small></a><a href="#"><i class="bo">90</i>把衣服穿十年<small>專欄</small></a></nav></section>
-</body>
+<script>// 刊名太長時自動縮小，永遠剛好一行
+(()=>{const n=document.querySelector("[data-f=name]"),fit=()=>{n.style.fontSize="";n.style.whiteSpace="nowrap";const r=document.createRange();r.selectNodeContents(n);const w=r.getBoundingClientRect().width,m=innerWidth*.94;if(w>m)n.style.fontSize=parseFloat(getComputedStyle(n).fontSize)*m/w+"px"};fit();document.fonts.ready.then(fit);addEventListener("resize",fit);new MutationObserver(fit).observe(n,{childList:true,characterData:true,subtree:true})})()</script></body>
 </html>
