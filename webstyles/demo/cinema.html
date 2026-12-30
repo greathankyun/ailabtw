@@ -13,7 +13,7 @@ body{background:#050607;color:#E9E6DF;font:300 18px/2 "Chiron Sung HK",serif}
 .en{font-family:"Cormorant Garamond",serif}
 .film{height:520vh;position:relative}.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#050607}
 .fr{position:absolute;inset:11vh 0;overflow:hidden;animation:open 2.2s cubic-bezier(.7,0,.2,1) both}@keyframes open{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
-.fr img{transform-origin:69% 74%;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity}.fr img:first-child{opacity:1}
+.fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity}.fr img:first-child{opacity:1;transform-origin:69% 74%}
 .fr:after{content:"";position:absolute;inset:0;background:linear-gradient(#05060755,transparent 30%,transparent 55%,#050607b8)}
 .bar{position:absolute;left:4vw;right:4vw;height:11vh;display:flex;justify-content:space-between;align-items:center;font-size:15px;letter-spacing:.12em;z-index:3}.bar.b{bottom:0}.bar a{text-decoration:none;border-bottom:1px solid var(--key);line-height:1.8}
 .ttl{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:2;animation:in 2s 1.2s both}@keyframes in{from{opacity:0;letter-spacing:.7em}}
@@ -32,7 +32,7 @@ h1{word-break:normal}</style>
 <body>
 <div class="film" id="film"><div class="stage">
 <div class="bar"><span data-f="name">霧嶺山屋</span><span class="h">海拔 1,860 公尺</span><a href="#book">訂房</a></div>
-<div class="fr" id="fr"><img src="../../img/webstyles/src/hotel-1.webp" alt="黃昏霧林裡亮著燈的黑色木屋"></div>
+<div class="fr" id="fr"><img src="../../img/webstyles/src/hotel-1.webp" alt="黃昏霧林裡亮著燈的黑色木屋"><img src="../../img/webstyles/src/hotel-2.webp" alt="落地窗外是霧林的房間"><img src="../../img/webstyles/src/hotel-3.webp" alt="夜裡的露天湯池"></div>
 <div class="ttl" id="ttl"><h1 data-f="title">等霧來的地方</h1></div>
 <p class="sub"></p><p class="sub"></p><p class="sub"></p><p class="sub"></p>
 <div class="bar b"><span id="tc" class="en">00:00</span><div class="line"><i id="ln"></i></div><span id="sc">第一幕　傍晚</span></div>
@@ -42,11 +42,11 @@ h1{word-break:normal}</style>
 <dl><dt>入住</dt><dd>下午三點以後</dd><dt>晚餐</dt><dd>六點半，山下農家當天的菜</dd><dt>湯池</dt><dd>清晨五點到夜裡十一點</dd><dt>接駁</dt><dd>每天兩班，從車站出發，一個半小時</dd></dl></section>
 <section class="end" id="book"><img src="../../img/webstyles/src/hotel-1.webp" alt=""><div><h2>今晚還有兩間房</h2><a class="btn" href="#book">選日期</a></div></section>
 <script>
-const I=[...fr.children],S=[...document.querySelectorAll(".sub")],L=["「霧通常四點左右進來。」","「先把窗打開，等一下就看不到對面的山了。」","「燈會一直開著。」","「明天早上，山會自己回來。」"],A=["第一幕　傍晚","第二幕　入夜","第三幕　深夜"];S.forEach((s,i)=>s.textContent=L[i]);
+const I=[...fr.children],S=[...document.querySelectorAll(".sub")],L=["「霧通常四點左右進來。」","「先把窗打開，等一下就看不到對面的山了。」","「水是熱的，下雨也不用管。」","「明天早上，山會自己回來。」"],A=["第一幕　傍晚","第二幕　入夜","第三幕　深夜"];S.forEach((s,i)=>s.textContent=L[i]);
 const c=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),bump=(p,a,b)=>c((p-a)/.04)*c((b-p)/.04);
 function f(){const p=c(scrollY/(film.offsetHeight-innerHeight));ttl.style.opacity=1-c(p/.12);
-const q=p*p*(3-2*p),n=c((p-.45)/.45);I[0].style.transform=`scale(${1.02+q*1.25})`;I[0].style.filter=`brightness(${1-n*.5}) saturate(${1+n*.25})`;
-[[.15,.33],[.46,.64],[.76,.88],[.9,1.2]].forEach((r,i)=>S[i].style.opacity=bump(p,...r));ln.style.transform=`scaleX(${p})`;const k=Math.round(p*5940);tc.textContent=String(k/60|0).padStart(2,0)+":"+String(k%60).padStart(2,0);sc.textContent=A[p<.41?0:p<.73?1:2]}
+const z=[0,.38,.7];I.forEach((m,i)=>{const e=c((p-z[i])/(i===2?.3:.36));if(i)m.style.opacity=c((p-z[i])/.05);m.style.transform=i?`scale(${1.14-e*.12})`:`scale(${1.02+e*e*.9})`});
+[[.15,.33],[.47,.65],[.77,.87],[.9,1.2]].forEach((r,i)=>S[i].style.opacity=bump(p,...r));ln.style.transform=`scaleX(${p})`;const k=Math.round(p*5940);tc.textContent=String(k/60|0).padStart(2,0)+":"+String(k%60).padStart(2,0);sc.textContent=A[p<.4?0:p<.72?1:2]}
 addEventListener("scroll",f,{passive:true});addEventListener("resize",f);f()
 </script>
 </body>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>春耕種子行</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Chiron+Sung+HK:wght@400;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}ul,ol{list-style:none;padding:0}img{display:block;max-width:100%}a{color:inherit}h1,h2,h3{text-wrap:balance;font-weight:inherit;word-break:keep-all;overflow-wrap:anywhere}i{font-style:normal}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--key);outline-offset:4px}
+:root{--key:#9B2F1F}
+body{background:#FAE7CB;color:#2A2A20;font:400 18px/1.9 "Chiron Sung HK",serif}.fe{font-family:"IM Fell English","Chiron Sung HK",serif;font-style:italic}
+.h{min-height:100vh;padding:3vw 4vw;display:grid;grid-template-columns:1.1fr 1fr;gap:3vw;position:relative}.h:before{content:"";position:absolute;inset:18px;border:1px solid #2A2A20;outline:3px double #2A2A20;outline-offset:-9px;pointer-events:none}
+.h>div{padding:4vh 0 4vh 3vw;display:flex;flex-direction:column;justify-content:space-between}h1{font-weight:900;font-size:clamp(46px,7vw,128px);line-height:1.12}.h img{width:100%;height:calc(100vh - 6vw);object-fit:contain}.h .fe{font-size:24px}
+.pl{padding:16vh 4vw;display:grid;gap:18vh}.pl article{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}.pl article:nth-child(even) .im{order:2}.pl img{width:100%;max-height:96vh;object-fit:contain}.pl h2{font-weight:900;font-size:clamp(40px,5.4vw,96px);line-height:1.15}.pl .fe{font-size:clamp(22px,2vw,34px);color:var(--key)}.pl p{max-width:24em;margin-top:18px}.pl dl{display:grid;grid-template-columns:auto 1fr;gap:4px 24px;margin-top:24px;border-top:1px solid;padding-top:16px;max-width:25em}.pl dt{color:var(--key)}.pl dd{margin:0}
+.ca{padding:12vh 4vw;background:#2F3B2A;color:#FAE7CB}.ca h2{font-weight:900;font-size:clamp(32px,4vw,68px);line-height:1.3}.mo{display:grid;grid-template-columns:repeat(12,1fr);margin:5vh 0;border:1px solid #fae7cb66}.mo button{background:none;border:0;border-right:1px solid #fae7cb66;padding:20px 0;min-height:90px;font-size:clamp(17px,1.6vw,26px)}.mo button:last-child{border:0}.mo [aria-pressed=true]{background:#FAE7CB;color:#2F3B2A}.ca ul{display:flex;flex-wrap:wrap;gap:8px 1.1em;font-weight:900;font-size:clamp(28px,4.4vw,78px);line-height:1.3;min-height:3.9em;align-content:start}.ca li{opacity:.24;transition:opacity .4s}.ca li.on{opacity:1}
+.f{padding:12vh 4vw;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+@media(max-width:800px){.h{grid-template-columns:1fr;padding:34px 30px}.h>div{padding:14px 0;gap:14px}.h img{height:52vh}h1{font-size:14vw}.pl{padding:70px 24px;gap:80px}.pl article{grid-template-columns:1fr}.pl article:nth-child(even) .im{order:0}.mo{grid-template-columns:repeat(4,1fr)}.mo button{min-height:60px;padding:8px;border-bottom:1px solid #fae7cb66}.ca,.f{padding:70px 24px}}
+</style></head><body>
+<header class="h"><div><p class="fe" data-f="name">春耕種子行</p><h1 data-f="title">一包種子，半年晚餐</h1><p>老品種，可以自己留種。<br>每包附一張圖，告訴你它長大的樣子。</p></div><img src="../../img/webstyles/src/seed-1.webp" alt="番茄的植物圖鑑，有花、果實剖面和根"></header>
+<section class="pl"><article><div class="im"><img src="../../img/webstyles/src/seed-2.webp" alt="豌豆的植物圖鑑"></div><div><p class="fe">Pisum sativum</p><h2>矮腳豌豆</h2><p>不用搭架子，陽台也能種。豆莢長到手指那麼長就要摘，慢一天就老。</p><dl><dt>播種</dt><dd>十月到隔年一月</dd><dt>收成</dt><dd>六十天</dd><dt>一包</dt><dd>四十粒，80 元</dd></dl></div></article>
+<article><div class="im"><img src="../../img/webstyles/src/seed-3.webp" alt="向日葵的植物圖鑑"></div><div><p class="fe">Helianthus annuus</p><h2>祖母向日葵</h2><p>會長到兩公尺半。花謝了別急著剪，麻雀會來，剩下的留到明年種。</p><dl><dt>播種</dt><dd>三月到八月</dd><dt>開花</dt><dd>七十五天</dd><dt>一包</dt><dd>二十粒，90 元</dd></dl></div></article></section>
+<section class="ca"><h2>這個月可以種什麼</h2><div class="mo" id="mo"></div><ul id="u" aria-live="polite"></ul></section>
+<footer class="f"><p>郵寄免運。種子怕濕，請放冰箱。</p><p>不發芽，寫信來，再寄一包。</p></footer>
+<script>const D={番茄:[9,10,11,12,1,2],矮腳豌豆:[10,11,12,1],向日葵:[3,4,5,6,7,8],地瓜葉:[3,4,5,6,7,8,9],蘿蔔:[9,10,11,12],絲瓜:[3,4,5,6],九層塔:[3,4,5,6,7,8,9],菠菜:[10,11,12,1,2],南瓜:[2,3,4,8,9],香菜:[10,11,12,1,2,3]},Z="一二三四五六七八九十".split("").concat("十一","十二");u.innerHTML=Object.keys(D).map(k=>`<li>${k}</li>`).join("");mo.innerHTML=Z.map((z,i)=>`<button data-m="${i+1}">${z}月</button>`).join("");function go(m){[...mo.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m));[...u.children].forEach(l=>l.classList.toggle("on",D[l.textContent].includes(+m)))}mo.onclick=e=>e.target.dataset.m&&go(e.target.dataset.m);go(new Date().getMonth()+1)</script></body></html>
