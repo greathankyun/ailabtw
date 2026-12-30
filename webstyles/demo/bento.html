@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nod One</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}ul,ol{list-style:none;padding:0}img{display:block;max-width:100%}a{color:inherit}h1,h2,h3{text-wrap:balance;font-weight:inherit}p,dd,small{text-wrap:pretty}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--key);outline-offset:4px}
+:root{--key:#FF5A36}
+body{background:#121110;color:#F3EFE9;font:400 17px/1.6 "Instrument Sans","Noto Sans TC",sans-serif;padding:14px}
+.g{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(calc((100vh - 70px)/6),auto);gap:14px;max-width:1720px;margin:auto}
+.t{background:#1E1C1A;border-radius:22px;padding:26px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;grid-column:span var(--c);grid-row:span var(--r)}
+.t>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.t:hover>img{transform:scale(1.04)}.t>*:not(img){position:relative}
+h1{font-weight:600;max-width:5.2em;font-size:clamp(44px,5.4vw,100px);line-height:1.08;letter-spacing:-.035em}h2{font-weight:500;font-size:clamp(20px,1.7vw,28px);line-height:1.3}.big{font-weight:500;font-size:clamp(64px,7.6vw,134px);line-height:.9;letter-spacing:-.05em}.big{white-space:nowrap}.big small{font-size:.28em;letter-spacing:0;margin-left:.2em}
+.d{color:#A9A29A}.top{display:flex;justify-content:space-between;align-items:center}.hero{background:#2b2926}.hero{background:#1b1a19}.hero>img{left:auto;right:-4%;width:auto;max-width:none;aspect-ratio:4/3;-webkit-mask:linear-gradient(90deg,transparent,#000 26%);mask:linear-gradient(90deg,transparent,#000 26%)}.hero>*:not(img){z-index:1}
+.buy{background:var(--key);color:#160702;border:0;border-radius:40px;padding:13px 26px;font-weight:600;text-decoration:none;display:inline-block}.buy:hover{background:#fff}
+.key{background:var(--key);color:#160702}.key .d{color:#160702c0}.pale{background:#E9E3DA;color:#171412}.pale .d{color:#6b645c}
+.sw{display:flex;background:#0d0c0b;border-radius:40px;padding:5px;width:fit-content}.sw button{white-space:nowrap;border:0;background:none;border-radius:40px;padding:10px 20px;min-height:44px}.sw [aria-pressed=true]{background:#F3EFE9;color:#121110;font-weight:600}
+canvas{width:100%;height:120px;display:block}.dots{display:flex;gap:14px}.dots button{width:46px;height:46px;border-radius:50%;border:0;background:var(--b);box-shadow:inset 0 0 0 1px #0002}.dots [aria-pressed=true]{outline:2px solid #171412;outline-offset:4px}
+.bat{display:flex;gap:4px;height:64px}.bat i{flex:1;border-radius:4px;background:#160702;transform-origin:50% 100%;animation:b .5s both;animation-delay:calc(var(--i)*45ms)}@keyframes b{from{transform:scaleY(.05);opacity:.2}}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 34px}.spec li{border-top:1px solid #ffffff2e;padding-top:12px}.spec b{display:block;font-weight:500;font-size:22px}
+@media(max-width:900px){.g{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(150px,auto)}.t{grid-column:span var(--mc,2);grid-row:span var(--mr,1);padding:20px}.hero{min-height:78vh}.hero>img{height:auto;width:118%;right:-9%;top:4%;bottom:auto;-webkit-mask:none;mask:linear-gradient(#000 80%,transparent)}.spec{grid-template-columns:1fr 1fr}.ph{min-height:360px}.big{font-size:17vw}}
+h1{word-break:keep-all;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main class="g">
+<section class="t hero" style="--c:8;--r:4"><img src="../../img/webstyles/src/audio-1.webp" alt="暖灰色頭戴式耳機"><div class="top"><b data-f="name">Nod One</b></div><div><h1 data-f="title">安靜，也聽得見</h1><p style="margin:18px 0 24px;max-width:14em;font-size:19px">頭戴式降噪耳機。戴一整天，耳朵不會熱。</p><a class="buy" href="#buy">8,900 元，下週出貨</a></div></section>
+<section class="t key" style="--c:4;--r:2"><p class="big">40<small>小時</small></p><div><div class="bat" id="bat"></div><p style="margin-top:12px;font-weight:500">一週充一次。趕時間的話，充十分鐘聽五小時。</p></div></section>
+<section class="t ph" style="--c:4;--r:2"><img src="../../img/webstyles/src/audio-2.webp" alt="橘紅色織物耳罩和金屬轉軸特寫"></section>
+<section class="t ph" style="--c:3;--r:4"><img src="../../img/webstyles/src/audio-3.webp" alt="戴著耳機的人，背影"></section>
+<section class="t" style="--c:6;--r:2"><div class="top"><h2 id="mt">降噪：外面的聲音少了九成</h2><div class="sw" id="sw"><button aria-pressed="true">降噪</button><button aria-pressed="false">通透</button></div></div><canvas id="cv" aria-hidden="true"></canvas></section>
+<section class="t pale" style="--c:3;--r:2;--mc:1"><p class="big">248<small>克</small></p><p class="d">比一顆蘋果重一點。</p></section>
+<section class="t pale" style="--c:3;--r:2;--mc:1" id="col"><h2>三種顏色</h2><div><div class="dots"><button style="--b:#B8AFA4" aria-pressed="true" aria-label="陶土灰"></button><button style="--b:#24221F" aria-pressed="false" aria-label="墨黑"></button><button style="--b:#5F6B52" aria-pressed="false" aria-label="苔綠"></button></div><p id="cn" style="margin-top:14px">陶土灰</p></div></section>
+<section class="t" style="--c:6;--r:2" id="buy"><h2>壞了可以自己換</h2><p class="d" style="max-width:30em">耳罩、頭帶和電池都是用螺絲固定的。零件單買，附一支螺絲起子，五分鐘換好。</p><a class="buy" style="width:fit-content" href="#buy">加入購物車</a></section>
+<section class="t" style="--c:12;--r:1"><ul class="spec"><li><span class="d">單體</span><b>40 mm</b></li><li><span class="d">藍牙</span><b>5.4</b></li><li><span class="d">有線</span><b>USB-C、3.5 mm</b></li><li><span class="d">保固</span><b>三年</b></li></ul></section>
+</main>
+<script>
+bat.innerHTML=[...Array(20)].map((_,i)=>`<i style="--i:${i}"></i>`).join("");
+let on=1,k=1,t=0;const x=cv.getContext("2d"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+sw.onclick=e=>{const b=e.target.closest("button");if(!b)return;on=b.textContent==="降噪"?1:0;[...sw.children].forEach(c=>c.setAttribute("aria-pressed",c===b));mt.textContent=on?"降噪：外面的聲音少了九成":"通透：不用拿下來也能聊天";if(calm){k=on;d()}};
+function d(){const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,n=cv.clientWidth/7|0,K=getComputedStyle(document.documentElement).getPropertyValue("--key");for(let i=0;i<n;i++){const u=i/n,q=Math.abs(Math.sin(i*.55+t)*Math.sin(i*.21-t*.7)*Math.cos(i*.09+t*.3)),g=u<.5?1:1-k*.93*Math.min(1,(u-.5)*9),a=Math.max(3,q*h*.9*g+2);x.fillStyle=u<.5?"#6d665e":K;x.fillRect(u*w,(h-a)/2,3.4*devicePixelRatio,a)}}
+(function r(){t+=.028;k+=(on-k)*.08;d();if(!calm)requestAnimationFrame(r)})();
+col.onclick=e=>{const b=e.target.closest("button");if(!b)return;col.querySelectorAll("button").forEach(c=>c.setAttribute("aria-pressed",c===b));cn.textContent=b.getAttribute("aria-label")}
+</script>
+</body>
+</html>

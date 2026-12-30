@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>港邊爵士夜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}ul,ol{list-style:none;padding:0}img{display:block;max-width:100%}a{color:inherit}h1,h2,h3{text-wrap:balance;font-weight:inherit}p,dd,small{text-wrap:pretty}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--key);outline-offset:4px}
+:root{--key:#FF4FA0;--b:#1D3FBF;--y:#FFD91A;--p:#F5F0E3}
+body{background:var(--p);color:var(--b);font:700 18px/1.7 "Noto Sans TC",sans-serif;overflow-x:hidden}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;mix-blend-mode:screen;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .97 0 0 0 0 .9 0 0 0 -7 3.4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.m{mix-blend-mode:multiply}.dl{font-family:"Dela Gothic One","Noto Sans TC",sans-serif;font-weight:400}
+.po,.tb{background:var(--p)}.po{min-height:100vh;position:relative;overflow:hidden;isolation:isolate}
+.sun{position:absolute;width:min(92vh,70vw);aspect-ratio:1;border-radius:50%;background:var(--y);right:7vw;top:5vh}.dot{position:absolute;inset:0 0 0 38vw;background:radial-gradient(circle,var(--key) 0 38%,transparent 42%) 0 0/16px 16px;-webkit-mask:linear-gradient(200deg,#000 10%,transparent 62%);mask:linear-gradient(200deg,#000 10%,transparent 62%)}
+.ht{position:absolute;filter:contrast(14);background:#fff;mix-blend-mode:multiply;overflow:hidden}.ht img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:grayscale(1) contrast(.9) brightness(1.15) blur(.6px)}.tb .ht img{object-fit:cover}.ht:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#444,#bbb) 0 0/6px 6px;mix-blend-mode:hard-light;opacity:.55}
+.ink{position:absolute;mix-blend-mode:multiply;isolation:isolate}.ink .ht{position:absolute;inset:0;mix-blend-mode:normal}.ink:after{content:"";position:absolute;inset:0;background:var(--c);mix-blend-mode:screen}
+.sx{right:9vw;bottom:0;height:94vh;aspect-ratio:3/4;--c:var(--b)}.sx.k{--c:var(--key);transform:translate(-16px,9px)}
+h1{position:absolute;left:3.6vw;top:9vh;font-size:var(--s,17vw);line-height:1;z-index:2;word-break:break-all;width:calc(var(--n,2)*1em + 4px);color:var(--key);mix-blend-mode:multiply}h1.b{color:var(--b);transform:translate(8px,7px)}
+.nm{position:absolute;left:4vw;top:3.4vh;font-size:20px;z-index:3}.dt{position:absolute;left:3.6vw;bottom:5vh;z-index:3;line-height:1.05}.dt b{display:block;font-size:clamp(54px,8.6vw,160px)}.dt span{display:block;font:900 22px/1.5 "Noto Sans TC";margin-top:10px}
+.lu{padding:9vh 3.6vw;background:var(--key);color:var(--b);position:relative}.lu li{font-size:clamp(34px,7.6vw,140px);line-height:1.1;display:flex;align-items:baseline;gap:.35em;border-bottom:6px solid;padding:.08em 0;transition:.18s}.lu li small{font:900 clamp(15px,1.4vw,22px)/1.4 "Noto Sans TC";margin-left:auto;text-align:right}.lu li:hover{background:var(--y);padding-left:.25em}
+.tm{display:grid;grid-template-columns:1fr 1.5fr;align-items:center;gap:4vw;padding:10vh 3.6vw;position:relative;isolation:isolate}.tb{overflow:hidden;position:relative;aspect-ratio:1;isolation:isolate}.tb:before{content:"";position:absolute;inset:6%;border-radius:50%;background:var(--y);mix-blend-mode:multiply}.tb .ink{inset:0;--c:var(--b)}.tb .ink.k{--c:var(--key);transform:translate(12px,8px)}
+h2{font-size:clamp(36px,5vw,90px);line-height:1.1;margin-bottom:.5em}table{width:100%;border-collapse:collapse;font-size:clamp(17px,1.6vw,24px)}td{border-top:4px solid;padding:13px 0}td:first-child{width:5em}td:last-child{text-align:right}
+.tk{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:6px solid}.tk a{text-decoration:none;padding:5vh 3.6vw;border-right:6px solid;min-height:42vh;display:flex;flex-direction:column;justify-content:space-between;background:var(--c,none)}.tk a:last-child{border:0}.tk b{font-size:clamp(48px,6.4vw,118px);line-height:1}.tk a:hover{background:var(--b);color:var(--p)}
+@media(max-width:760px){.sun{width:96vw;right:-16vw;top:26vh}.dot{inset:0}h1{top:9vh}.sx{right:-6vw;height:auto;width:88vw;right:-4vw;bottom:9vh}.dt{bottom:2vh}.dt b{font-size:17vw}.dt span{font-size:16px}.tm{grid-template-columns:1fr}.tk{grid-template-columns:1fr}.tk a{min-height:0;gap:20px;border-right:0;border-bottom:6px solid}.lu li{flex-wrap:wrap}.lu li small{margin:0;width:100%;text-align:left;padding-bottom:6px}}
+h1{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header class="po" id="po"><div class="sun m"></div><div class="dot m"></div><div class="ink sx k"><div class="ht"><img src="../../img/webstyles/src/fest-1.webp" alt=""></div></div><div class="ink sx"><div class="ht"><img src="../../img/webstyles/src/fest-1.webp" alt="吹薩克斯風的樂手"></div></div>
+<p class="nm" data-f="name">港邊爵士夜</p><h1 class="dl" data-f="title" aria-hidden="true">吹到天亮</h1><h1 class="dl b" data-f="title">吹到天亮</h1><p class="dt dl"><b>8.21–23</b><span>第三碼頭舊倉庫，下雨照吹</span></p></header>
+<section class="lu"><ul class="dl"><li>潮間帶四重奏<small>週五 19:00</small></li><li>阿銅與夜班<small>週五 21:30</small></li><li>南風大樂隊<small>週六 20:00</small></li><li>三號水門<small>週六 22:30</small></li><li>林小鼓<small>週日 18:30</small></li></ul></section>
+<section class="tm"><div class="tb"><div class="ink k"><div class="ht"><img src="../../img/webstyles/src/fest-2.webp" alt=""></div></div><div class="ink"><div class="ht"><img src="../../img/webstyles/src/fest-2.webp" alt="高舉鈴鼓的手"></div></div></div><div><h2 class="dl">不看台上的時候</h2><table><tr><td>16:00</td><td>薩克斯風入門，現場借樂器</td><td>B 倉</td></tr><tr><td>17:30</td><td>港邊市集開攤</td><td>堤岸</td></tr><tr><td>18:00</td><td>二手黑膠交換</td><td>C 倉</td></tr><tr><td>00:30</td><td>誰都可以上台的 Jam</td><td>A 倉</td></tr><tr><td>05:10</td><td>一起看日出</td><td>堤岸</td></tr></table></div></section>
+<section class="tk"><a href="#"><span>單日票</span><b class="dl">900</b></a><a href="#" style="--c:var(--y)"><span>三日票，送海報一張</span><b class="dl">2,100</b></a><a href="#" style="--c:var(--key)"><span>天亮票，00:30 後入場</span><b class="dl">350</b></a></section>
+<script>
+// 標題依字數排成兩行，字級自動放到最大
+const T=document.querySelectorAll("h1");function fit(){const n=Math.max(2,Math.ceil(T[1].textContent.length/2)),m=innerWidth<760;po.style.setProperty("--n",n);po.style.setProperty("--s",Math.min(innerWidth*(m?.3:.17),innerWidth*(m?.92:.38)/n,innerHeight*(m?.13:.3))+"px")}fit();addEventListener("resize",fit);new MutationObserver(fit).observe(T[1],{childList:true,subtree:true,characterData:true})
+</script>
+</body>
+</html>

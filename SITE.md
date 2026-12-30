@@ -14,7 +14,7 @@
 ## 頁面
 | 網址 | 內容 |
 |---|---|
-| `/` | 主標、精選作品（`featured: true`，三件排成一條滿版橫幅，滑到的那件展開；手機左右滑）、通往教學／小實驗／服務流程的入口、IG 與信箱（`#follow`，帳號名稱由 `site.social` 的連結取得，圖在 `img/ig/`）、週報訂閱（`#weekly`） |
+| `/` | 軟陶工作室（`.studio`，桌上的物件是各頁入口）、精選作品（`featured: true`，三件排成一條滿版橫幅，滑到的那件展開；手機左右滑）、通往教學／小實驗／服務流程的入口、IG 與信箱（`#follow`，帳號名稱由 `site.social` 的連結取得，圖在 `img/ig/`）、週報訂閱（`#weekly`） |
 | `/works/` | 全部作品，讀 `works`。有 `url` 的一件一個滿版畫面，沒有的收進「準備公開」小卡。單件連結：`/works/#work-<slug>` |
 | `/works/starvoyager/` | 星航者介紹頁，附週報表單。可轉動的黑洞在 `assets/blackhole.js`，只有這頁載入；檔頭的授權聲明要保留 |
 | `/works/handoff/` | 病房交班系統介紹頁，附候補表單 |
@@ -25,6 +25,7 @@
 | `/styles/library/` | 風格圖庫：約 2,000 種公開授權的風格，搜尋、分類、放大看圖。出處與授權寫在頁尾，**不能刪** |
 | `/styles/maker/` | 提示詞產生器：選項與中英文字在 `assets/style-tools.js` 的 `O`。`?s=<slug>` 可直接帶入風格 |
 |  | 以上 `styles/`、`toolbox/` 都由 `tools/styles/build.mjs` 產生，**不要直接改** |
+| `/webstyles/` | 網頁風格大全：每種風格配一個適合它的虛構題材，圖片在 `img/webstyles/src/`（Codex 生成）。每種是 `webstyles/demo/<id>.html` 一個獨立網頁，可以試玩、試改名稱／標題／主色，複製提示詞或下載 HTML。清單與提示詞在 `assets/webstyles.js` 的 `STYLES`，縮圖在 `img/webstyles/`（640×400）。示範頁裡 `data-f="name"`、`data-f="title"` 和 `--key` 是可以改的部分 |
 | `/lab/` | 每週小實驗（`apps`）、造物週報與候補（`#joinForm`）、許願池（`#wish`）、公開數據（`metrics` 有數字才出現） |
 | `/services/` | 三種 App 類型與案例、合作流程（`#process`） |
 | `/about/` | 關於工作室 |

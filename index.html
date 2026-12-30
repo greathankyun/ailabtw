@@ -28,27 +28,27 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <!-- 星航者專屬標準字，只載入用到的字 -->
 <link href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+TC&text=%E6%98%9F%E8%88%AA%E8%80%85Starvoyager&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <script src="assets/layout.js" data-page="home"></script>
 
-<main>
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1><span class="l">把你的想法，</span><span class="l">做成 App。</span></h1>
-        <p class="lead">AI造物所設計、開發 App。公開的作品都能直接打開來用，每週也會做一個解決小麻煩的新工具。</p>
-        <div class="actions">
-          <a class="btn primary" href="works/">打開作品試用 <span class="arrow">→</span></a>
-          <a class="tlink" href="#weekly">訂閱造物週報</a>
-        </div>
-      </div>
-      <div class="stage">
-        <img class="scene" src="img/scenes/hero.webp" alt="" width="1536" height="1024" fetchpriority="high">
-        <div class="phone"><img src="img/works/starvoyager-phone.jpg" alt="星航者 Starvoyager 在手機上的實際畫面：星際遊覽車停靠地球" width="720" height="1558" fetchpriority="high"></div>
-        <a class="tag" id="heroTag" href="works/"><span class="k">實際畫面｜</span><b>星航者 Starvoyager</b> <span class="arrow">↗</span></a>
-      </div>
+<main class="clay">
+  <!-- 軟陶工作室：桌上的東西就是主選單，頂部選單在這裡只留桌上沒有的（assets/layout.js）。座標是圖上的百分比，換圖要重量（docs/visual-style.md） -->
+  <div class="studio">
+    <nav class="set" aria-label="桌上的入口">
+      <picture><source media="(max-width:700px)" srcset="img/scenes/team-mobile.webp" width="941" height="1672"><img class="bg" src="img/scenes/team-desktop.webp" alt="軟陶工作室：機械手臂和大橘方塊，兩個角色在手機旁邊工作，右邊有層架和許願井" width="1670" height="942" fetchpriority="high"></picture>
+      <a class="spot s-lab" href="lab/"><span>每週小實驗</span></a>
+      <a class="spot s-guide" href="guides/"><span>免費教學</span></a>
+      <a class="spot s-work" href="works/"><img src="img/works/starvoyager-phone.jpg" alt="星航者在手機上的實際畫面" width="720" height="1558" fetchpriority="high"><span>作品</span></a>
+      <a class="spot s-tool" href="toolbox/"><span>實用工具</span></a>
+      <a class="spot s-wish" href="lab/#wish"><span>許願池</span></a>
+    </nav>
+    <div class="say">
+      <h1><span class="l">把你的想法，</span><span class="l">做成 App。</span></h1>
+      <p class="lead">桌上的東西都可以點。作品直接打開玩，工具免費用。</p>
+      <div class="actions"><a class="btn ink" href="#weekly">訂閱造物週報</a></div>
     </div>
   </div>
 
@@ -57,14 +57,6 @@
       <div class="head"><h2>精選作品</h2><span class="rule"></span><a class="tlink plain more" id="allWorks" href="works/">看全部作品 →</a></div>
     </div>
     <div class="reel" id="featCards"></div>
-  </section>
-
-  <section class="tight">
-    <div class="wrap"><div class="doors">
-      <a class="door" href="guides/"><h2>免費教學</h2><p>跟著做一次就能用，附可以直接複製的指令。</p><span class="tlink">看教學 <span class="arrow">→</span></span></a>
-      <a class="door" href="lab/"><h2>每週小實驗</h2><p>每週做一個解決小麻煩的工具，可以候補試用，也可以許願。</p><span class="tlink">看小實驗 <span class="arrow">→</span></span></a>
-      <a class="door" href="services/"><h2>服務流程</h2><p>從一個想法到第一個可用版本，每一步會拿到什麼。</p><span class="tlink">看流程 <span class="arrow">→</span></span></a>
-    </div></div>
   </section>
 
   <section class="tight" id="follow">

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無事茶行</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@200;300&family=Cormorant+Garamond:wght@300&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}ul,ol{list-style:none;padding:0}img{display:block;max-width:100%}a{color:inherit}h1,h2,h3{text-wrap:balance;font-weight:inherit;word-break:keep-all;overflow-wrap:anywhere}i{font-style:normal}p,dd,small{text-wrap:pretty}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--key);outline-offset:4px}
+:root{--key:#7A5A2E}
+body{background:#DCD8D1;color:#2B2824;font:300 17px/2.1 "Chiron Sung HK",serif}
+.h{height:100vh;min-height:600px;position:relative;overflow:hidden;background:#DCD8D1}.h img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%;animation:i 3s ease-out both}@keyframes i{from{opacity:0;transform:scale(1.04)}}
+h1{position:absolute;left:14vw;top:15vh;writing-mode:vertical-rl;font-weight:200;font-size:clamp(28px,3vw,50px);letter-spacing:.42em;line-height:1.9;max-height:66vh}.n{position:absolute;left:5vw;top:7vh;writing-mode:vertical-rl;letter-spacing:.3em;font-size:18px}.n:before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:var(--key);margin-bottom:16px}
+.a{padding:34vh 0 30vh 46vw;max-width:46em;box-sizing:content-box}.a p{max-width:19em;font-size:clamp(18px,1.5vw,22px)}
+.t{display:grid;grid-template-columns:34vw 1fr;gap:0;align-items:start;padding-left:9vw}.t img{width:34vw;aspect-ratio:3/4;object-fit:cover;margin-top:-6vh}
+.l{display:flex;flex-direction:row-reverse;justify-content:center;gap:clamp(24px,4.6vw,80px);padding:22vh 5vw 0}.l button{border:0;background:none;writing-mode:vertical-rl;height:52vh;display:flex;align-items:center;gap:24px;font-weight:300;font-size:clamp(20px,1.8vw,28px);letter-spacing:.26em;position:relative;padding:0 8px;line-height:1.6}.l small{font-size:15px;letter-spacing:.12em;color:#5d564c}.l button:before{content:"";position:absolute;top:-26px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--key);opacity:0;transition:opacity .8s}.l [aria-pressed=true]:before{opacity:1}
+.b{min-height:120vh;display:grid;place-content:center;text-align:center}.b button{width:min(52vh,72vw);aspect-ratio:1;border-radius:50%;border:1px solid #2b282455;background:none;display:grid;place-content:center;position:relative;overflow:hidden;line-height:1.7}.b button:before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0)*100%);background:#C08A3655;transition:height 1s linear}.b b{font:300 clamp(70px,9vw,150px)/1 "Cormorant Garamond",serif;position:relative}.b span{position:relative}
+.f{padding:10vh 9vw 14vh;display:flex;justify-content:space-between;align-items:end;gap:40px}
+@media(max-width:760px){h1{left:auto;right:26px;top:9vh;font-size:25px;max-height:60vh}.n{left:24px;top:5vh}.a{padding:20vh 28px 20vh 28vw}.t{grid-template-columns:1fr;padding:0 0 0 24vw}.t img{width:100%;margin:0}.l{gap:10px;padding:14vh 16px 0}.l button{font-size:19px;letter-spacing:.14em;padding:0 4px}.f{display:block;padding:8vh 28px}}
+</style></head><body>
+<header class="h"><img src="../../img/webstyles/src/tea-1.webp" alt="錫製茶葉罐和一小撮烏龍茶葉"><p class="n" data-f="name">無事茶行</p><h1 data-f="title">水開了，就好</h1></header>
+<section class="a"><p>三代人，只賣四款茶。<br>不寫得獎，也不寫年份。<br>喝得出來的，就不用寫。</p></section>
+<section class="t"><img src="../../img/webstyles/src/tea-2.webp" alt="白瓷蓋碗裡的金黃茶湯"><div class="l" id="l"><button data-s="45" aria-pressed="true">凍頂<small>中火　六百</small></button><button data-s="30" aria-pressed="false">文山包種<small>清香　五百</small></button><button data-s="60" aria-pressed="false">木柵鐵觀音<small>重焙　八百</small></button><button data-s="20" aria-pressed="false">蜜香紅茶<small>夏摘　六百</small></button></div></section>
+<section class="b"><button id="b" aria-live="off"><span id="w">凍頂，第一泡</span><b id="s">45</b><span id="k">按一下，開始等</span></button></section>
+<footer class="f"><p>巷子底，沒有招牌。<br>下午兩點到六點，週三休息。</p><p>試茶不用錢，也不用買。</p></footer>
+<script>let T=45,r=45,h;const set=()=>{s.textContent=r;b.style.setProperty("--p",1-r/T)};l.onclick=e=>{const x=e.target.closest("button");if(!x)return;[...l.children].forEach(c=>c.setAttribute("aria-pressed",c===x));clearInterval(h);h=0;T=r=+x.dataset.s;w.textContent=x.firstChild.textContent+"，第一泡";k.textContent="按一下，開始等";set()};b.onclick=()=>{if(h){clearInterval(h);h=0;k.textContent="停在這裡";return}if(r===0)r=T;set();k.textContent="什麼都不用做";h=setInterval(()=>{r--;set();if(r<=0){clearInterval(h);h=0;k.textContent="可以喝了"}},1000)}</script>
+</body></html>

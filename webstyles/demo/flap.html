@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜班巴士</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Noto+Sans+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}ul,ol{list-style:none;padding:0}img{display:block;max-width:100%}a{color:inherit}h1,h2,h3{text-wrap:balance;font-weight:inherit;word-break:keep-all;overflow-wrap:anywhere}i{font-style:normal}p,dd,small{text-wrap:pretty}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--key);outline-offset:4px}
+:root{--key:#FFC400}
+body{background:#121314;color:#F3F0E6;font:700 18px/1.6 "Noto Sans TC",sans-serif;overflow-x:hidden}
+.b{min-height:100vh;padding:2.4vw 2.6vw;display:flex;flex-direction:column;justify-content:space-between;gap:2vw;background:linear-gradient(#1d1f21,#121314)}.tp{display:flex;justify-content:space-between;align-items:center;font-size:clamp(20px,2vw,32px);color:var(--key);font-weight:900}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.r{display:flex;gap:.36vw}.r.t{--s:calc(94.8vw/var(--n) - .36vw);justify-content:flex-start}.c{--w:var(--s,4.6vw);width:min(var(--w),13vw);height:calc(min(var(--w),13vw)*1.42);font-size:calc(min(var(--w),13vw)*.86);line-height:1;flex:none;position:relative;border-radius:.35vw;background:linear-gradient(#2d3033,#232527 49%,#070808 49% 51%,#292b2e 51%,#1f2123);display:grid;place-items:center;overflow:hidden;font-weight:900;box-shadow:inset 0 1px 0 #ffffff1f,0 3px 5px #000}.c:after{content:"";position:absolute;left:0;right:0;top:49%;height:2%;background:#070808}.c.f{animation:f .075s}@keyframes f{0%{transform:scaleY(.12)}}.t .c{color:var(--key)}.c.ok{color:#7BE08A}.c.no{color:#FF6F59}.sp{flex:1;min-width:1vw}
+.ls{display:grid;gap:.7vw}.ls button{display:block;background:none;border:0;padding:.3vw 0;width:100%}.ls button:hover .c{background:linear-gradient(#45494d,#34373a 49%,#070808 49% 51%,#42464a 51%,#303336)}.lb{display:flex;color:#A6A399;font-size:clamp(14px,1.1vw,18px);margin-bottom:.4vw}.lb i{width:calc(var(--k)*4.96vw);white-space:nowrap}.lb s{flex:1}
+.x{background:var(--key);color:#121314;padding:9vh 2.6vw;display:grid;grid-template-columns:auto 1fr auto;gap:5vw;align-items:center}.x b{font:700 clamp(120px,21vw,400px)/.8 "Archivo Narrow";letter-spacing:-.05em}.x h2{font-weight:900;font-size:clamp(34px,4.6vw,80px);line-height:1.15}.x a{background:#121314;color:var(--key);text-decoration:none;font-weight:900;font-size:24px;padding:18px 34px}
+.q{padding:12vh 2.6vw;display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}.q h3{font-weight:900;font-size:clamp(25px,2.4vw,40px);line-height:1.3;margin-bottom:10px}
+@media(max-width:760px){.b{padding:20px 16px;min-height:100svh}.c{--w:var(--s,5.3vw)}.r{gap:.7vw}.r.t{--s:calc(90vw/min(var(--n),5) - .7vw);flex-wrap:wrap}.t .c{width:var(--s);height:calc(var(--s)*1.3);font-size:calc(var(--s)*.84)}.hm,.lb .hm{display:none}.ls{gap:14px}.lb i{font-size:14px;width:calc(var(--k)*6vw)}.x{grid-template-columns:1fr;padding:60px 16px;gap:26px}.x b{font-size:52vw}.x a{text-align:center}.q{grid-template-columns:1fr;padding:60px 16px}}
+</style></head><body>
+<header class="b"><div class="tp"><span data-f="name">夜班巴士</span><span id="ck"></span></div><h1 data-f="title" id="ti">末班車之後還有車</h1><div class="r t" id="t" aria-hidden="true"></div><div><div class="lb"><i style="--k:4">時間</i><s></s><i style="--k:7">往</i><s></s><i style="--k:1" class="hm">月台</i><s class="hm"></s><i style="--k:3">狀態</i></div><div class="ls" id="l"></div></div></header>
+<section class="x"><b id="p">3</b><h2 id="w"></h2><a href="#">劃位，60 元</a></section>
+<section class="q"><div><h3>睡著了也沒關係</h3>上車跟司機說哪一站，到了會有人叫你。</div><div><h3>車上有毯子</h3>也有燈，也有關燈的那一排。</div><div><h3>等車的地方有人</h3>每個月台都有值班的人和一壺熱茶。</div></section>
+<script>
+const D=[["0030","大學後門","3","準時"],["0110","夜市口","1","準時"],["0145","醫院急診","2","晚五分"],["0230","魚市場","5","準時"],["0400","第一班火車","4","準時"]],K="一二三四五六七八九十東西南北站路口門場車0123456789".split(""),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const cell=(x,c="")=>`<span class="c ${c}" data-t="${x}"></span>`,pad=(s,n)=>[...s,...Array(n)].slice(0,n).map(x=>x||"");
+function flip(els){els.forEach((c,i)=>{let n=calm?0:5+(i*7)%13+i/9|0;clearTimeout(c._t);(function s(){c.textContent=n>0?K[Math.random()*K.length|0]:c.dataset.t;if(!calm){c.classList.remove("f");void c.offsetWidth;c.classList.add("f")}if(n-->0)c._t=setTimeout(s,75)})()})}
+function T(){const s=[...ti.textContent].slice(0,16);t.style.setProperty("--n",Math.max(6,s.length));t.innerHTML=s.map(x=>cell(x)).join("");flip([...t.children])}
+l.innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-label="${d.join("，")}"><span class="r">${pad(d[0],4).map(x=>cell(x)).join("")}<i class="sp"></i>${pad(d[1],7).map(x=>cell(x)).join("")}<i class="sp"></i><span class="hm" style="display:contents">${cell(d[2],"hm")}<i class="sp hm"></i></span>${pad(d[3],3).map(x=>cell(x,d[3]==="準時"?"ok":"no")).join("")}</span></button>`).join("");
+const pick=i=>{p.textContent=D[i][2];w.innerHTML=`${D[i][0].slice(0,2)}:${D[i][0].slice(2)} 往${D[i][1]}<br>第 ${D[i][2]} 月台`};l.onclick=e=>{const b=e.target.closest("button");if(!b)return;pick(b.dataset.i);flip([...b.querySelectorAll(".c")])};pick(0);T();flip([...l.querySelectorAll(".c")]);new MutationObserver(T).observe(ti,{childList:true,subtree:true,characterData:true});const k=()=>ck.textContent=new Date().toTimeString().slice(0,5);k();setInterval(k,5e3);if(!calm)setInterval(()=>{const r=l.children[Math.random()*5|0];flip([...r.querySelectorAll(".c")])},6500)
+</script></body></html>
