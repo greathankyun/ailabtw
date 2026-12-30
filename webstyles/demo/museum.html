@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>橘貓麵舖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Italiana&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body,h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}li i{font-style:normal}img{display:block;max-width:100%;height:auto}h1{text-wrap:balance}a{color:inherit}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+:root{--key:#9A7B3F}body{background:#EDEBE6;color:#222;font:16px/1.8 "Cactus Classical Serif",serif}
+.hall{height:100vh;display:flex;gap:16vw;align-items:center;overflow-x:auto;padding:0 16vw 9vh;background:linear-gradient(#EDEBE6 82%,#CFC9BE 82%,#B9B2A5);scroll-snap-type:x proximity}
+.w{flex:none;scroll-snap-align:center;display:flex;align-items:flex-end;gap:30px}.w>div{background:#fff;padding:26px;border:12px solid #2d2620;box-shadow:0 26px 30px -14px #0006,0 -160px 160px 60px #fff9}.w img{width:min(50vw,540px)}.w:nth-child(3n) img{width:min(40vw,380px);aspect-ratio:3/4;object-fit:cover}
+.w p{width:170px;background:#fff;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:0 3px 6px #0003}.w p b{display:block;font-size:17px;font-weight:400;color:var(--key)}
+header{flex:none;width:min(80vw,560px)}h1{font-weight:400;font-size:clamp(44px,6vw,86px);line-height:1.2;margin:14px 0}
+@media(max-width:700px){.w{flex-direction:column;align-items:flex-start}.w img,.w:nth-child(3n) img{width:62vw}header{width:70vw}}
+</style>
+</head>
+<body>
+<div class="hall" id="h" tabindex="0"><header><p><span data-f="name">橘貓麵舖</span> 常設展</p><h1><span data-f="title">半夜也有一碗熱的</span></h1><p>往右走，一共五件。週二到週日 18:00–02:00</p></header>
+<div class="w"><div><img src="../../img/styles/impasto-oil.webp" alt="橘貓師傅在煮麵" width="1200" height="900"></div><p><b>醬油叉燒麵</b>油彩、畫布<br>180</p></div><div class="w"><div><img src="../../img/styles/art-nouveau.webp" alt="橘貓師傅在煮麵" width="1200" height="900"></div><p><b>味噌奶油麵</b>石版畫<br>190</p></div><div class="w"><div><img src="../../img/styles/impressionism.webp" alt="橘貓師傅在煮麵" width="1200" height="900"></div><p><b>柚子鹽味麵</b>油彩、畫布<br>180</p></div><div class="w"><div><img src="../../img/styles/cubism.webp" alt="橘貓師傅在煮麵" width="1200" height="900"></div><p><b>麻醬冷拌麵</b>油彩、木板<br>150</p></div><div class="w"><div><img src="../../img/styles/watercolor.webp" alt="橘貓師傅在煮麵" width="1200" height="900"></div><p><b>溏心蛋</b>水彩、紙<br>30</p></div></div>
+<script>h.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();h.scrollLeft+=e.deltaY*1.4}},{passive:false})</script>
+</body>
+</html>

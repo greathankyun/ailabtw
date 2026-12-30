@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>橘貓麵舖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body,h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}li i{font-style:normal}img{display:block;max-width:100%;height:auto}h1{text-wrap:balance}a{color:inherit}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+:root{--key:#C8102E}body{background:#5b5148;color:var(--key);font:500 16px/1.5 "Noto Serif TC",serif;min-height:100vh;padding:26px 14px}
+.c{max-width:760px;margin:0 auto;background:#FBF3DD;border-radius:3px;box-shadow:0 1px 0 #d9caa3,0 5px 0 #f1e4c1,0 6px 0 #d9caa3,0 10px 0 #f1e4c1,0 11px 0 #d9caa3,0 34px 40px #0008;padding:22px;position:relative;transform-origin:50% 0;cursor:pointer}.c.t{transition:transform .45s ease-in,opacity .45s;transform:translate(40px,340px) rotate(13deg);opacity:0}
+.c:before{content:"";position:absolute;left:0;right:0;top:-12px;height:22px;background:#8d1020;border-radius:4px}.top{display:flex;justify-content:space-between;border-bottom:3px double;padding:12px 0 8px;font-weight:900;font-size:20px}
+.mid{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;border-bottom:3px double}.v{writing-mode:vertical-rl;font-weight:900;font-size:25px;letter-spacing:.1em;max-height:360px}.day{font-weight:900;font-size:min(44vw,300px);line-height:1.1;text-align:center;letter-spacing:-.06em}
+.yi{display:grid;grid-template-columns:1fr 1fr 1.1fr;border-bottom:3px double}.yi>div{padding:14px;border-right:1px solid}.yi>div:last-child{border:0}.yi b.x{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--key);color:#FBF3DD;font-size:26px}.m li{display:flex;justify-content:space-between}.yi img{mix-blend-mode:multiply;filter:grayscale(1) contrast(1.5)}p.z{text-align:center;padding-top:12px;font-weight:900}h1{font:inherit}
+@media(max-width:600px){.yi{grid-template-columns:1fr 1fr}.yi>div:last-child{grid-column:span 2;border-top:1px solid}.v{font-size:19px}.mid{gap:6px}}
+</style>
+</head>
+<body>
+<div class="c" id="c" tabindex="0" role="button" aria-label="撕掉一頁"><div class="top"><span id="ym"></span><span><span data-f="name">橘貓麵舖</span></span><span id="wk"></span></div><div class="mid"><h1 class="v"><span data-f="title">半夜也有一碗熱的</span></h1><div class="day" id="dd"></div><p class="v">今日湯頭<span id="lk">極濃</span></p></div><div class="yi"><div><b class="x">宜</b><p id="yi"></p></div><div><b class="x" style="background:#222">忌</b><p id="ji" style="color:#222"></p></div><div><ul class="m" id="m"><li><b>醬油叉燒麵</b><i>180</i></li><li><b>味噌奶油麵</b><i>190</i></li><li><b>柚子鹽味麵</b><i>180</i></li><li><b>麻醬冷拌麵</b><i>150</i></li></ul></div></div><p class="z">週二到週日 18:00–02:00　點一下撕掉這頁</p></div>
+<script>const d=new Date(),Y=["加麵、喝湯、晚睡","約朋友、點兩碗","獨食、慢慢吃","加蛋、換位子坐"],J=["減肥、趕時間","空腹回家","滑手機放到麵爛","太早來"],K=["極濃","清爽","剛好","偏鹹"];let i=0;
+function p(){ym.textContent=`${d.getFullYear()} 年 ${d.getMonth()+1} 月`;wk.textContent="星期"+"日一二三四五六"[d.getDay()];dd.textContent=d.getDate();yi.textContent=Y[i%4];ji.textContent=J[i%4];lk.textContent=K[i%4]}p();
+c.onclick=()=>{c.classList.add("t");setTimeout(()=>{d.setDate(d.getDate()+1);i++;p();c.classList.remove("t")},460)};c.onkeydown=e=>{if(e.key==="Enter")c.click()}</script>
+</body>
+</html>

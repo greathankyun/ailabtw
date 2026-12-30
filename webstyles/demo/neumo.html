@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>橘貓麵舖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body,h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}li i{font-style:normal}img{display:block;max-width:100%;height:auto}h1{text-wrap:balance}a{color:inherit}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+:root{--key:#E8703A}body{background:#E3E7ED;color:#4b5563;font:500 17px/1.6 "Noto Sans TC",sans-serif;min-height:100vh;display:grid;place-items:center;padding:26px}
+.u{box-shadow:12px 12px 26px #b7bfcc,-12px -12px 26px #fff;border-radius:34px}.i{box-shadow:inset 8px 8px 16px #b7bfcc,inset -8px -8px 16px #fff;border-radius:34px}main{width:min(1080px,100%);padding:44px;display:grid;grid-template-columns:1fr 340px;gap:44px;align-items:center}h1{font-weight:700;font-size:clamp(36px,4.6vw,66px);line-height:1.15;color:#374151;margin:8px 0 26px}
+.m{display:grid;grid-template-columns:1fr 1fr;gap:20px}.m li{padding:18px 22px;border-radius:22px;box-shadow:7px 7px 15px #b7bfcc,-7px -7px 15px #fff;display:flex;justify-content:space-between;cursor:pointer}.m li.on{box-shadow:inset 6px 6px 12px #b7bfcc,inset -6px -6px 12px #fff;color:var(--key);font-weight:700}
+.dl{aspect-ratio:1;border-radius:50%;padding:26px}.dl div{border-radius:50%;overflow:hidden;height:100%;padding:16px}.dl img{border-radius:50%;width:100%;height:100%;object-fit:cover}.sum{margin-top:28px;padding:16px 26px;display:flex;justify-content:space-between;font-size:20px}.sum b{color:var(--key)}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:26px;gap:26px}.m{grid-template-columns:1fr}.dl{width:210px;grid-row:1;margin:auto}}
+</style>
+</head>
+<body>
+<main class="u"><div><p><span data-f="name">橘貓麵舖</span></p><h1><span data-f="title">半夜也有一碗熱的</span></h1><ul class="m" id="m"><li><b>醬油叉燒麵</b><i>180</i></li><li><b>味噌奶油麵</b><i>190</i></li><li><b>柚子鹽味麵</b><i>180</i></li><li><b>麻醬冷拌麵</b><i>150</i></li></ul><div class="i sum" aria-live="polite"><span>點一下菜單試算</span><b id="s">0 元</b></div></div><div class="u dl"><div class="i"><img src="../../img/styles/pastel-set.webp" alt="橘貓師傅在煮麵" width="1200" height="900"></div></div></main><script>document.querySelectorAll(".m li").forEach(l=>{l.tabIndex=0;l.onclick=()=>{l.classList.toggle("on");s.textContent=[...document.querySelectorAll(".on i")].reduce((a,x)=>a+ +x.textContent,0)+" 元"};l.onkeydown=e=>e.key==="Enter"&&l.click()})</script>
+</body>
+</html>
