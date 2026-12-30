@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>網頁風格大全｜AI造物所</title>
-<meta name="description" content="同一家店做成 60 種網頁風格。每一種都能直接操作，改成自己的文字和顏色，再複製提示詞或下載 HTML。">
+<meta name="description" content="每種風格都是一個做好的網站，可以直接操作，改成自己的文字和顏色，再複製提示詞或下載 HTML。">
 <link rel="canonical" href="https://ailabtw.pages.dev/webstyles/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ailabtw.pages.dev/webstyles/">
 <meta property="og:title" content="網頁風格大全">
-<meta property="og:description" content="同一家店做成 60 種網頁風格。可以試玩、試改，再複製提示詞帶走。">
+<meta property="og:description" content="每種風格都是一個做好的網站。可以試玩、試改，再複製提示詞帶走。">
 <meta property="og:image" content="https://ailabtw.pages.dev/img/webstyles/og.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -24,8 +24,8 @@
 <body>
 <script src="../assets/layout.js" data-page="toolbox"></script>
 <main class="ws">
-<div class="wrap ws-top"><h1>網頁風格大全</h1><p>同一家麵店，做成 60 種樣子。點進去就能玩，改成你的內容再帶走。</p></div>
-<div class="ws-bar"><div class="wrap"><div class="ws-cats" id="wsCats" role="group" aria-label="分類"></div><input type="search" id="wsFind" placeholder="搜尋：咖啡店、復古、黑色" aria-label="搜尋風格"><button type="button" id="wsLuck">隨便挑一個</button></div></div>
+<div class="wrap ws-top"><h1>網頁風格大全</h1><p>每種風格都是一個做好的網站。點進去玩，換成你的內容，再帶走。</p></div>
+<div class="ws-bar"><div class="wrap"><div class="ws-cats" id="wsCats" role="group" aria-label="分類"></div><input type="search" id="wsFind" placeholder="搜尋：旅館、復古" aria-label="搜尋風格"><button type="button" id="wsLuck">隨便挑一個</button></div></div>
 <ul class="ws-list" id="wsList"></ul>
 <p class="wrap ws-none" id="wsNone" hidden>沒有符合的風格，換個詞或改看全部。</p>
 <dialog class="ws-try" id="wsTry" aria-labelledby="wsCur" tabindex="-1">
@@ -35,8 +35,8 @@
     <h2 id="wsCur"></h2><p id="wsHow"></p>
     <dl><dt>適合</dt><dd id="wsGood"></dd><dt>不適合</dt><dd id="wsBad"></dd></dl>
     <h3>換成你的內容</h3>
-    <label>名稱<input id="wsName" maxlength="12" placeholder="橘貓麵舖" autocomplete="off"></label>
-    <label>大標題<input id="wsTitle" maxlength="16" placeholder="半夜也有一碗熱的" autocomplete="off"></label>
+    <label>名稱<input id="wsName" maxlength="12" autocomplete="off"></label>
+    <label>大標題<input id="wsTitle" maxlength="16" autocomplete="off"></label>
     <label>網站主題<input id="wsTopic" maxlength="60" placeholder="例：手沖咖啡店，賣豆子也賣課程" autocomplete="off"></label>
     <label class="c">主色<input type="color" id="wsKey" value="#FFB84D"></label>
     <div class="ws-go"><button class="btn ink" type="button" id="wsCopy" aria-live="polite">複製提示詞</button><button class="btn" type="button" id="wsDown" aria-live="polite">下載這個 HTML</button></div>

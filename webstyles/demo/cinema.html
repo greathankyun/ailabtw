@@ -3,18 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>橘貓麵舖</title>
+<title>霧嶺</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Chiron+Sung+HK:wght@300;400&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body,h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}li i{font-style:normal}img{display:block;max-width:100%;height:auto}h1{text-wrap:balance}a{color:inherit}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-:root{--key:#E6C48A}body{background:#000;color:#fff;font:500 18px/1.8 "Noto Serif TC",serif;overflow:hidden}
-main{height:100vh;position:relative;overflow:hidden}.f{position:absolute;inset:11vh 0;overflow:hidden}.f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s;transform:scale(1.02);animation:z 14s ease-in-out infinite alternate}.f img.on{opacity:1}@keyframes z{to{transform:scale(1.16) translateX(-2%)}}.f:after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,transparent 30% 60%,#000b)}
-h1{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-weight:900;font-size:clamp(40px,7vw,116px);line-height:1.15;letter-spacing:.16em;color:var(--key);text-shadow:0 4px 40px #000;z-index:2;transition:opacity 1.2s}.sb{position:absolute;left:0;right:0;bottom:15vh;text-align:center;font-size:clamp(19px,2vw,28px);z-index:2;text-shadow:0 2px 6px #000;padding:0 20px}.br{position:absolute;left:26px;right:26px;display:flex;justify-content:space-between;height:11vh;align-items:center;font-size:16px;color:#aaa}button{background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:10px}
+*{box-sizing:border-box;margin:0}ul,ol{list-style:none;padding:0}img{display:block;max-width:100%}a{color:inherit}h1,h2,h3{text-wrap:balance;font-weight:inherit}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--key);outline-offset:4px}
+:root{--key:#E0B070}
+body{background:#050607;color:#E9E6DF;font:300 18px/2 "Chiron Sung HK",serif}
+.en{font-family:"Cormorant Garamond",serif}
+.film{height:520vh;position:relative}.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#050607}
+.fr{position:absolute;inset:11vh 0;overflow:hidden;animation:open 2.2s cubic-bezier(.7,0,.2,1) both}@keyframes open{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
+.fr img{transform-origin:69% 74%;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity}.fr img:first-child{opacity:1}
+.fr:after{content:"";position:absolute;inset:0;background:linear-gradient(#05060755,transparent 30%,transparent 55%,#050607b8)}
+.bar{position:absolute;left:4vw;right:4vw;height:11vh;display:flex;justify-content:space-between;align-items:center;font-size:15px;letter-spacing:.12em;z-index:3}.bar.b{bottom:0}.bar a{text-decoration:none;border-bottom:1px solid var(--key);line-height:1.8}
+.ttl{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:2;animation:in 2s 1.2s both}@keyframes in{from{opacity:0;letter-spacing:.7em}}
+h1{font-weight:300;font-size:clamp(34px,5.4vw,92px);line-height:1.5;letter-spacing:.22em;margin-right:-.22em;text-shadow:0 0 50px #000a}.ttl p{letter-spacing:.3em;font-size:clamp(15px,1.3vw,20px);color:var(--key);margin-bottom:1.2em}
+.sub{position:absolute;left:0;right:0;bottom:15vh;text-align:center;font-size:clamp(20px,2vw,31px);line-height:1.7;padding:0 6vw;z-index:2;opacity:0;text-shadow:0 1px 3px #000,0 0 24px #000}
+.line{flex:0 1 220px;height:1px;background:#fff3;position:relative}.line i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--key);transform-origin:0 0;transform:scaleX(0)}
+.cr{padding:26vh 6vw 20vh;display:grid;gap:15vh}.cr h2{font-weight:300;text-align:center;font-size:clamp(26px,3vw,46px);letter-spacing:.18em;line-height:1.8}
+.cr dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 44px;font-size:clamp(17px,1.5vw,23px)}.cr dt{text-align:right;color:#A8A59D}.cr dd{margin:0}.cr dd b{font:400 1.25em/1 "Cormorant Garamond",serif;color:var(--key);margin-left:.7em}
+.end{position:relative;height:92vh;display:grid;place-items:center;text-align:center;overflow:hidden}.end img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}.end:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#050607,transparent 40%,#050607)}.end div{position:relative;z-index:2}.end h2{font-weight:300;font-size:clamp(32px,4.6vw,76px);letter-spacing:.2em;line-height:1.6}
+.btn{display:inline-block;margin-top:34px;padding:12px 44px;border:1px solid var(--key);text-decoration:none;letter-spacing:.2em;transition:.4s}.btn:hover{background:var(--key);color:#050607}
+@media(max-width:700px){h1{letter-spacing:.1em;margin-right:-.1em}.bar{font-size:13px}.bar .h{display:none}.cr dl{gap:14px 20px}.fr img:first-child{object-position:69%;transform-origin:50% 74%}.cr dt,.cr dd{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.fr,.ttl{animation:none}}
+h1{word-break:keep-all;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<main><div class="br" style="top:0"><span><span data-f="name">橘貓麵舖</span> 出品</span><span>週二到週日 18:00–02:00</span></div><div class="f" id="f"><img class="on" src="../../img/styles/cinematic-still.webp" alt="橘貓師傅在夜晚的麵攤"><img src="../../img/styles/film-noir.webp" alt=""><img src="../../img/styles/analog-film.webp" alt=""><img src="../../img/styles/studio-editorial.webp" alt=""></div><h1 id="h"><span data-f="title">半夜也有一碗熱的</span></h1><p class="sb" id="s" aria-live="polite"></p><div class="br" style="bottom:0"><button id="b">下一幕</button><span id="c">第 1 幕</span></div></main>
-<script>const L=["","「這麼晚了，還有麵嗎？」","「湯還熱著。坐吧。」","醬油叉燒麵 180　味噌奶油麵 190　柚子鹽味麵 180"],I=f.querySelectorAll("img");let i=0,k;function go(){i=(i+1)%4;I.forEach((x,j)=>x.classList.toggle("on",j===i));s.textContent=L[i];h.style.opacity=i?0:1;c.textContent=`第 ${i+1} 幕`;clearInterval(k);k=setInterval(go,5200)}k=setInterval(go,4200);b.onclick=go</script>
+<div class="film" id="film"><div class="stage">
+<div class="bar"><span data-f="name">霧嶺山屋</span><span class="h">海拔 1,860 公尺</span><a href="#book">訂房</a></div>
+<div class="fr" id="fr"><img src="../../img/webstyles/src/hotel-1.webp" alt="黃昏霧林裡亮著燈的黑色木屋"></div>
+<div class="ttl" id="ttl"><h1 data-f="title">等霧來的地方</h1></div>
+<p class="sub"></p><p class="sub"></p><p class="sub"></p><p class="sub"></p>
+<div class="bar b"><span id="tc" class="en">00:00</span><div class="line"><i id="ln"></i></div><span id="sc">第一幕　傍晚</span></div>
+</div></div>
+<section class="cr"><h2>六間房，一條步道，<br>沒有電視。</h2>
+<dl><dt>單人房「苔」</dt><dd>一晚 <b>6,800</b></dd><dt>雙人房「檜」</dt><dd>一晚 <b>9,600</b></dd><dt>雙人房「雲」</dt><dd>一晚 <b>12,400</b></dd></dl>
+<dl><dt>入住</dt><dd>下午三點以後</dd><dt>晚餐</dt><dd>六點半，山下農家當天的菜</dd><dt>湯池</dt><dd>清晨五點到夜裡十一點</dd><dt>接駁</dt><dd>每天兩班，從車站出發，一個半小時</dd></dl></section>
+<section class="end" id="book"><img src="../../img/webstyles/src/hotel-1.webp" alt=""><div><h2>今晚還有兩間房</h2><a class="btn" href="#book">選日期</a></div></section>
+<script>
+const I=[...fr.children],S=[...document.querySelectorAll(".sub")],L=["「霧通常四點左右進來。」","「先把窗打開，等一下就看不到對面的山了。」","「燈會一直開著。」","「明天早上，山會自己回來。」"],A=["第一幕　傍晚","第二幕　入夜","第三幕　深夜"];S.forEach((s,i)=>s.textContent=L[i]);
+const c=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),bump=(p,a,b)=>c((p-a)/.04)*c((b-p)/.04);
+function f(){const p=c(scrollY/(film.offsetHeight-innerHeight));ttl.style.opacity=1-c(p/.12);
+const q=p*p*(3-2*p),n=c((p-.45)/.45);I[0].style.transform=`scale(${1.02+q*1.25})`;I[0].style.filter=`brightness(${1-n*.5}) saturate(${1+n*.25})`;
+[[.15,.33],[.46,.64],[.76,.88],[.9,1.2]].forEach((r,i)=>S[i].style.opacity=bump(p,...r));ln.style.transform=`scaleX(${p})`;const k=Math.round(p*5940);tc.textContent=String(k/60|0).padStart(2,0)+":"+String(k%60).padStart(2,0);sc.textContent=A[p<.41?0:p<.73?1:2]}
+addEventListener("scroll",f,{passive:true});addEventListener("resize",f);f()
+</script>
 </body>
 </html>

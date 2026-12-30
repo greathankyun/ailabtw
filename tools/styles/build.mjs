@@ -145,7 +145,7 @@ write("learn", page({
 
 const strip = (l) => `<span class="strip">${l.map((x) => `<img src="../img/styles/${x}.webp" alt="" loading="lazy" width="480" height="270">`).join("")}</span>`;
 const toolbox = [
-  ["webstyles/", "網頁風格大全", "同一家麵店做成 60 種網頁風格。可以試玩、試改，再複製提示詞或下載 HTML。", ["../webstyles/risoweb", "../webstyles/signage", "../webstyles/desk", "../webstyles/tarot"]],
+  ["webstyles/", "網頁風格大全", "每種風格都是一個做好的網站。可以試玩、試改，再複製提示詞或下載 HTML。", ["../webstyles/risoweb", "../webstyles/cinema", "../webstyles/aurora", "../webstyles/cover"]],
   ["styles/", "AI 圖片風格大全", `同一隻橘貓畫成 ${styles.length} 種風格，自己選幾種放在一起比。`, ["thumb/original", "thumb/watercolor", "thumb/temple-painting", "thumb/clay"]],
   ["styles/library/", "風格圖庫", `${lib.styles.length.toLocaleString("en")} 種風格，附範例圖和提示詞，中英文都能搜。`, ["lib/neon-sign", "lib/synthwave", "lib/kintsugi", "lib/pumpkin-carving"]],
   ["styles/maker/", "提示詞產生器", "填主題、看圖挑風格，馬上有完整的中文或英文提示詞。", ["thumb/needle-felt", "thumb/ukiyo-e", "thumb/pixel-16bit", "thumb/risograph"]],
