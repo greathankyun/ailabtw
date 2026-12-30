@@ -420,3 +420,38 @@ footer small{display:block;color:var(--muted);font-size:13px;margin-top:14px}
 /* smallest phones: keep logo, theme, contact and menu on one line */
 @media (max-width:350px){.bar{gap:8px}.lockup{height:20px}.bar .cta{padding:0 10px}.bar .cta .arrow{display:none}}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* 首頁：軟陶工作室。場景滿版，物件本身就是入口，名牌貼在桌緣 */
+.clay :is(h1,h2),.clay~.band h2{font-family:"Chiron GoRound TC","Noto Sans TC",sans-serif;font-weight:800;letter-spacing:0}
+.studio{position:relative;overflow:hidden;background:#FADFCE;color:#171512;height:min(56.31vw,calc(100svh - 72px));min-height:min(56.31vw,600px)}
+.studio .set{position:absolute;left:0;right:0;bottom:0;aspect-ratio:1671/941}
+.studio .bg{width:100%;height:100%;display:block}
+[data-theme="dark"] .studio .bg{filter:brightness(.9)}
+.studio .say{position:absolute;left:max(var(--gut),calc(50vw - 616px));top:clamp(28px,4.6vw,84px);pointer-events:none}.studio .say a{pointer-events:auto}
+.studio h1{font-size:clamp(44px,6.9vw,124px);line-height:1.14;margin:0 0 .26em}.studio h1 .l{display:block;white-space:nowrap}
+.studio .lead{font-size:clamp(16px,1.45vw,21px);line-height:1.7;margin:0 0 24px;max-width:17em}
+.studio .actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.studio .btn.ink{background:#171512;border-color:#171512;color:#FCF1E2}
+.spot{position:absolute;text-decoration:none;color:#171512}
+.spot span{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;font:800 clamp(14px,1.25vw,19px)/1 "Chiron GoRound TC","Noto Sans TC",sans-serif;background:#FFF8EE;padding:.62em .85em;border-radius:.7em;box-shadow:0 .16em 0 #D9B79C,0 .5em .8em -.2em #8a5a3a66;transition:transform .2s cubic-bezier(.3,1.6,.6,1)}
+.spot:hover span,.spot:focus-visible span{transform:translate(-50%,-.45em)}
+.spot img{position:absolute;object-fit:cover;object-position:50% 40%}
+.s-lab{left:34.5%;top:51%;width:13.5%;height:45.5%}.s-guide{left:48%;top:40%;width:13%;height:56.5%}
+.s-work{left:61.6%;top:35.8%;width:10.8%;height:60.7%}.s-work img{left:7.6%;top:2.2%;width:84.2%;height:61.2%;border-radius:11% / 5%}
+.s-tool{left:74%;top:44%;width:13.6%;height:52.5%}.s-wish{left:88.4%;top:60%;width:9.6%;height:36.5%}
+.clay .doors{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.clay .doors{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+  .clay .doors{grid-template-columns:1fr}
+  .studio{height:auto;min-height:0;overflow:visible;background:var(--paper);color:var(--ink)}
+  .studio .set{position:relative;aspect-ratio:940/1672}
+  .studio .say{position:static;padding:0}
+  .studio h1{position:absolute;left:var(--gut);top:6vw;margin:0;font-size:13.4vw;color:#171512}
+  .studio .lead{margin:0;padding:22px var(--gut) 14px;max-width:none;font-size:17px}
+  .studio .actions{padding:0 var(--gut);align-items:stretch}.studio .actions .tlink{align-self:center}
+  .studio .btn.ink{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .spot span{font-size:14px}
+  .s-lab{left:2%;top:41%;width:35%;height:24%}.s-lab span{bottom:auto;top:0}
+  .s-guide{left:8%;top:63%;width:32%;height:31%}
+  .s-work{left:38.5%;top:38.5%;width:23%;height:27.5%}.s-work img{left:8.4%;top:3.6%;width:85%;height:85%;border-radius:11% / 5%}.s-work span{bottom:3%}
+  .s-tool{left:47%;top:61%;width:34%;height:33%}.s-wish{left:78%;top:72%;width:20%;height:22%}
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>橘貓麵舖｜穿越鏡頭</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{--key:#FFB84D}
+*{box-sizing:border-box}
+body{margin:0;background:#06070F;color:#fff;font-family:"Noto Sans TC",sans-serif}
+/* 捲動距離＝鏡頭往前走的距離 */
+.track{height:900vh}
+.cam{position:sticky;top:0;height:100vh;overflow:hidden;perspective:900px;background:radial-gradient(circle at 50% 55%,#1b2348,#06070F 65%)}
+.world{position:absolute;inset:0;transform-style:preserve-3d}
+.world>*{position:absolute;left:50%;top:50%;margin:0;will-change:transform,opacity}
+.world img{width:min(760px,84vw);aspect-ratio:4/3;object-fit:cover;display:block}
+.t{width:92vw;text-align:center}
+.t h1{font-size:clamp(52px,11.5vw,178px);line-height:1.04;margin:0;font-weight:900;text-wrap:balance}
+.t h2{font-size:clamp(34px,6vw,92px);line-height:1.15;margin:0;font-weight:900}
+.t p{font-size:clamp(17px,1.7vw,24px);line-height:1.8;margin:18px auto 0;max-width:26em}
+.t dl{display:inline-grid;grid-template-columns:auto auto;gap:6px 48px;font-size:clamp(22px,2.8vw,40px);margin:0;text-align:left}.t dd{margin:0;color:var(--key);text-align:right}
+.name{position:absolute;left:28px;top:24px;font-size:22px;z-index:3}
+.go{position:absolute;left:0;right:0;bottom:28px;text-align:center;font-size:16px;z-index:3;transition:opacity .4s}
+.dots{position:absolute;right:26px;top:50%;transform:translateY(-50%);width:3px;height:34vh;background:#fff3;z-index:3}.dots i{display:block;width:100%;background:var(--key)}
+</style>
+</head>
+<body>
+<div class="track" id="tr"><main class="cam">
+  <div class="name" data-f="name">橘貓麵舖</div>
+  <div class="world" id="w">
+    <!-- data-z：離鏡頭多遠；data-x / data-y：偏左右、上下多少 -->
+    <div class="t" data-z="250"><h1 data-f="title">半夜也有一碗熱的</h1></div>
+    <figure data-z="1000" data-x="-86" data-y="-52" data-r="14"><img src="../../img/styles/cinematic-still.webp" alt="橘貓師傅在夜晚的麵攤"></figure>
+    <figure data-z="1500" data-x="84" data-y="50" data-r="-14"><img src="../../img/styles/original.webp" alt="橘貓師傅撈麵"></figure>
+    <figure data-z="2050" data-x="-82" data-y="56" data-r="12"><img src="../../img/styles/clay.webp" alt=""></figure>
+    <div class="t" data-z="2500"><h2>一鍋湯，熬到打烊</h2><p>傍晚六點點火，愈晚來味道愈濃。</p></div>
+    <figure data-z="3200" data-x="88" data-y="-50" data-r="-16"><img src="../../img/styles/layered-papercut.webp" alt=""></figure>
+    <figure data-z="3700" data-x="-88" data-y="-36" data-r="16"><img src="../../img/styles/stained-glass.webp" alt=""></figure>
+    <figure data-z="4200" data-x="78" data-y="60" data-r="-10"><img src="../../img/styles/cyberpunk.webp" alt=""></figure>
+    <div class="t" data-z="4800"><dl><dt>醬油叉燒麵</dt><dd>180</dd><dt>味噌奶油麵</dt><dd>190</dd><dt>柚子鹽味麵</dt><dd>180</dd><dt>麻醬冷拌麵</dt><dd>150</dd></dl></div>
+    <figure data-z="5600" data-x="-90" data-y="48" data-r="14"><img src="../../img/styles/impasto-oil.webp" alt=""></figure>
+    <figure data-z="6000" data-x="90" data-y="-48" data-r="-14"><img src="../../img/styles/travel-poster.webp" alt=""></figure>
+    <div class="t" data-z="6700" data-end><h2>六點開門，兩點打烊</h2><p>週一休息。湯賣完會提早關門。</p></div>
+  </div>
+  <div class="go" id="go">往下捲，走進去</div><div class="dots"><i id="p"></i></div>
+</main></div>
+<script>
+const tr=document.getElementById("tr"),L=[...document.querySelectorAll("#w>*")].map(e=>({e,z:+e.dataset.z,x:+e.dataset.x||0,y:+e.dataset.y||0,r:+e.dataset.r||0,end:"end"in e.dataset}));
+const END=6500;let c=0,mx=0,my=0,sx=0,sy=0;
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function frame(){const p=Math.min(1,Math.max(0,scrollY/(tr.offsetHeight-innerHeight))),goal=p*END;c+=(goal-c)*(still?1:.11);sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
+ for(const o of L){const d=o.z-c;                       // d＝離鏡頭的距離
+  const a=d<-560?0:d<-120?(d+560)/440:d>2600?0:d>1100?(2600-d)/1500:1;
+  o.e.style.visibility=a<=0?"hidden":"visible";o.e.style.opacity=o.x?a:Math.min(a,d<-20?Math.max(0,1+d/330):d>700?Math.max(0,1-(d-700)/500):1);
+  o.e.style.transform=`translate(-50%,-50%) translate3d(${o.x*innerWidth/100-sx*60}px,${o.y*innerHeight/100-sy*40}px,${-d}px) rotateY(${o.r}deg)`;o.e.style.zIndex=9000-o.z}
+ document.getElementById("p").style.height=p*100+"%";document.getElementById("go").style.opacity=p>.02?0:1;requestAnimationFrame(frame)}
+frame();
+</script>
+</body></html>

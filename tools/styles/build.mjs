@@ -145,6 +145,7 @@ write("learn", page({
 
 const strip = (l) => `<span class="strip">${l.map((x) => `<img src="../img/styles/${x}.webp" alt="" loading="lazy" width="480" height="270">`).join("")}</span>`;
 const toolbox = [
+  ["layouts/", "網頁版面風格大全", "同一家店換不同的網頁版面。可以試玩、試改，再複製提示詞或下載 HTML。", ["../layouts/zoom", "../layouts/desk", "../layouts/canvas", "../layouts/ring"]],
   ["styles/", "AI 圖片風格大全", `同一隻橘貓畫成 ${styles.length} 種風格，自己選幾種放在一起比。`, ["thumb/original", "thumb/watercolor", "thumb/temple-painting", "thumb/clay"]],
   ["styles/library/", "風格圖庫", `${lib.styles.length.toLocaleString("en")} 種風格，附範例圖和提示詞，中英文都能搜。`, ["lib/neon-sign", "lib/synthwave", "lib/kintsugi", "lib/pumpkin-carving"]],
   ["styles/maker/", "提示詞產生器", "填主題、看圖挑風格，馬上有完整的中文或英文提示詞。", ["thumb/needle-felt", "thumb/ukiyo-e", "thumb/pixel-16bit", "thumb/risograph"]],
@@ -152,7 +153,7 @@ const toolbox = [
 ];
 fs.mkdirSync(path.join(root, "toolbox"), { recursive: true });
 fs.writeFileSync(path.join(root, "toolbox/index.html"), page({
-  up: "../", cls: "tb", title: "實用工具", url: "toolbox/", img: "img/styles/original.webp", desc: "AI造物所的免費工具：圖片風格大全、風格圖庫、提示詞產生器。",
+  up: "../", cls: "tb", title: "實用工具", url: "toolbox/", img: "img/styles/original.webp", desc: "AI造物所的免費工具：網頁版面、圖片風格、風格圖庫、提示詞產生器。",
   body: `<div class="page-head"><div class="wrap"><h1>實用工具</h1><p>打開就能用，不用註冊。</p></div></div>
 <div class="wrap tb-list">${toolbox.map(([u, t, d, l]) => `<a href="../${u}"><span class="tx"><b>${t}</b><span>${d}</span></span>${strip(l)}</a>`).join("")}</div>`
 }));
@@ -201,6 +202,6 @@ write("maker", page({
   scripts: tool
 }));
 
-const urls = ["", "works/", "works/starvoyager/", "works/handoff/", "guides/", "guides/claude-codex/", "lab/", "services/", "about/", "contact/", "toolbox/", "styles/", "styles/library/", "styles/maker/", "styles/learn/", ...styles.map((s) => `styles/${s.slug}/`)];
+const urls = ["", "works/", "works/starvoyager/", "works/handoff/", "guides/", "guides/claude-codex/", "lab/", "services/", "about/", "contact/", "toolbox/", "layouts/", "styles/", "styles/library/", "styles/maker/", "styles/learn/", ...styles.map((s) => `styles/${s.slug}/`)];
 fs.writeFileSync(path.join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE + u}</loc></url>`).join("\n")}\n</urlset>\n`);
 console.log(`完成 ${n} 種風格。` + (missing.length ? `還沒有圖：${missing.join("、")}` : ""));

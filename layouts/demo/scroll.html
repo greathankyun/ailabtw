@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>橘貓麵舖｜直排卷軸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--key:#C8371F;--paper:#E6E8DF;--ink:#17283B}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper)}
+body{color:var(--ink);font-family:"Cactus Classical Serif","Noto Serif TC",serif;font-size:19px;line-height:2.1}
+/* 整頁是一張直排的卷軸，從右往左讀 */
+.scroll{width:100vw;height:100vh;height:100dvh;writing-mode:vertical-rl;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab}
+.scroll::-webkit-scrollbar{display:none}
+.scroll:active{cursor:grabbing}
+.scroll>*{height:100%}
+.open{width:100vw;position:relative;display:block}
+.open img{position:absolute;left:0;top:0;width:66vw;height:100%;object-fit:cover;-webkit-mask:linear-gradient(to left,transparent,#000 22%);mask:linear-gradient(to left,transparent,#000 22%)}
+.open h1{position:absolute;right:7vw;top:9vh;margin:0;font-size:min(13.5vh,11vw);line-height:1.18;font-weight:400;letter-spacing:.04em;text-wrap:balance;max-height:84vh}
+.seal{position:absolute;right:calc(7vw + min(31vh,25vw));bottom:11vh;background:var(--key);color:#fff;font-size:22px;line-height:1.3;padding:14px 8px;letter-spacing:.12em;border-radius:3px}
+.text{padding:14vh 9vw;display:block}
+.text h2,.menu h2{font-weight:400;font-size:44px;line-height:1.3;margin:0 0 0 44px;letter-spacing:.1em}
+.text p{margin:0 0 0 22px;max-height:56vh}
+.pic{width:min(96vh,82vw);padding:0;margin:0}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.menu{background:var(--ink);color:var(--paper);padding:0 8vw;display:flex;flex-direction:column;align-items:flex-start}
+.menu h2{margin:14vh 0 0 56px;inline-size:auto}
+.slip{height:62vh;margin:0 0 0 26px;padding:44px 20px 24px;background:#D9C39A;color:#2A1B0C;font-size:28px;line-height:1.4;letter-spacing:.14em;display:flex;justify-content:space-between;position:relative;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate;box-shadow:0 14px 24px -10px #000a}
+.slip:before{content:"";position:absolute;top:14px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.slip:nth-of-type(even){margin-top:7vh;animation-delay:-2.4s}
+.slip b{font-weight:400;color:#8d2413}
+@keyframes sway{from{transform:rotate(-.9deg)}to{transform:rotate(.9deg)}}
+.end{padding:14vh 12vw;font-size:26px}
+.end strong{font-weight:400;font-size:min(13vh,104px);line-height:1.4;display:block;margin-left:30px}
+.hint{position:fixed;left:26px;bottom:22px;font-size:15px;line-height:1;background:var(--paper);padding:10px 14px;transition:opacity .5s}
+.bar{position:fixed;left:0;right:0;bottom:0;height:4px}.bar i{display:block;height:100%;background:var(--key);margin-left:auto;width:0}
+@media(max-width:700px){.open img{width:100vw;height:58%;top:42%;-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}.open h1{font-size:min(9.4vh,18vw);top:7vh;max-height:52vh}.seal{right:auto;left:8vw;top:8vh;bottom:auto}.hint{color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){.slip{animation:none}}
+</style>
+</head>
+<body>
+<main class="scroll" id="s" tabindex="0" aria-label="往左捲動閱讀">
+  <section class="open"><img src="../../img/styles/ukiyo-e.webp" alt="浮世繪風格的橘貓師傅在煮麵"><h1 data-f="title">半夜也有一碗熱的</h1><span class="seal" data-f="name">橘貓麵舖</span></section>
+  <section class="text"><h2>一鍋湯，熬到打烊</h2><p>傍晚六點點火，湯從第一碗用到最後一碗。愈晚來，味道愈濃。</p><p>麵條每天下午現做，煮之前才切。桌子只有八張，坐滿了就在門口等一下。</p></section>
+  <figure class="pic"><img src="../../img/styles/ink-wash.webp" alt="水墨風格的橘貓師傅"></figure>
+  <section class="menu"><h2>今晚的麵</h2><div class="slip">醬油叉燒麵<b>一百八</b></div><div class="slip">味噌奶油麵<b>一百九</b></div><div class="slip">柚子鹽味麵<b>一百八</b></div><div class="slip">麻醬冷拌麵<b>一百五</b></div></section>
+  <figure class="pic"><img src="../../img/styles/linocut.webp" alt="版畫風格的橘貓師傅"></figure>
+  <section class="end"><strong>傍晚六點開門<br>凌晨兩點打烊</strong>週一休息。湯賣完會提早關門。</section>
+</main>
+<div class="hint" id="h">← 滾輪或拖曳，往左讀</div><div class="bar"><i id="b"></i></div>
+<script>
+const s=document.getElementById("s"),b=document.getElementById("b"),h=document.getElementById("h");
+// 滾輪往下，畫面往左
+s.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();s.scrollLeft-=e.deltaY}},{passive:false});
+s.addEventListener("scroll",()=>{const p=Math.abs(s.scrollLeft)/(s.scrollWidth-s.clientWidth);b.style.width=p*100+"%";h.style.opacity=p>.04?0:1});
+let x=null;s.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"){x=e.clientX;e.preventDefault();s.focus()}});
+addEventListener("pointermove",e=>{if(x!==null){s.scrollLeft-=e.clientX-x;x=e.clientX}});addEventListener("pointerup",()=>x=null);
+addEventListener("keydown",e=>{const d={ArrowDown:1,ArrowLeft:1,PageDown:4,ArrowUp:-1,ArrowRight:-1,PageUp:-4}[e.key];if(d){e.preventDefault();s.scrollBy({left:-d*160,behavior:"smooth"})}});
+</script>
+</body></html>
