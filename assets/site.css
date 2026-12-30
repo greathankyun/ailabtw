@@ -444,5 +444,5 @@ footer small{display:block;color:var(--muted);font-size:13px;margin-top:14px}
   .s-work{left:38.8vw;top:48.1vw;width:20.9vw;height:48.1vw}
   .s-tool{left:47.0vw;top:83.0vw;width:32.5vw;height:48.9vw}
   .s-wish{left:77.6vw;top:103.7vw;width:19.9vw;height:28.2vw}
-  .s-lab span{bottom:auto;top:-1.6em}.s-work img{left:4.6%;top:2.4%;width:91%;height:79.5%}
+  .s-lab span{bottom:auto;top:-1.6em}.s-work{z-index:1}.s-work img{left:4.6%;top:2.4%;width:91%;height:79.5%}
 }
