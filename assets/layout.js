@@ -27,14 +27,32 @@
     document.addEventListener("DOMContentLoaded", function () {
       var tags = document.querySelectorAll(".spot"), dock = document.getElementById("dock"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, up = false;
       tags.forEach(function (t) { var a = document.createElement("a"); a.href = t.href; a.textContent = t.querySelector("span").textContent; dock.appendChild(a); });
+      // 每個名牌有自己的進度 x：0 在桌上，1 在頂部。來回都用同一段彈簧動畫，飛到一半改方向也接得上
+      var items = [].map.call(dock.children, function (c, i) { return { el: c, tag: tags[i].querySelector("span"), x: 0, v: 0, wait: 0 }; }), raf = 0, last = 0;
+      function settle() {
+        cancelAnimationFrame(raf); raf = 0;
+        items.forEach(function (o) { o.x = up ? 1 : 0; o.v = 0; o.el.style.transform = ""; });
+        rootEl.classList.toggle("docked", up); rootEl.classList.remove("flying");
+      }
+      function fly(t) {
+        var dt = Math.min(.034, (t - last) / 1000 || 0), goal = up ? 1 : 0, busy = false, k = 13; last = t;
+        items.forEach(function (o) { o.el.style.transform = ""; });
+        // 桌面會跟著頁面捲動，所以每一格都重新量位置
+        var at = items.map(function (o) { return [o.el.getBoundingClientRect(), o.tag.getBoundingClientRect()]; });
+        items.forEach(function (o, i) {
+          if ((o.wait -= dt) <= 0) { var e = Math.exp(-k * dt), d = o.x - goal, n = (o.v + k * d) * dt; o.v = (o.v - k * n) * e; o.x = goal + (d + n) * e; }
+          if (Math.abs(o.x - goal) > .0015 || o.wait > 0) busy = true;
+          var r = at[i][0], f = at[i][1], q = 1 - o.x, y = Math.min(f.top + f.height / 2, innerHeight + f.height);
+          o.el.style.transform = "translate(" + (f.left + f.width / 2 - r.left - r.width / 2) * q + "px," + (y - r.top - r.height / 2) * q + "px) scale(" + (1 + (f.width / r.width - 1) * q) + ")";
+        });
+        if (busy) raf = requestAnimationFrame(fly); else settle();
+      }
       function move(first) {
         var now = scrollY > 60; if (now === up) return; up = now;
-        var from = [].map.call(tags, function (t) { return t.querySelector("span").getBoundingClientRect(); });
-        rootEl.classList.toggle("docked", up);
-        if (up && first !== true && !calm) [].forEach.call(dock.children, function (c, i) {
-          var r = c.getBoundingClientRect(), f = from[i];
-          c.animate([{ transform: "translate(" + (f.left + f.width / 2 - r.left - r.width / 2) + "px," + (Math.min(f.top, innerHeight) - r.top) + "px)" }, { transform: "none" }], { duration: 420, delay: i * 35, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" });
-        });
+        if (first === true || calm) return settle();
+        items.forEach(function (o, i) { o.wait = raf ? 0 : i * .03; });
+        rootEl.classList.add("flying"); rootEl.classList.toggle("docked", up);
+        if (!raf) { last = performance.now(); fly(last); }
       }
       addEventListener("scroll", move, { passive: true }); move(true);
     });
