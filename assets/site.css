@@ -429,12 +429,12 @@ footer small{display:block;color:var(--muted);font-size:13px;margin-top:14px}
 .s-lab{left:29.3%;top:39%;width:19.8%;height:50%}.s-guide{left:48%;top:41.4%;width:13%;height:47.6%}.s-work{left:61.7%;top:35.8%;width:10.5%;height:53.2%}.s-tool{left:74.1%;top:45%;width:13.7%;height:44%}.s-wish{left:88.5%;top:60.6%;width:8.8%;height:28.4%}
 /* 桌上的名牌往下滑就飛到頂部（assets/layout.js）。寬螢幕排在 Logo 旁，窄的排在頂欄下面一列 */
 @media(min-width:961px){.home nav.main .dup,.home nav.main .dup+.sep{display:none}}
-.spot span{transition:transform .2s cubic-bezier(.3,1.6,.6,1),opacity .2s}.docked .spot span{opacity:0}
-.dock{display:flex;gap:8px;margin-left:12px;visibility:hidden}.docked .dock{visibility:visible}
+.spot span{transition:transform .2s cubic-bezier(.3,1.6,.6,1)}.docked .spot span,.flying .spot span{opacity:0}
+.dock{display:flex;gap:8px;margin-left:12px;visibility:hidden}.docked .dock,.flying .dock{visibility:visible}.flying .dock a{pointer-events:none}
 .dock a{position:relative;white-space:nowrap;text-decoration:none;color:#171512;background:#FFF8EE;font:800 15px/1 "Chiron GoRound TC","Noto Sans TC",sans-serif;padding:.72em .85em;border-radius:.7em;box-shadow:0 .16em 0 #D9B79C,0 0 0 1px #ecd6bd}
 .dock a:after{content:"";position:absolute;inset:-6px -2px}.dock a:hover{background:#171512;color:#FFF8EE}
 @media(max-width:1199px){
-  .dock{position:absolute;left:0;right:0;top:100%;margin:0;padding:9px var(--gut) 11px;justify-content:center;background:var(--paper);border-bottom:1px solid var(--line)}
+  .dock{position:absolute;left:0;right:0;top:100%;margin:0;padding:9px var(--gut) 11px;justify-content:center;border-bottom:1px solid transparent;transition:background .2s,border-color .2s}.docked .dock{background:var(--paper);border-color:var(--line)}
   .home header.open .dock{visibility:hidden}.home{scroll-padding-top:130px}
 }
 @media(max-width:600px){.dock{gap:3px;padding-inline:10px;justify-content:space-between}.dock a{font-size:clamp(12px,3.6vw,15px);padding:.8em .5em}}
